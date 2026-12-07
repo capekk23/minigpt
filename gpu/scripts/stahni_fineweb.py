@@ -48,6 +48,7 @@ def main():
     ap.add_argument('--vocab', type=int, default=16384, help='BPE vocabulary size')
     ap.add_argument('--val-ratio', type=float, default=0.01, help='Held-out corpus validation ratio')
     ap.add_argument('--out', type=str, default='data/pripravene_v2', help='Output directory relative to gpu/')
+    ap.add_argument('--keep-txt', action='store_true', help='Keep intermediate extracted .txt files')
     args = ap.parse_args()
 
     out_dir = ROOT / args.out
@@ -160,14 +161,16 @@ def main():
             nonlocal train_chars, val_chars
             if not buf:
                 return
-            chunk_txt = ''.join(buf)
-            arr = np.array(tok.encode(chunk_txt), dtype=np.uint16)
+            encoded = tok.encode_batch(buf)
+            flat = [tid for seq in encoded for tid in seq]
+            arr = np.array(flat, dtype=np.uint16)
+            chars = sum(len(s) for s in buf)
             if is_val:
                 val_chunks.append(arr)
-                val_chars += len(chunk_txt)
+                val_chars += chars
             else:
                 train_chunks.append(arr)
-                train_chars += len(chunk_txt)
+                train_chars += chars
             buf.clear()
 
         with open(src_path, 'r', encoding='utf-8') as f:
@@ -175,7 +178,7 @@ def main():
                 buf.append(line)
                 buf_len += len(line)
                 bytes_read += len(line.encode('utf-8'))
-                if buf_len >= 4_000_000:
+                if len(buf) >= 20000 or buf_len >= 8_000_000:
                     flush_buf(bytes_read > val_cutoff)
                     buf_len = 0
             flush_buf(bytes_read > val_cutoff)
@@ -198,6 +201,11 @@ def main():
         'wiki_mb': round(wiki_mb, 1),
     }
     (out_dir / 'meta.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding='utf-8')
+
+    if not args.keep_txt:
+        for tmp_f in (fw_txt, sample_txt):
+            if tmp_f.exists():
+                tmp_f.unlink()
 
     print(f'  Done in {time.time() - t0:.1f}s!', flush=True)
     print(f'  train.bin:       {n_train / 1e6:.2f}M tokens ({train_chars / 1e6:.1f}M chars, {train_chars / n_train:.2f} chars/tok)')

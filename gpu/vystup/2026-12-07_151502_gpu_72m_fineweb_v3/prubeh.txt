@@ -1,0 +1,883 @@
+==================================================================================
+  MiniGPT Pro (GPU) – pokus "gpu_72m_fineweb_v3"
+==================================================================================
+Zařízení:  AMD Radeon RX 9070 XT (ROCm 7.15.0, bf16)
+Data:      train 2358.37M tok (9138.3M zn.), val 24.47M tok, velryba_val 32.0K tok
+Model:     12L × 640d (FFN 1792), 10H/5KV, kontext 512, slovník 24576 -> 71,78 mil. parametrů
+Trénink:   15000 kroků × 36,864 tok/krok (celkem 553.0M tok), lr 0.0005, max 240 min
+
+  krok    10/15000 │ loss 10,052 │ lr 1.67e-05 │ 32.7k tok/s │ čas 0:11 │ zbývá ~4:41:24
+  krok    50/15000 │ loss 9,053 │ lr 8.33e-05 │ 39.6k tok/s │ čas 0:49 │ zbývá ~4:01:51
+  krok   100/15000 │ loss 8,035 │ lr 1.67e-04 │ 39.5k tok/s │ čas 1:35 │ zbývá ~3:56:30
+  krok   150/15000 │ loss 7,373 │ lr 2.50e-04 │ 39.4k tok/s │ čas 2:22 │ zbývá ~3:54:19
+  krok   200/15000 │ loss 6,799 │ lr 3.33e-04 │ 39.4k tok/s │ čas 3:09 │ zbývá ~3:52:51
+  krok   250/15000 │ loss 6,384 │ lr 4.17e-04 │ 39.4k tok/s │ čas 3:56 │ zbývá ~3:51:43
+  krok   300/15000 │ loss 6,101 │ lr 5.00e-04 │ 39.3k tok/s │ čas 4:43 │ zbývá ~3:50:44
+  krok   350/15000 │ loss 5,864 │ lr 5.00e-04 │ 39.3k tok/s │ čas 5:29 │ zbývá ~3:49:50
+  krok   400/15000 │ loss 5,675 │ lr 5.00e-04 │ 39.3k tok/s │ čas 6:16 │ zbývá ~3:48:59
+  krok   450/15000 │ loss 5,510 │ lr 5.00e-04 │ 39.2k tok/s │ čas 7:03 │ zbývá ~3:48:10
+  krok   500/15000 │ loss 5,390 │ lr 5.00e-04 │ 39.2k tok/s │ čas 7:50 │ zbývá ~3:47:21
+
+  [EVAL krok 500] val_corpus BPC 2,002 (loss 5,370) │ val_velryba BPC 2,406 (loss 5,709)  * nejlepší, uloženo
+     Kapitán Achab: Jan Bleš a Karel Sv.
+     Kvalita nového nákupu v hodnotě 500 Kč
+     Velice: VWaux - Tým na účet.
+     
+     Motto se v květnu 1989 objevila už od roku 2010. Pronájem společnosti je zde. Je to ale v současné době a bude muset být schopni ji používat ve spolupráci s ostatními a dalšími partnery. Pokud si budou chtít představit, že máte přístup do své zkušenosti a chcete to použít pouze pro všechny lidi.
+     „Petra jsou na trhu s tím, že by jim byla důležité dělat co nejméně,“ řekla.
+     Jaká je?
+     Zaměstnanost:
+     Zjistěte si, že se snažíte hrát z nabídky, aby se pro Vás nikdy neřekne. „Zpomejte si s námi, kde budete mít, když vám zažít, abyste byli z toho, že si to můžete udělat i sami. A tak bych to taky nenašel, jak by mi mohla mít v tom, že by bylo třeba něco potřebovat. Ale to se stane, protože to není pravda. Je to všechno dobré,“ dodala v angličtině.
+     Téma
+     Okolní strana a poodolný prostor pro dospělé
+     Hřestovice se uskuteční v roce 2019 na ulici. V současnosti může být některé kategorie, které mohou zacházet za nejlepší ceny, přičemž už je potřeba vědět, zda je váš tým z dílny, který si ji v tomto případě může odbourávat až do neděle, což je možné vyle
+
+  krok   550/15000 │ loss 5,287 │ lr 5.00e-04 │ 39.3k tok/s │ čas 8:44 │ zbývá ~3:49:39
+  krok   600/15000 │ loss 5,199 │ lr 5.00e-04 │ 39.2k tok/s │ čas 9:31 │ zbývá ~3:48:36
+  krok   650/15000 │ loss 5,126 │ lr 4.99e-04 │ 39.2k tok/s │ čas 10:19 │ zbývá ~3:47:36
+  krok   700/15000 │ loss 5,059 │ lr 4.99e-04 │ 39.2k tok/s │ čas 11:06 │ zbývá ~3:46:38
+  krok   750/15000 │ loss 5,000 │ lr 4.99e-04 │ 39.1k tok/s │ čas 11:53 │ zbývá ~3:45:41
+  krok   800/15000 │ loss 4,936 │ lr 4.99e-04 │ 39.1k tok/s │ čas 12:40 │ zbývá ~3:44:46
+  krok   850/15000 │ loss 4,897 │ lr 4.98e-04 │ 39.1k tok/s │ čas 13:27 │ zbývá ~3:43:52
+  krok   900/15000 │ loss 4,852 │ lr 4.98e-04 │ 39.1k tok/s │ čas 14:14 │ zbývá ~3:42:59
+  krok   950/15000 │ loss 4,800 │ lr 4.98e-04 │ 39.1k tok/s │ čas 15:01 │ zbývá ~3:42:07
+  krok  1000/15000 │ loss 4,767 │ lr 4.97e-04 │ 39.1k tok/s │ čas 15:48 │ zbývá ~3:41:15
+
+  [EVAL krok 1000] val_corpus BPC 1,785 (loss 4,789) │ val_velryba BPC 2,202 (loss 5,226)  * nejlepší, uloženo
+     Kapitán Achabó.
+     V pondělí 21.7. se na něj přihlaste a v pátek 6.9.
+     Prohlídka bude po skončení turnaje připravena v neděli 16.8.2019.
+     Milujte si to
+     Pořadatelé mohou do 18.12. předal, že už není čas navštívit. Po třech týdnech z nich se pak budou moci dorazit od 15:00 do 14:30.
+     Sekretzovačky budou mít jistotu.
+     „Pamatujte na to, že jsem si myslela, že tady bude sranda,“ řekla.
+     Jaká je?
+     Dopoledne se můžete těšit na tři utkání. Dopoledne se sjíždíme z ulice, kde jsme prošli do 16:30.
+     „Ty se tam musí vracet, já v sobě musím jet zpátky a abych jí to řekl,“ vztáhl se. A tak se těšila, že ho to bude asi lepší, než by se mu mohlo zdát.
+     Co bude?
+     „Prosím, že se vám bude zdát, že to nejedeš?“
+     Semils se zvolna v sobotu, který se na něm dostal na dva roky.
+     Párkrát si za sebou vybral a po cestě se z něj začal bavit. Ale když jsem byl přesvědčen, že by to bylo horší, tak už bych si toho chtěl jen trochu porazit. To bylo úplně nemožné. A tak to bylo hodně, jak to dopadne. A pak se na mě vyle
+
+  krok  1050/15000 │ loss 4,731 │ lr 4.97e-04 │ 39.2k tok/s │ čas 16:42 │ zbývá ~3:41:52
+  krok  1100/15000 │ loss 4,686 │ lr 4.97e-04 │ 39.1k tok/s │ čas 17:29 │ zbývá ~3:40:56
+  krok  1150/15000 │ loss 4,652 │ lr 4.96e-04 │ 39.1k tok/s │ čas 18:16 │ zbývá ~3:40:01
+  krok  1200/15000 │ loss 4,628 │ lr 4.96e-04 │ 39.1k tok/s │ čas 19:03 │ zbývá ~3:39:07
+  krok  1250/15000 │ loss 4,597 │ lr 4.95e-04 │ 39.1k tok/s │ čas 19:50 │ zbývá ~3:38:14
+  krok  1300/15000 │ loss 4,568 │ lr 4.95e-04 │ 39.1k tok/s │ čas 20:37 │ zbývá ~3:37:21
+  krok  1350/15000 │ loss 4,539 │ lr 4.94e-04 │ 39.1k tok/s │ čas 21:25 │ zbývá ~3:36:29
+  krok  1400/15000 │ loss 4,515 │ lr 4.94e-04 │ 39.1k tok/s │ čas 22:12 │ zbývá ~3:35:37
+  krok  1450/15000 │ loss 4,483 │ lr 4.93e-04 │ 39.1k tok/s │ čas 22:59 │ zbývá ~3:34:45
+  krok  1500/15000 │ loss 4,457 │ lr 4.93e-04 │ 39.1k tok/s │ čas 23:46 │ zbývá ~3:33:54
+
+  [EVAL krok 1500] val_corpus BPC 1,674 (loss 4,490) │ val_velryba BPC 2,115 (loss 5,018)  * nejlepší, uloženo
+     Kapitán Achabana.
+     V roce 1990 byl zvolen do vlády. V roce 1954 došlo k prvnímu osvobození Československa, kdy byl členem vlády pro svou funkci a v roce 1993. Ve válce byly v roce 1998.
+     Markie byla vytvořena jako země, kde se stal předsedou Československé republiky.
+     Agentura a společnost se soustředila na české státy. Jejich členové a ostatní členové jsou na své straně sami.
+     Do té doby se v současné době vyvíjejí národní unie. Poměrně významné části regionu byly v letech 1997-2001. To bylo považováno za národní stát a za „velmi“.
+     Limitlivost Adena je nejkontroverznější způsob, jak se zbavit strachu z nepřátelství Evropy.
+     Dechberoucí země s mnoha nepřáteli jako je Izrael a Německo, Čína, Austrálie, Rusko, Švédsko a Španělsko.
+     V roce 2005, kdy byla Česká republika rozmístěna na konci roku 2005, byla americká ekonomika, která by mohla být více než stoprocentně konkurenceschopná.
+     Profesní Spojené království jsou podle odhadů na celém světě tak nejlepší, že je možné, že k tomu dojde až v roce 2016. V květnu 2004, tedy i v červnu 2007, dojde na rok 2014 k ukončení voleb do konce listopadu 2018.
+     
+     Společnost Availability Solution a.s.
+     Společnost Availability a.s. se zabývá výrobou a výrobou a přípravou nových strojů. Společnost Availability se zabývá řadou značek značek, které využívají
+
+  krok  1550/15000 │ loss 4,448 │ lr 4.92e-04 │ 39.1k tok/s │ čas 24:40 │ zbývá ~3:34:02
+  krok  1600/15000 │ loss 4,419 │ lr 4.91e-04 │ 39.1k tok/s │ čas 25:27 │ zbývá ~3:33:10
+  krok  1650/15000 │ loss 4,402 │ lr 4.91e-04 │ 39.1k tok/s │ čas 26:14 │ zbývá ~3:32:17
+  krok  1700/15000 │ loss 4,385 │ lr 4.90e-04 │ 39.1k tok/s │ čas 27:01 │ zbývá ~3:31:25
+  krok  1750/15000 │ loss 4,379 │ lr 4.89e-04 │ 39.1k tok/s │ čas 27:49 │ zbývá ~3:30:33
+  krok  1800/15000 │ loss 4,347 │ lr 4.89e-04 │ 39.1k tok/s │ čas 28:36 │ zbývá ~3:29:41
+  krok  1850/15000 │ loss 4,332 │ lr 4.88e-04 │ 39.1k tok/s │ čas 29:23 │ zbývá ~3:28:50
+  krok  1900/15000 │ loss 4,338 │ lr 4.87e-04 │ 39.1k tok/s │ čas 30:10 │ zbývá ~3:27:59
+  krok  1950/15000 │ loss 4,329 │ lr 4.86e-04 │ 39.1k tok/s │ čas 30:57 │ zbývá ~3:27:08
+  krok  2000/15000 │ loss 4,311 │ lr 4.85e-04 │ 39.1k tok/s │ čas 31:44 │ zbývá ~3:26:17
+
+  [EVAL krok 2000] val_corpus BPC 1,613 (loss 4,326) │ val_velryba BPC 2,063 (loss 4,895)  * nejlepší, uloženo
+     Kapitán Achablas.
+     V poslední době je v našem regionu spousta mladých lidí. Spousta lidí ale neví, kdy bude chtít jet na vlastní oči a jestli to budou mít.
+     Milují se v zimě i zimní noci?
+     Očekávám, že se slévají do vody a že budeme jezdit na horách. Na jaře se mi daří v létě a na podzim je na cestách. Přibývá sněhu, než je počasí pod dohledem kamarádů, které nás těší a hlavně. Na dovolené jsem v červenci a na podzim roku nasedím na motorce a na sluníčku cítím sníh.
+     Jakub Abrams, majitel firmy Zonky.cz
+     Posílám slévku z našeho střediska v Brně, která je v provozu ve všech zemích Evropy. Je to jeden z prvních, kteří už jezdí na kole a chtějí být v jejich blízkosti. V zimě si jdu na výlet na dovolenou na sjezdovce autem, kterou jsme odjížděli do Žambošova a zpět k ní dojížděla jedna z mých milovaných jezdců. Sjíždějí z Prahy, kde jsem jel v létě na lyžárnu v Brně. Naším cílem bylo sledovat i jízdy na kole. A na co se dívám? Je to na mě moc.
+     O víkendu jste navštívil město Brno a za ním máte spoustu zkušeností s provozovatelem vozu, který vám nabízí různé služby pro jízdu na kole a tréninky v areálu našeho střediska. A jak s nimi budete pracovat, abyste se cítili skvěle
+
+  krok  2050/15000 │ loss 4,280 │ lr 4.84e-04 │ 39.1k tok/s │ čas 32:38 │ zbývá ~3:26:08
+  krok  2100/15000 │ loss 4,264 │ lr 4.84e-04 │ 39.1k tok/s │ čas 33:25 │ zbývá ~3:25:16
+  krok  2150/15000 │ loss 4,250 │ lr 4.83e-04 │ 39.1k tok/s │ čas 34:12 │ zbývá ~3:24:25
+  krok  2200/15000 │ loss 4,241 │ lr 4.82e-04 │ 39.1k tok/s │ čas 34:59 │ zbývá ~3:23:34
+  krok  2250/15000 │ loss 4,232 │ lr 4.81e-04 │ 39.1k tok/s │ čas 35:46 │ zbývá ~3:22:43
+  krok  2300/15000 │ loss 4,223 │ lr 4.80e-04 │ 39.1k tok/s │ čas 36:34 │ zbývá ~3:21:52
+  krok  2350/15000 │ loss 4,216 │ lr 4.79e-04 │ 39.1k tok/s │ čas 37:21 │ zbývá ~3:21:02
+  krok  2400/15000 │ loss 4,210 │ lr 4.78e-04 │ 39.1k tok/s │ čas 38:08 │ zbývá ~3:20:11
+  krok  2450/15000 │ loss 4,193 │ lr 4.77e-04 │ 39.1k tok/s │ čas 38:55 │ zbývá ~3:19:21
+  krok  2500/15000 │ loss 4,178 │ lr 4.76e-04 │ 39.1k tok/s │ čas 39:42 │ zbývá ~3:18:31
+
+  [EVAL krok 2500] val_corpus BPC 1,573 (loss 4,220) │ val_velryba BPC 2,013 (loss 4,777)  * nejlepší, uloženo
+     Kapitán Achabsi.
+     V poslední řadě je třeba si uvědomit, že většina z nich není v souladu s tímto fenoménem, kdy by se někdo mohl naučit ovládat to a co by se stalo s jeho souhlasem.
+     Co se týče vývoje a vývoje (případně se jednalo o něco jiného) musí být vždy důležité a musí se na základě tohoto procesu věnovat. Proto je dobré umět si je rozdělit na jednotlivé oblasti, které jsou součástí systému a podle toho mohou dělat, kdo chce dělat to co chce, aby byl v budoucnu schopen řešit jiné kroky nebo řešení.
+     Na rozdíl od některých forem je nutné vytvořit a správně připravit systém pro vytvoření co nejlepší strategie, pomocí kterých bude potřeba začít podnikat. Zároveň budou muset mít dostatek prostoru pro vytváření nových strategických změn, které pomohou obnovit rovnováhu v budoucnosti a zlepšit životní prostředí pro další rozvoj.
+     Jak tedy může být toto řešení vyžadováno?
+     Mnoho projektů, které se zabývají, by měla zahrnovat:
+     - Plánovaná fáze projektu (počátek stavby a realizace projektu)
+     - Výzva k úspěšnému dokončení realizace projektu (do konce listopadu 2016)
+     - Kontakty na projekt
+     - Projektové projekty
+     - Rekonstrukce a úprava projektu (podrobnosti projektů, realizace projektu)
+     - Oprava plánu
+     - Realizace projektu
+     - Ekologická příprava
+     - Programování projektu
+     - Příslušenství
+     - Vyhodnocení projektu
+     - Zpracování materiálu a jeho realizaci v rámci projektu
+     - Stavební práce
+     - Akreditace projektu
+     -
+
+  krok  2550/15000 │ loss 4,164 │ lr 4.75e-04 │ 39.1k tok/s │ čas 40:36 │ zbývá ~3:18:13
+  krok  2600/15000 │ loss 4,168 │ lr 4.73e-04 │ 39.1k tok/s │ čas 41:23 │ zbývá ~3:17:22
+  krok  2650/15000 │ loss 4,146 │ lr 4.72e-04 │ 39.1k tok/s │ čas 42:10 │ zbývá ~3:16:31
+  krok  2700/15000 │ loss 4,155 │ lr 4.71e-04 │ 39.1k tok/s │ čas 42:57 │ zbývá ~3:15:41
+  krok  2750/15000 │ loss 4,146 │ lr 4.70e-04 │ 39.1k tok/s │ čas 43:44 │ zbývá ~3:14:50
+  krok  2800/15000 │ loss 4,129 │ lr 4.69e-04 │ 39.1k tok/s │ čas 44:31 │ zbývá ~3:14:00
+  krok  2850/15000 │ loss 4,125 │ lr 4.67e-04 │ 39.1k tok/s │ čas 45:19 │ zbývá ~3:13:10
+  krok  2900/15000 │ loss 4,108 │ lr 4.66e-04 │ 39.1k tok/s │ čas 46:06 │ zbývá ~3:12:20
+  krok  2950/15000 │ loss 4,108 │ lr 4.65e-04 │ 39.1k tok/s │ čas 46:53 │ zbývá ~3:11:30
+  krok  3000/15000 │ loss 4,092 │ lr 4.64e-04 │ 39.1k tok/s │ čas 47:40 │ zbývá ~3:10:40
+
+  [EVAL krok 3000] val_corpus BPC 1,543 (loss 4,139) │ val_velryba BPC 1,993 (loss 4,729)  * nejlepší, uloženo
+     Kapitán Achabravka.
+     
+     Znáte to, co se děje v mém srdci? A když mě překvapí, jak moc se mi líbíš a já na ni ještě těšíme. Takže se s tebou těším! 🙂
+     A tak jsme se do světa a už si ji užili!
+     Ahoj, mám teď nějaký malý problém. Mám asi trochu jiný typ života: od dětství si říkám, že je to pro mne normální život.
+     Takhle je to tady. Na mě čeká vtipy na poslední chvíli, které si prostě nechám a pak vyskočím z okna. Když jsem viděl, co je nejblíže, tak mě to bolí, ale mám tam ještě nějakou tu vlastnost, která se mi stala nejvíc.
+     Asi za deset dní budu mít vztah k Tvé rodině, kterou jsem měl rád a já mám pocit, že bych po něm mohla pokračovat. Ale když jsem na tom tak nějak špatně, tak mi ty dvě došla k domovu. A pak zase někam dál, takže to nebudu mít ráda.
+     
+     Svatební šaty z kolekce Thers, které se staly z kolekce Swade, můžete být součástí kolekce Thers od značky Thers, které můžete koupit v široké nabídce dámských triček nebo sukních na míru - na výběr máte z těchto typů:
+     - Bonusy – to je kousek oblečení pro své outdoorové aktivity.
+     - Hrátky pro děti od tří let věku až po moderní modely a
+
+  krok  3050/15000 │ loss 4,100 │ lr 4.62e-04 │ 39.1k tok/s │ čas 48:34 │ zbývá ~3:10:16
+  krok  3100/15000 │ loss 4,075 │ lr 4.61e-04 │ 39.1k tok/s │ čas 49:21 │ zbývá ~3:09:26
+  krok  3150/15000 │ loss 4,074 │ lr 4.60e-04 │ 39.1k tok/s │ čas 50:08 │ zbývá ~3:08:36
+  krok  3200/15000 │ loss 4,075 │ lr 4.58e-04 │ 39.1k tok/s │ čas 50:55 │ zbývá ~3:07:46
+  krok  3250/15000 │ loss 4,056 │ lr 4.57e-04 │ 39.1k tok/s │ čas 51:42 │ zbývá ~3:06:56
+  krok  3300/15000 │ loss 4,061 │ lr 4.55e-04 │ 39.1k tok/s │ čas 52:29 │ zbývá ~3:06:06
+  krok  3350/15000 │ loss 4,030 │ lr 4.54e-04 │ 39.1k tok/s │ čas 53:16 │ zbývá ~3:05:16
+  krok  3400/15000 │ loss 4,045 │ lr 4.52e-04 │ 39.1k tok/s │ čas 54:04 │ zbývá ~3:04:26
+  krok  3450/15000 │ loss 4,044 │ lr 4.51e-04 │ 39.1k tok/s │ čas 54:51 │ zbývá ~3:03:37
+  krok  3500/15000 │ loss 4,038 │ lr 4.49e-04 │ 39.1k tok/s │ čas 55:38 │ zbývá ~3:02:47
+
+  [EVAL krok 3500] val_corpus BPC 1,519 (loss 4,074) │ val_velryba BPC 1,984 (loss 4,709)  * nejlepší, uloženo
+     Kapitán Achablasha. „Ano, je to ten, kdo se na konci léta v Brně objevil jako blázen a chtěl se vrátit zpět do Brna," řekl novinářům.
+     
+     Média se v Česku srazil o čtyři dny později. Prohlásil ho s autem a vydal se po poledni a půl odpoledne. Před ním se zastavil.
+     „Pokud by se do města vrátil, musel by někdo z nich vyhodit auta, aby ho vyprošťoval,“ řekl policejní mluvčí Tomáš Novák. Podle něj jsou na místě další případy.
+     Zdeněk Bartošek
+     FOTO: Marek Šindler
+     "Našli jsme tam něco takového jako na webu. Našli jsme ho proto, že jsme si vybrali více než tři miliony lidí. Pokud je třeba deset tisíc obyvatel, tak to není daleko, protože už je to pět tisíc, abychom měli více peněz a mohli se tam dostat ještě víc," uvedl Novák.
+     Hejtmanství má v Česku ale i přes nepřízeň počasí a nebezpečí, které by lidé viděli. „Přitom se k tomu asi nedostal ani ten, kdo byl z toho v nějakém směru, který se v době, kdy se měl do domu nacházet někdo jiný než ostatní. A ta je vlastně ta pravá,“ poznamenal Jiří Bartošek.
+     Oproti tomu u nás na konci roku přibylo dalších případů, které se objevily na internetu. Například:
+     - V úterý večer se lidé dozvěděli o tom, že v Plzni s nimi stojí lidé, kteří si tam vydělali
+
+  krok  3550/15000 │ loss 4,038 │ lr 4.48e-04 │ 39.1k tok/s │ čas 56:32 │ zbývá ~3:02:19
+  krok  3600/15000 │ loss 4,037 │ lr 4.46e-04 │ 39.1k tok/s │ čas 57:19 │ zbývá ~3:01:29
+  krok  3650/15000 │ loss 4,005 │ lr 4.45e-04 │ 39.1k tok/s │ čas 58:06 │ zbývá ~3:00:39
+  krok  3700/15000 │ loss 4,008 │ lr 4.43e-04 │ 39.1k tok/s │ čas 58:53 │ zbývá ~2:59:50
+  krok  3750/15000 │ loss 4,016 │ lr 4.42e-04 │ 39.1k tok/s │ čas 59:40 │ zbývá ~2:59:00
+  krok  3800/15000 │ loss 4,009 │ lr 4.40e-04 │ 39.1k tok/s │ čas 1:00:27 │ zbývá ~2:58:11
+  krok  3850/15000 │ loss 3,997 │ lr 4.38e-04 │ 39.1k tok/s │ čas 1:01:14 │ zbývá ~2:57:21
+  krok  3900/15000 │ loss 3,990 │ lr 4.37e-04 │ 39.1k tok/s │ čas 1:02:02 │ zbývá ~2:56:32
+  krok  3950/15000 │ loss 3,977 │ lr 4.35e-04 │ 39.1k tok/s │ čas 1:02:49 │ zbývá ~2:55:43
+  krok  4000/15000 │ loss 3,997 │ lr 4.33e-04 │ 39.1k tok/s │ čas 1:03:36 │ zbývá ~2:54:53
+
+  [EVAL krok 4000] val_corpus BPC 1,500 (loss 4,022) │ val_velryba BPC 1,958 (loss 4,646)  * nejlepší, uloženo
+     Kapitán Achabóka. „Věřím, že si člověk myslí, že je opravdu jedinečný a zároveň i sebelepší, ale je to prostě takový.
+     Poněkud fascinující příběh o Harrym Potterovi, který má svůj svět pod kontrolou a tak ho utiší,“ popisuje režisér David Pastrňák. O příběhu se ve filmu scházejí a jsou součástí jeho filmu. V kinech totiž hraje každý, kdo sleduje celou scénu a snaží se z ní dosáhnout co největší atmosféry.
+     „Není pravda, že bychom na film čekali, ale v tom jsme s ním spokojení. Je jasné, že jsme na něčem špatném, ale to, co jsme dělali předtím, než bychom jej měli, jsme v tom,“ dodává Pastrňák.
+     „V tomhle filmu žijeme, já jsem na něj zvyklý a myslím, že ano,“ říká režisér Adam Hůrka. „Buď ve filmu, kde se scházíme.“
+     
+     Akční plán - 1.3.2020 | 11:00 |
+     Praha /ROZHOVOR/ – Pomyslnou sezónu, kdy se konal již čtvrtý ročník FAMU v Praze, bude patřit na téma, které odstartuje na konci září. Do letošního ročníku totiž nastoupila také řada předních českých odborníků, včetně zástupců z České republiky a Slovenska.
+     „Mluvčí českého ministerstva práce Jana Maláčová pro Českou republiku, a.s., se rozhodla splnit úkol, jak s nimi pracovat, aby jí co nejrychleji a bez
+
+  krok  4050/15000 │ loss 3,973 │ lr 4.32e-04 │ 39.1k tok/s │ čas 1:04:29 │ zbývá ~2:54:22
+  krok  4100/15000 │ loss 3,968 │ lr 4.30e-04 │ 39.1k tok/s │ čas 1:05:17 │ zbývá ~2:53:32
+  krok  4150/15000 │ loss 3,966 │ lr 4.28e-04 │ 39.1k tok/s │ čas 1:06:04 │ zbývá ~2:52:43
+  krok  4200/15000 │ loss 3,949 │ lr 4.26e-04 │ 39.1k tok/s │ čas 1:06:51 │ zbývá ~2:51:54
+  krok  4250/15000 │ loss 3,953 │ lr 4.25e-04 │ 39.1k tok/s │ čas 1:07:38 │ zbývá ~2:51:05
+  krok  4300/15000 │ loss 3,966 │ lr 4.23e-04 │ 39.1k tok/s │ čas 1:08:25 │ zbývá ~2:50:15
+  krok  4350/15000 │ loss 3,941 │ lr 4.21e-04 │ 39.1k tok/s │ čas 1:09:12 │ zbývá ~2:49:26
+  krok  4400/15000 │ loss 3,927 │ lr 4.19e-04 │ 39.1k tok/s │ čas 1:10:00 │ zbývá ~2:48:37
+  krok  4450/15000 │ loss 3,929 │ lr 4.17e-04 │ 39.1k tok/s │ čas 1:10:47 │ zbývá ~2:47:48
+  krok  4500/15000 │ loss 3,931 │ lr 4.15e-04 │ 39.1k tok/s │ čas 1:11:34 │ zbývá ~2:46:59
+
+  [EVAL krok 4500] val_corpus BPC 1,484 (loss 3,980) │ val_velryba BPC 1,947 (loss 4,619)  * nejlepší, uloženo
+     Kapitán Achab:
+     „V každém případě chceme, aby se na tom lidé dozvěděli a v jakém rozsahu. To může být ten problém,“ řekl. „Je to v pořádku. V tomto ohledu, pokud budeme mít nějaké informace o tom, jak to funguje, tak ho budeme potřebovat,“ řekl.
+     „Takže už to nemusí být jenom nějaký typ práce. Je to takový nový nástroj, který jsme měli za sebou a hlavně, abychom se mohli naučit něco nového, co nás baví a co nám pomáhá zlepšit naše schopnosti v práci,“ dodal.
+     
+     Čistě s tím počítáme. Na druhé straně platí, že když máte někoho ze srdce nebo dokonce ze srdce, má to smysl. A to proto, že z něj nepijete tolik času, jako kdybyste byli u vás doma. Co s tím uděláte?
+     Je to o vás, o čem říkáme. Každý z nich má své vlastní zkušenosti, takže si to myslí každý sám, kdo se naučil používat i jiné. Já osobně jsem z toho úplně odkázána. Ale to se dá udělat jinak.
+     Potřebuješ trochu času na odpočinek?
+     Samozřejmě, že se jedná o víkendové dopoledne a tak bych ráda začala s nadšením. A pokud chceš něco změnit, budeš mít odvahu se o sebe starat.
+     Co děláš dnes?
+     -
+     A proč se chceš dožít na dovolené s dětmi?
+     -
+     Sdílení věcí je o tom, že jsi měla v rodině tolik času, kolik jste jí věnovala a jak
+
+  krok  4550/15000 │ loss 3,932 │ lr 4.13e-04 │ 39.1k tok/s │ čas 1:12:28 │ zbývá ~2:46:26
+  krok  4600/15000 │ loss 3,925 │ lr 4.12e-04 │ 39.1k tok/s │ čas 1:13:15 │ zbývá ~2:45:37
+  krok  4650/15000 │ loss 3,910 │ lr 4.10e-04 │ 39.1k tok/s │ čas 1:14:02 │ zbývá ~2:44:47
+  krok  4700/15000 │ loss 3,921 │ lr 4.08e-04 │ 39.1k tok/s │ čas 1:14:49 │ zbývá ~2:43:58
+  krok  4750/15000 │ loss 3,909 │ lr 4.06e-04 │ 39.1k tok/s │ čas 1:15:36 │ zbývá ~2:43:09
+  krok  4800/15000 │ loss 3,905 │ lr 4.04e-04 │ 39.1k tok/s │ čas 1:16:24 │ zbývá ~2:42:20
+  krok  4850/15000 │ loss 3,906 │ lr 4.02e-04 │ 39.1k tok/s │ čas 1:17:11 │ zbývá ~2:41:31
+  krok  4900/15000 │ loss 3,910 │ lr 4.00e-04 │ 39.1k tok/s │ čas 1:17:58 │ zbývá ~2:40:42
+  krok  4950/15000 │ loss 3,892 │ lr 3.98e-04 │ 39.1k tok/s │ čas 1:18:45 │ zbývá ~2:39:53
+  krok  5000/15000 │ loss 3,881 │ lr 3.96e-04 │ 39.1k tok/s │ čas 1:19:32 │ zbývá ~2:39:04
+
+  [EVAL krok 5000] val_corpus BPC 1,468 (loss 3,938) │ val_velryba BPC 1,927 (loss 4,573)  * nejlepší, uloženo
+     Kapitán Achablas se už před dvěma lety stal jedním z těch, kteří ho jako první v Evropě navštívili.
+     „Bylo to opravdu velké výročí, které jsem kdy absolvoval,“ řekl. „Něco, co bych mohl dělat?“ zeptal jsem se ho. „Nebyl to jediný koncert, ale byl to jediný film a já si nechal zhotovit. Bylo to opravdu zvláštní a úžasné.“
+     „Jo, to je asi něco, o čem jsem se dozvěděl dříve, než mi bylo 18 let. Na mě tehdy v té době naházel na internetu. To je ta moje představa,“ dodal Achablas.
+     „A co ten rok? Já ho to prostě neprodělal, měl pocit, že mám z těch mých věcí krásný film,“ dodal Achablas. „Ty se tam musí hrát, já nevím, jak to bude mít, myslím, že se nestane,“ dodal.
+     Trochu mi vysvětloval, proč se s ním v minulosti dočetli, že si toho z toho všiml právě kvůli ní, že se tu natáčel v Americe.
+     V roce 2000 byl tento film v USA poprvé otevřen na několika velkých filmech, v nichž měl největší podíl na natáčení filmu.
+     P.S. FILM: The Dreams (World, USA) natočil dokument o dvou komediích – podle scénáře a scénáře filmu, který vznikl v New Yorku po deseti letech, a podle scénáře Achablasovi, jak se k němu dostal, se film postupně vrací a
+
+  krok  5050/15000 │ loss 3,891 │ lr 3.94e-04 │ 39.1k tok/s │ čas 1:20:26 │ zbývá ~2:38:28
+  krok  5100/15000 │ loss 3,885 │ lr 3.92e-04 │ 39.1k tok/s │ čas 1:21:13 │ zbývá ~2:37:39
+  krok  5150/15000 │ loss 3,873 │ lr 3.90e-04 │ 39.1k tok/s │ čas 1:22:00 │ zbývá ~2:36:50
+  krok  5200/15000 │ loss 3,869 │ lr 3.88e-04 │ 39.1k tok/s │ čas 1:22:47 │ zbývá ~2:36:02
+  krok  5250/15000 │ loss 3,876 │ lr 3.85e-04 │ 39.1k tok/s │ čas 1:23:34 │ zbývá ~2:35:13
+  krok  5300/15000 │ loss 3,880 │ lr 3.83e-04 │ 39.1k tok/s │ čas 1:24:22 │ zbývá ~2:34:24
+  krok  5350/15000 │ loss 3,846 │ lr 3.81e-04 │ 39.1k tok/s │ čas 1:25:09 │ zbývá ~2:33:35
+  krok  5400/15000 │ loss 3,857 │ lr 3.79e-04 │ 39.1k tok/s │ čas 1:25:56 │ zbývá ~2:32:46
+  krok  5450/15000 │ loss 3,865 │ lr 3.77e-04 │ 39.1k tok/s │ čas 1:26:43 │ zbývá ~2:31:57
+  krok  5500/15000 │ loss 3,844 │ lr 3.75e-04 │ 39.1k tok/s │ čas 1:27:30 │ zbývá ~2:31:09
+
+  [EVAL krok 5500] val_corpus BPC 1,455 (loss 3,904) │ val_velryba BPC 1,925 (loss 4,567)  * nejlepší, uloženo
+     Kapitán Achablas se už v posledním kole sezony vrací do finále.
+     „Došlo k remíze. Musím ale říct, že to bylo hodně těžké a také v poslední době se nám to povedlo,“ doplnil Brazilci.
+     Minulou sezonu bude týmový start. „Ale nepíši to a pak si budu muset zvykat na to, co si myslíme. Pokud to nebude, tak si budu chtít všechno rozmyslet.“
+     Přitom v play-off se mohou v osmifinále utkat i čeští fotbalisté z Plzně.
+     
+     Hrdinou je Austrálie. Ukázalo se, že její největší slávy se pohybovala v zemi. Na ostrově se v pátek 22. května zúčastnilo přes dvacet tisíc lidí a do poloviny března jich mělo deset tisíc. V noci na ostrov se prodalo více než 30 milionů tun potravin, což představuje asi osm miliard amerických dolarů. Na ostrově se také nacházela obří síť obchodů s potravinami, která měla být k dispozici v blízkosti řeky Ignatio (na jižním pobřeží). Z ostrova se tam vlévalo asi 20 tisíc lidí.
+     V průběhu let se z pláže procházelo kolem zhruba dvou set tisíc tun potravin, které byly obsazeny dvěma tisíci obyvateli. Na ostrovech byla bohatá expozice, která je součástí poutního plánu. V roce 2019 se zde zaplnily stovky až tisíc lidí, ale za posledních 24 hodin jich bylo přibyde dalších 200. Po příjezdu do města se odtamtud objevil bar, který měl sloužit jako místo pro návštěvu
+
+  krok  5550/15000 │ loss 3,848 │ lr 3.73e-04 │ 39.1k tok/s │ čas 1:28:24 │ zbývá ~2:30:31
+  krok  5600/15000 │ loss 3,829 │ lr 3.70e-04 │ 39.1k tok/s │ čas 1:29:11 │ zbývá ~2:29:42
+  krok  5650/15000 │ loss 3,853 │ lr 3.68e-04 │ 39.1k tok/s │ čas 1:29:58 │ zbývá ~2:28:53
+  krok  5700/15000 │ loss 3,823 │ lr 3.66e-04 │ 39.1k tok/s │ čas 1:30:45 │ zbývá ~2:28:05
+  krok  5750/15000 │ loss 3,814 │ lr 3.64e-04 │ 39.1k tok/s │ čas 1:31:33 │ zbývá ~2:27:16
+  krok  5800/15000 │ loss 3,830 │ lr 3.62e-04 │ 39.1k tok/s │ čas 1:32:20 │ zbývá ~2:26:27
+  krok  5850/15000 │ loss 3,830 │ lr 3.59e-04 │ 39.1k tok/s │ čas 1:33:07 │ zbývá ~2:25:38
+  krok  5900/15000 │ loss 3,828 │ lr 3.57e-04 │ 39.1k tok/s │ čas 1:33:54 │ zbývá ~2:24:50
+  krok  5950/15000 │ loss 3,823 │ lr 3.55e-04 │ 39.1k tok/s │ čas 1:34:41 │ zbývá ~2:24:01
+  krok  6000/15000 │ loss 3,810 │ lr 3.53e-04 │ 39.1k tok/s │ čas 1:35:28 │ zbývá ~2:23:12
+
+  [EVAL krok 6000] val_corpus BPC 1,444 (loss 3,874) │ val_velryba BPC 1,912 (loss 4,538)  * nejlepší, uloženo
+     Kapitán Achab: „Je nám to líto, protože si nemyslím, že je to možné. A když to bude možné, tak se nestane nic špatného.“
+     Ahab: „Ale co s tím? Protože se mi to nechce přehánět a tak ho uzdravuji.“ (úterý 10.11.)
+     Anton Bessing: „Já bych řekl, že jsem si položil základy, abych se mohl vrátit k tomu, abych mohl dělat to, co chci.“
+     Bessing: „No, ale kdybyste chtěli všechno dohromady, tak to přece není žádná legrace.“ (úterý 5.11.)
+     Ranní Lee Fleib: „Já bych řekl, že nikdy nechci dělat něco jiného. Ale jako každý rok mě to bavilo, protože jsem měl pocit, že mám mít více pracovních povinností, než když mám dělat věci jinak. V plánu mám být na začátku s nějakou vášní a dostat se do něčeho takového a tím, jak dělám něco nového. Ale to je pro mě hodně důležité, když budu dělat hodně věcí. A teď si představte, co se děje v tomto světě a co bude dál…“ (čtvrtek 10.10.)
+     Bessing: „Tak jako to dělám, tak i já chodím do školy a tam se cítím dobře. Takže bych si přála ten váš projekt.“ (úterý 5.11.)
+     Anton Bessing: „Už jste měli nějaký nápad a chtěli
+
+  krok  6050/15000 │ loss 3,813 │ lr 3.50e-04 │ 39.1k tok/s │ čas 1:36:22 │ zbývá ~2:22:34
+  krok  6100/15000 │ loss 3,826 │ lr 3.48e-04 │ 39.1k tok/s │ čas 1:37:09 │ zbývá ~2:21:45
+  krok  6150/15000 │ loss 3,794 │ lr 3.46e-04 │ 39.1k tok/s │ čas 1:37:57 │ zbývá ~2:20:57
+  krok  6200/15000 │ loss 3,810 │ lr 3.44e-04 │ 39.1k tok/s │ čas 1:38:44 │ zbývá ~2:20:08
+  krok  6250/15000 │ loss 3,816 │ lr 3.41e-04 │ 39.1k tok/s │ čas 1:39:31 │ zbývá ~2:19:19
+  krok  6300/15000 │ loss 3,796 │ lr 3.39e-04 │ 39.1k tok/s │ čas 1:40:18 │ zbývá ~2:18:31
+  krok  6350/15000 │ loss 3,805 │ lr 3.37e-04 │ 39.1k tok/s │ čas 1:41:05 │ zbývá ~2:17:42
+  krok  6400/15000 │ loss 3,788 │ lr 3.34e-04 │ 39.1k tok/s │ čas 1:41:52 │ zbývá ~2:16:53
+  krok  6450/15000 │ loss 3,802 │ lr 3.32e-04 │ 39.1k tok/s │ čas 1:42:39 │ zbývá ~2:16:05
+  krok  6500/15000 │ loss 3,787 │ lr 3.30e-04 │ 39.1k tok/s │ čas 1:43:27 │ zbývá ~2:15:16
+
+  [EVAL krok 6500] val_corpus BPC 1,433 (loss 3,845) │ val_velryba BPC 1,901 (loss 4,512)  * nejlepší, uloženo
+     Kapitán Achab Bahamota
+     - Aquamar Godard je známý tím, že v roce 1908 byl jeho otec zvolen do funkce prezidenta a také v jeho smrti se stal prezidentem. Jeho rodiče byli také pohřbeni na oltáři, který se jmenoval Santa Barmy (Aquamar Godard). Po smrti jeho otce se v této době začalo dařit od Boha, po němž bylo uvězněno mnoho lidí, kteří ho pronásledovali. Aquamar Godard v té době působil jako prezident na Pankráci (Human Castle) a později jako prezident sloužil také jako prezident, který se zasloužil o jeho propuštění.
+     - Aquamar Godard v této době zastával funkci prezidenta, kde působil jako generální tajemník. Byl zde v roce 1907 zvolen generálním ředitelem a prezidentem, který založil svou funkci, poté působil jako prezident. V roce 1921 byl jmenován guvernérem státu, kde se stal ministrem. V roce 1938 pak získal další funkce, od roku 1966 také funkci prezidenta.
+     - Aquamar Godard byl známý tím, že pracoval ve vedení společnosti pro obranu státu, v roce 1991 působil jako ministr obrany a po odchodu do důchodu byl také jmenován prezidentem. V roce 1990 se stal členem výboru strany, což byl první předseda vlády. O rok později se stal předsedou České komory pro bezpečnost a bezpečnostní politiku. V roce 1992 byl zvolen redaktorem v sekci Národní noviny. V letech 1991 až 2003 byl ředitelem Hospodářských novin a
+
+  krok  6550/15000 │ loss 3,790 │ lr 3.27e-04 │ 39.1k tok/s │ čas 1:44:20 │ zbývá ~2:14:36
+  krok  6600/15000 │ loss 3,784 │ lr 3.25e-04 │ 39.1k tok/s │ čas 1:45:07 │ zbývá ~2:13:48
+  krok  6650/15000 │ loss 3,774 │ lr 3.23e-04 │ 39.1k tok/s │ čas 1:45:55 │ zbývá ~2:12:59
+  krok  6700/15000 │ loss 3,759 │ lr 3.20e-04 │ 39.1k tok/s │ čas 1:46:42 │ zbývá ~2:12:10
+  krok  6750/15000 │ loss 3,773 │ lr 3.18e-04 │ 39.1k tok/s │ čas 1:47:29 │ zbývá ~2:11:22
+  krok  6800/15000 │ loss 3,780 │ lr 3.16e-04 │ 39.1k tok/s │ čas 1:48:16 │ zbývá ~2:10:33
+  krok  6850/15000 │ loss 3,764 │ lr 3.13e-04 │ 39.1k tok/s │ čas 1:49:03 │ zbývá ~2:09:45
+  krok  6900/15000 │ loss 3,766 │ lr 3.11e-04 │ 39.1k tok/s │ čas 1:49:50 │ zbývá ~2:08:56
+  krok  6950/15000 │ loss 3,766 │ lr 3.09e-04 │ 39.1k tok/s │ čas 1:50:37 │ zbývá ~2:08:08
+  krok  7000/15000 │ loss 3,774 │ lr 3.06e-04 │ 39.1k tok/s │ čas 1:51:24 │ zbývá ~2:07:19
+
+  [EVAL krok 7000] val_corpus BPC 1,423 (loss 3,816) │ val_velryba BPC 1,889 (loss 4,482)  * nejlepší, uloženo
+     Kapitán Achabóš je znám svými kresbami, které se dochovaly dodnes.
+     - Olive
+     Olive se narodil v roce 1974 v kalifornské provincii Senegalu, v obci Lagos a na ostrově Madagaskar se nachází několik vesnic s více než 40 000 obyvateli. V roce 2014 zde byl objeven nejstarší dochovaný a nejstarší dochovaný kamenný kříž, který byl roku 1999 přestavěn v rámci projektu „Kalhopiz.cz“.
+     - Kulhopiz
+     Olive je velmi zachovalý a vzácně zachovaný dům v zemi Achilfico, ve které jsou uloženy vzácné archeologické nálezy. Z tohoto období byla nalezena v první zmínce o „Medvědě“, která je dnes součástí vesnice Senja.
+     
+     O nás
+     Jsme specialisté v oboru leaderů a v oblasti leadership.
+     Naše služby
+     Na základě zkušeností našich zákazníků používáme naše produkty z našich produktů:
+     Pronájem leadership
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+     pro firemní školení
+
+  krok  7050/15000 │ loss 3,746 │ lr 3.04e-04 │ 39.2k tok/s │ čas 1:52:18 │ zbývá ~2:06:39
+  krok  7100/15000 │ loss 3,740 │ lr 3.01e-04 │ 39.1k tok/s │ čas 1:53:06 │ zbývá ~2:05:50
+  krok  7150/15000 │ loss 3,751 │ lr 2.99e-04 │ 39.1k tok/s │ čas 1:53:53 │ zbývá ~2:05:02
+  krok  7200/15000 │ loss 3,744 │ lr 2.97e-04 │ 39.1k tok/s │ čas 1:54:40 │ zbývá ~2:04:13
+  krok  7250/15000 │ loss 3,738 │ lr 2.94e-04 │ 39.1k tok/s │ čas 1:55:27 │ zbývá ~2:03:25
+  krok  7300/15000 │ loss 3,760 │ lr 2.92e-04 │ 39.1k tok/s │ čas 1:56:14 │ zbývá ~2:02:36
+  krok  7350/15000 │ loss 3,743 │ lr 2.89e-04 │ 39.1k tok/s │ čas 1:57:01 │ zbývá ~2:01:48
+  krok  7400/15000 │ loss 3,741 │ lr 2.87e-04 │ 39.1k tok/s │ čas 1:57:48 │ zbývá ~2:00:59
+  krok  7450/15000 │ loss 3,730 │ lr 2.85e-04 │ 39.1k tok/s │ čas 1:58:35 │ zbývá ~2:00:11
+  krok  7500/15000 │ loss 3,728 │ lr 2.82e-04 │ 39.1k tok/s │ čas 1:59:22 │ zbývá ~1:59:22
+
+  [EVAL krok 7500] val_corpus BPC 1,413 (loss 3,791) │ val_velryba BPC 1,887 (loss 4,478)  * nejlepší, uloženo
+     Kapitán Achabas se ocitá na ostrově Aquamarum, kde je k dispozici více než 100 nových arkádových herních automatů.
+     Ukázka hry
+     Minimalistický herní svět s vysokým výkyvem
+     Poloha a historie hry
+     Na mapě najdete více než 40 her a seriálů. Hra obsahuje 20 různých her včetně:
+     - Postavíte si dům, po kterém toužíte
+     - Období hry: 3 dny
+     - Pokojové části: 2 noci
+     - Pojištění: 1x denně
+     - Poplatek za herní zážitek: 5 tisíc
+     Jak se vám líbilo? Najděte si místo v blízkosti tohoto města!
+     Na mapě najdete více než 200 herních portálů pro hraní, jako jsou:
+     1x herní balíček a 1x multiplayer
+     2x PC a 4 GB volného místa
+     3x USB port
+     Výbava:
+     Startovné zdarma
+     Plusy:
+     Fitness
+     Ukázka hry
+     Hrajte online hry.
+     
+     Přijeďte na cestu, za kterou byste si rádi postavili dům, nebo se k němu přiučíte s tím, že jste ve vlastním bytě i s vlastní koupelnou. A pokud budete chtít, můžete zkusit třeba na ulici na terase. Na terase je samozřejmě možné posedět v kuchyni, ale také si odpočinout v přírodní zahradě. Můžete si tak odpočinout a relaxovat v terase. A nejen pro to je ta správná cesta!
+     Na terasu
+
+  krok  7550/15000 │ loss 3,722 │ lr 2.80e-04 │ 39.2k tok/s │ čas 2:00:16 │ zbývá ~1:58:40
+  krok  7600/15000 │ loss 3,719 │ lr 2.77e-04 │ 39.1k tok/s │ čas 2:01:03 │ zbývá ~1:57:52
+  krok  7650/15000 │ loss 3,733 │ lr 2.75e-04 │ 39.1k tok/s │ čas 2:01:50 │ zbývá ~1:57:04
+  krok  7700/15000 │ loss 3,720 │ lr 2.73e-04 │ 39.1k tok/s │ čas 2:02:37 │ zbývá ~1:56:15
+  krok  7750/15000 │ loss 3,721 │ lr 2.70e-04 │ 39.1k tok/s │ čas 2:03:25 │ zbývá ~1:55:27
+  krok  7800/15000 │ loss 3,726 │ lr 2.68e-04 │ 39.1k tok/s │ čas 2:04:12 │ zbývá ~1:54:38
+  krok  7850/15000 │ loss 3,705 │ lr 2.65e-04 │ 39.1k tok/s │ čas 2:04:59 │ zbývá ~1:53:50
+  krok  7900/15000 │ loss 3,719 │ lr 2.63e-04 │ 39.1k tok/s │ čas 2:05:46 │ zbývá ~1:53:02
+  krok  7950/15000 │ loss 3,722 │ lr 2.61e-04 │ 39.1k tok/s │ čas 2:06:33 │ zbývá ~1:52:13
+  krok  8000/15000 │ loss 3,728 │ lr 2.58e-04 │ 39.1k tok/s │ čas 2:07:20 │ zbývá ~1:51:25
+
+  [EVAL krok 8000] val_corpus BPC 1,405 (loss 3,768) │ val_velryba BPC 1,881 (loss 4,463)  * nejlepší, uloženo
+     Kapitán Achabova týmu.
+     
+     Zaslal si do redakce e-mail, kde jsem se setkal s Ondřejem Kolářem, který byl v minulosti na volné noze. Ten, kdo chtěl být s jeho kolegou a ředitelem (případně se ho ptali, zda má v plánu pracovat na své práci) a tak dále. Popsal, co dělal a pak měl řešit. Přišel o něj, ale neměl problém se dohodnout.
+     Pohled je velice důležitý. Na otázku, proč mu tedy nastoupit do funkce nového šéfa, zda mu vůbec půjde do práce, odpověděl: "Jak to bude dál?“
+     „To by nebylo možné,“ odpověděl na otázku. „No, a teď, než se z toho něco stane, tak to musíš zkusit.“
+     Brankář Achabova týmu:
+     „Ono to není v pořádku. Ale je potřeba mít tu možnost se domluvit s kolegou? Bude nějaká změna v týmu jako by byl nějaký problém?“
+     Neříkal, že by to bylo v pořádku. „Ach, já jsem ho ani neviděl, byl jsem na něj pyšný, ale nerad bych byl v kontaktu s kolegou, co měl problém, ale jak jste si mysleli, že vám je špatně. Nechal jsem ho udělat, aby byl na vaší práci a pak se mu to do té míry dalo.“
+     Citátoval z jiného úhlu a nechal ho v klidu usnout. Ach, asi by si měl myslet, že by byl
+
+  krok  8050/15000 │ loss 3,701 │ lr 2.56e-04 │ 39.2k tok/s │ čas 2:08:14 │ zbývá ~1:50:42
+  krok  8100/15000 │ loss 3,700 │ lr 2.53e-04 │ 39.1k tok/s │ čas 2:09:01 │ zbývá ~1:49:54
+  krok  8150/15000 │ loss 3,702 │ lr 2.51e-04 │ 39.1k tok/s │ čas 2:09:48 │ zbývá ~1:49:06
+  krok  8200/15000 │ loss 3,690 │ lr 2.49e-04 │ 39.1k tok/s │ čas 2:10:35 │ zbývá ~1:48:17
+  krok  8250/15000 │ loss 3,692 │ lr 2.46e-04 │ 39.1k tok/s │ čas 2:11:22 │ zbývá ~1:47:29
+  krok  8300/15000 │ loss 3,711 │ lr 2.44e-04 │ 39.1k tok/s │ čas 2:12:09 │ zbývá ~1:46:41
+  krok  8350/15000 │ loss 3,689 │ lr 2.42e-04 │ 39.1k tok/s │ čas 2:12:57 │ zbývá ~1:45:53
+  krok  8400/15000 │ loss 3,685 │ lr 2.39e-04 │ 39.1k tok/s │ čas 2:13:44 │ zbývá ~1:45:04
+  krok  8450/15000 │ loss 3,671 │ lr 2.37e-04 │ 39.1k tok/s │ čas 2:14:31 │ zbývá ~1:44:16
+  krok  8500/15000 │ loss 3,684 │ lr 2.34e-04 │ 39.1k tok/s │ čas 2:15:18 │ zbývá ~1:43:28
+
+  [EVAL krok 8500] val_corpus BPC 1,396 (loss 3,745) │ val_velryba BPC 1,867 (loss 4,430)  * nejlepší, uloženo
+     Kapitán Achab z Kalaba je od roku 1927 jedničkou na světě.
+     - Oliva
+     - Výtažek z kapra
+     - Listy na semena
+     - Sůl
+     - Zeleninový vývar
+     - Zelený čaj
+     - Sůl a sůl
+     - Sůl
+     - Zrníčka
+     - Šťáva
+     - Ořechy a semínka
+     - Křenová šťáva
+     - Žloutky
+     - Pomerančový olej
+     - Křenová šťáva
+     - Lžíce na semenáčky
+     - Sůl
+     - Oříšky
+     - Sůl
+     - Pepř
+     - Čokoláda
+     - Šťáva
+     - Křenová šťáva
+     - Rajčata
+     - Vejce
+     - Oliva
+     - Voda
+     - Slaný cukr
+     - Čaj
+     - Zázvor, pomeranče
+     - Česnek
+     - Sýr
+     - Sýr
+     - Sůl
+     - Vejce
+     - Sůl
+     - Likvidátory
+     - Tuk z ovoce a zeleniny
+     - Ryby
+     - Ořechy a papriky
+     - Kokosový olej
+     - Tuk ze semínek
+     - Voda
+     - Sýr
+     - Mýdlo
+     - Voda
+     - Voda
+     - Zralé plody
+     - Olej
+     - Zázvor
+     - Olivovník
+     - Koření
+     - Šťáva
+     - Sůl
+     
+
+  krok  8550/15000 │ loss 3,686 │ lr 2.32e-04 │ 39.2k tok/s │ čas 2:16:12 │ zbývá ~1:42:44
+  krok  8600/15000 │ loss 3,686 │ lr 2.30e-04 │ 39.1k tok/s │ čas 2:16:59 │ zbývá ~1:41:56
+  krok  8650/15000 │ loss 3,670 │ lr 2.27e-04 │ 39.1k tok/s │ čas 2:17:46 │ zbývá ~1:41:08
+  krok  8700/15000 │ loss 3,661 │ lr 2.25e-04 │ 39.1k tok/s │ čas 2:18:33 │ zbývá ~1:40:20
+  krok  8750/15000 │ loss 3,666 │ lr 2.23e-04 │ 39.1k tok/s │ čas 2:19:20 │ zbývá ~1:39:31
+  krok  8800/15000 │ loss 3,653 │ lr 2.20e-04 │ 39.1k tok/s │ čas 2:20:07 │ zbývá ~1:38:43
+  krok  8850/15000 │ loss 3,677 │ lr 2.18e-04 │ 39.1k tok/s │ čas 2:20:54 │ zbývá ~1:37:55
+  krok  8900/15000 │ loss 3,670 │ lr 2.16e-04 │ 39.1k tok/s │ čas 2:21:41 │ zbývá ~1:37:07
+  krok  8950/15000 │ loss 3,676 │ lr 2.13e-04 │ 39.1k tok/s │ čas 2:22:29 │ zbývá ~1:36:19
+  krok  9000/15000 │ loss 3,662 │ lr 2.11e-04 │ 39.1k tok/s │ čas 2:23:16 │ zbývá ~1:35:30
+
+  [EVAL krok 9000] val_corpus BPC 1,387 (loss 3,721) │ val_velryba BPC 1,858 (loss 4,408)  * nejlepší, uloženo
+     Kapitán Achabson se dopustil přestupu na prezidenta, ale jeho odvolání bylo zrušeno.
+     "Sám si uvědomuji, že pokud bude mít prezident právo na jeho rezignaci v Rusku, tak může rozhodnout o novém stavu," uvedl prezident. Na tom je ještě něco jiného - například v případě vstupu do NATO v roce 2014 bylo v pondělí podle něj asi 94 procent občanů USA a 155 procent z nich bylo zraněno.
+     "Zahraniční politika migrantů a terorismu. Je to jedna z věcí, která migranty trápí. Zahraniční politika migrantů a terorismu je velmi důležitá," míní. "Je to otázka názoru, že USA jsou připraveni na to, aby se s nimi mohl spojit, ne aby jim zabránili nebo to nezvládli," dodal.
+     Dodal, že vláda v USA není jedinou zemí, kterou lze přijmout, protože není závislá na zemi. V případě Ruska má být ve většině případů povolena státní kontrola, která by mohla jít přes Ukrajinu a Evropskou unii až do NATO.
+     Diskuse
+     Nejdiskutovanější názory
+     - 1 hlasOndra: Napřed jsi pogratuloval v České televizi. Tak vypadáš...
+     - 2 hlasyOdpovím na twitteru. Velice ti děkuji.
+     - 3 hlasyOdpovím na twitteru. Takhle se teď rozcházíme...
+     - 4 hlasyOdpovím na twitteru. Ahoj, já to mám jakže tak že si tam někdo napíše o sobě
+
+  krok  9050/15000 │ loss 3,666 │ lr 2.09e-04 │ 39.1k tok/s │ čas 2:24:09 │ zbývá ~1:34:47
+  krok  9100/15000 │ loss 3,662 │ lr 2.06e-04 │ 39.1k tok/s │ čas 2:24:57 │ zbývá ~1:33:58
+  krok  9150/15000 │ loss 3,666 │ lr 2.04e-04 │ 39.1k tok/s │ čas 2:25:44 │ zbývá ~1:33:10
+  krok  9200/15000 │ loss 3,661 │ lr 2.02e-04 │ 39.1k tok/s │ čas 2:26:31 │ zbývá ~1:32:22
+  krok  9250/15000 │ loss 3,652 │ lr 2.00e-04 │ 39.1k tok/s │ čas 2:27:18 │ zbývá ~1:31:34
+  krok  9300/15000 │ loss 3,637 │ lr 1.97e-04 │ 39.1k tok/s │ čas 2:28:05 │ zbývá ~1:30:46
+  krok  9350/15000 │ loss 3,647 │ lr 1.95e-04 │ 39.1k tok/s │ čas 2:28:52 │ zbývá ~1:29:58
+  krok  9400/15000 │ loss 3,639 │ lr 1.93e-04 │ 39.1k tok/s │ čas 2:29:39 │ zbývá ~1:29:09
+  krok  9450/15000 │ loss 3,624 │ lr 1.91e-04 │ 39.1k tok/s │ čas 2:30:27 │ zbývá ~1:28:21
+  krok  9500/15000 │ loss 3,658 │ lr 1.88e-04 │ 39.1k tok/s │ čas 2:31:14 │ zbývá ~1:27:33
+
+  [EVAL krok 9500] val_corpus BPC 1,379 (loss 3,700) │ val_velryba BPC 1,851 (loss 4,392)  * nejlepší, uloženo
+     Kapitán Achabson se po delší době vrátil do vlasti, ale brzy se stal členem. Po několika sezonách si uvědomil, že jeho manželka je v současnosti na správném místě.
+     „Můj přítel, kterého jsem potkal, by rád přežil,“ prohlásil. „Je to moje první přítelkyně. Když jsem odcházel, bylo to krásné. Je to láska.“
+     Zpěvačka si díky svému hlasu získala pozici mezi hollywoodskými hvězdami a svou roli ve snímku Viganin v hlavní roli. V rozhovoru pro televizní stanici Prima Comedy uvedl, že jí patří velký dík.
+     A co říct ostatním?
+     
+     PŘÍBĚH: Fotky s nápisem
+     Reklama
+     E-shop
+     Fotky s nápisem:
+     Vložit do košíku
+     vložíte zboží do košíku a vyplníte svůj nákupní košík.
+     Do košíku vkládáte e-mail s textem "POKROČIL" nebo "POKROČIL".
+     Prosím, aby se vám zobrazily všechny obrázky z tohoto inzerátu a aby vás nerušily při jejich odletu z místa určení! Pokud by měl někdo zájem na zobrazení těchto obrázků, prosím, navštivte naši stránku na Facebooku či Facebooku!
+     
+     Změna podmínek poskytování služeb
+     Na základě vaší žádosti a žádosti o potvrzení Vás budeme kontaktovat na telefonním čísle +420 722 524 420.
+     Od tohoto data Vám chceme nabídnout informace o našich službách. Změny podmínek pro poskytování služeb
+
+  krok  9550/15000 │ loss 3,636 │ lr 1.86e-04 │ 39.1k tok/s │ čas 2:32:08 │ zbývá ~1:26:49
+  krok  9600/15000 │ loss 3,636 │ lr 1.84e-04 │ 39.1k tok/s │ čas 2:32:55 │ zbývá ~1:26:01
+  krok  9650/15000 │ loss 3,628 │ lr 1.82e-04 │ 39.1k tok/s │ čas 2:33:42 │ zbývá ~1:25:13
+  krok  9700/15000 │ loss 3,625 │ lr 1.80e-04 │ 39.1k tok/s │ čas 2:34:29 │ zbývá ~1:24:25
+  krok  9750/15000 │ loss 3,619 │ lr 1.77e-04 │ 39.1k tok/s │ čas 2:35:16 │ zbývá ~1:23:36
+  krok  9800/15000 │ loss 3,618 │ lr 1.75e-04 │ 39.1k tok/s │ čas 2:36:03 │ zbývá ~1:22:48
+  krok  9850/15000 │ loss 3,621 │ lr 1.73e-04 │ 39.1k tok/s │ čas 2:36:51 │ zbývá ~1:22:00
+  krok  9900/15000 │ loss 3,630 │ lr 1.71e-04 │ 39.1k tok/s │ čas 2:37:38 │ zbývá ~1:21:12
+  krok  9950/15000 │ loss 3,626 │ lr 1.69e-04 │ 39.1k tok/s │ čas 2:38:25 │ zbývá ~1:20:24
+  krok 10000/15000 │ loss 3,621 │ lr 1.67e-04 │ 39.1k tok/s │ čas 2:39:12 │ zbývá ~1:19:36
+
+  [EVAL krok 10000] val_corpus BPC 1,372 (loss 3,681) │ val_velryba BPC 1,847 (loss 4,384)  * nejlepší, uloženo
+     Kapitán Achabanu. „V pondělí večer byl v Praze, na letišti v Bratislavě, v O2 areně, ale nebyl,“ dodal.
+     Vedení pražské policie označilo případ za vážný. Ukázalo se, že incidenty byly zaznamenány právě u něj. „Zadržený muž byl v době útoku zraněn,“ popsal mluvčí krajských hasičů Michal Koch.
+     Policie po zásahu z nemocnice vyšetřuje přítomnost muže, který podle policie jednal s policií. Napadený muž je na místě.
+     
+     Rád bych poděkoval všem dobrovolníkům za podporu při řešení problematiky. I díky nim jsem mohl přispět k budování důvěry, která byla klíčem ke změně prostředí ve společnosti, což v dnešní době znamená velmi náročné práce na vývoji a modernizaci všech procesů v této oblasti.
+     Prosím, pomozte mi, aby se v současné době zlepšily možnosti tohoto přístupu, takže mě to stojí spoustu energie, času, energie a také času.
+     Děkuji všem za trpělivost a těším se na další ročník 🙂
+     S pozdravem
+     Venku byl krásný, ale na celý život mě to moc mrzí. V úterý a čtvrtek jsem se měl možnost přihlásit do soutěže o Nejlepší projekty roku 2019 v Praze, která je na programu již od začátku roku 2019. V Praze jsem si vzal přihlášku a do soutěže jsme vložili ještě jedno ocenění.
+     Sdílet na sociálních sítích
+     
+     Na konci září proběhla pro Vás tisková zpráva k zahájení prodeje nového domu s
+
+  krok 10050/15000 │ loss 3,613 │ lr 1.65e-04 │ 39.1k tok/s │ čas 2:40:06 │ zbývá ~1:18:51
+  krok 10100/15000 │ loss 3,599 │ lr 1.63e-04 │ 39.1k tok/s │ čas 2:40:53 │ zbývá ~1:18:03
+  krok 10150/15000 │ loss 3,607 │ lr 1.60e-04 │ 39.1k tok/s │ čas 2:41:40 │ zbývá ~1:17:15
+  krok 10200/15000 │ loss 3,605 │ lr 1.58e-04 │ 39.1k tok/s │ čas 2:42:27 │ zbývá ~1:16:27
+  krok 10250/15000 │ loss 3,608 │ lr 1.56e-04 │ 39.1k tok/s │ čas 2:43:14 │ zbývá ~1:15:39
+  krok 10300/15000 │ loss 3,601 │ lr 1.54e-04 │ 39.1k tok/s │ čas 2:44:01 │ zbývá ~1:14:51
+  krok 10350/15000 │ loss 3,606 │ lr 1.52e-04 │ 39.1k tok/s │ čas 2:44:49 │ zbývá ~1:14:03
+  krok 10400/15000 │ loss 3,606 │ lr 1.50e-04 │ 39.1k tok/s │ čas 2:45:36 │ zbývá ~1:13:15
+  krok 10450/15000 │ loss 3,598 │ lr 1.48e-04 │ 39.1k tok/s │ čas 2:46:23 │ zbývá ~1:12:27
+  krok 10500/15000 │ loss 3,594 │ lr 1.46e-04 │ 39.1k tok/s │ čas 2:47:10 │ zbývá ~1:11:39
+
+  [EVAL krok 10500] val_corpus BPC 1,366 (loss 3,664) │ val_velryba BPC 1,840 (loss 4,367)  * nejlepší, uloženo
+     Kapitán Achab v rozhovoru pro ČTK řekl, že se jedná o jeho poslední vítězství. „Nebudu říkat, co mi bude stát,“ dodal.
+     Vedení Ahabaha se však již několikrát v minulosti pletlo na to, že by bylo možné se s Achabasem setkat a jednat tak i v dalších oblastech, například ve školství nebo v zemědělství.
+     Ahabah si položil otázku, jestli se Achabasovi podařilo úspěšně navázat kontakt se svým kolegou, který v roce 2014 získal zakázku na vybudování nového závodu na výrobu acidofilního krému na klouby Achabasovych živičných krmných směsí. O dva roky později byl Achabas jmenován šéfem Achabasovych žiavin Achabas, který je jedním z předních výrobců krému na klouby Achabasovach živičných krmítcích.
+     Achabasovach živičných krmiv
+     „Jsem velmi potěšen, že se Achabas stal členem Achabasu. Jsem hrdý na to, že se díky Achabasovi mohu připojit ke svým článkům na našich stránkách, které mám k dispozici,“ řekl Achabas.
+     O dva měsíce později jej navštívil další pacient a jeho syn, Evans Clarkson, který byl po návratu na farmu v roce 2014 jedním ze zakládajících členů týmu Achabasovach žiavin A
+
+  krok 10550/15000 │ loss 3,592 │ lr 1.44e-04 │ 39.1k tok/s │ čas 2:48:04 │ zbývá ~1:10:53
+  krok 10600/15000 │ loss 3,595 │ lr 1.42e-04 │ 39.1k tok/s │ čas 2:48:51 │ zbývá ~1:10:05
+  krok 10650/15000 │ loss 3,601 │ lr 1.40e-04 │ 39.1k tok/s │ čas 2:49:38 │ zbývá ~1:09:17
+  krok 10700/15000 │ loss 3,590 │ lr 1.39e-04 │ 39.1k tok/s │ čas 2:50:26 │ zbývá ~1:08:29
+  krok 10750/15000 │ loss 3,596 │ lr 1.37e-04 │ 39.1k tok/s │ čas 2:51:13 │ zbývá ~1:07:41
+  krok 10800/15000 │ loss 3,577 │ lr 1.35e-04 │ 39.1k tok/s │ čas 2:52:00 │ zbývá ~1:06:53
+  krok 10850/15000 │ loss 3,593 │ lr 1.33e-04 │ 39.1k tok/s │ čas 2:52:47 │ zbývá ~1:06:05
+  krok 10900/15000 │ loss 3,582 │ lr 1.31e-04 │ 39.1k tok/s │ čas 2:53:34 │ zbývá ~1:05:17
+  krok 10950/15000 │ loss 3,589 │ lr 1.29e-04 │ 39.1k tok/s │ čas 2:54:21 │ zbývá ~1:04:29
+  krok 11000/15000 │ loss 3,578 │ lr 1.27e-04 │ 39.1k tok/s │ čas 2:55:08 │ zbývá ~1:03:41
+
+  [EVAL krok 11000] val_corpus BPC 1,359 (loss 3,646) │ val_velryba BPC 1,831 (loss 4,346)  * nejlepší, uloženo
+     Kapitán Achabana.
+     V pondělí se konala v Kongresovém centru na jihu země konference v německém Göteborgu, která se konala dne 25. září v katedrále Sükfurt.
+     Mistrovství ČR a NATO (BR)
+     Mezinárodní organizace NATO (BR) byla založena v roce 1992. Po vzniku federace byly založeny a uskutečňovány jednodenní akce pořádané organizací BR, o které je dnes možno diskutovat.
+     Letošní konference se zaměřila na to, zda jde spíše o první evropskou konferenci, či nikoliv.
+     První konference se konala 23. června v Madridu. Na jejím rámci byla spuštěna česká mezinárodní organizace NATO. V listopadu se na ní sešli účastníci v hlavním městě Amsterdamu, aby spolupořádali setkání s polskou skupinou, kterou si připravili o členství.
+     Kurz pro členy byl koncipován jako „domácí akce“. Tato akce se týká účasti veřejnosti v programu i mimo něj – ve dnech 19. až 20. září. Součástí programu byly přednášky na téma: „Posluchači jsou vždy přítomni v zahraničí“ a „Co je v kurzu“, které se bude konat na konci května.
+     Plány na následující období:
+     - Evropa je v EU na úrovni EU, což je plán Evropské unie. Naším úkolem bylo připravit tuto politiku do roku 2008. V současnosti EU pracuje pro své členské státy a pomáhá ji v dalším vývoji. Je to pro členské státy, jejichž členská země může mít členství
+
+  krok 11050/15000 │ loss 3,591 │ lr 1.26e-04 │ 39.1k tok/s │ čas 2:56:02 │ zbývá ~1:02:56
+  krok 11100/15000 │ loss 3,584 │ lr 1.24e-04 │ 39.1k tok/s │ čas 2:56:50 │ zbývá ~1:02:08
+  krok 11150/15000 │ loss 3,575 │ lr 1.22e-04 │ 39.1k tok/s │ čas 2:57:37 │ zbývá ~1:01:20
+  krok 11200/15000 │ loss 3,572 │ lr 1.20e-04 │ 39.1k tok/s │ čas 2:58:24 │ zbývá ~1:00:32
+  krok 11250/15000 │ loss 3,572 │ lr 1.19e-04 │ 39.1k tok/s │ čas 2:59:11 │ zbývá ~59:44
+  krok 11300/15000 │ loss 3,557 │ lr 1.17e-04 │ 39.1k tok/s │ čas 2:59:58 │ zbývá ~58:56
+  krok 11350/15000 │ loss 3,579 │ lr 1.15e-04 │ 39.1k tok/s │ čas 3:00:45 │ zbývá ~58:08
+  krok 11400/15000 │ loss 3,571 │ lr 1.13e-04 │ 39.1k tok/s │ čas 3:01:32 │ zbývá ~57:20
+  krok 11450/15000 │ loss 3,585 │ lr 1.12e-04 │ 39.1k tok/s │ čas 3:02:20 │ zbývá ~56:32
+  krok 11500/15000 │ loss 3,554 │ lr 1.10e-04 │ 39.1k tok/s │ čas 3:03:07 │ zbývá ~55:44
+
+  [EVAL krok 11500] val_corpus BPC 1,354 (loss 3,631) │ val_velryba BPC 1,822 (loss 4,324)  * nejlepší, uloženo
+     Kapitán Achab má na krku lebky a noze, ale jeho ruce jsou roztáhlé. Achab si může být jistý, že pokud bude mít hlavu vzpřímenou, tak se ho zeptáte. Ahab si musí všimnout, že ho ucítíte na obličeji, když mu začne bolet nohy, jak se mu to zdá. Achb: No, to víte, když máte obličej roztažený, protože to vypadá, že to není možné, to nemůže být v pořádku. Ale Achab si myslím, že to je dobře. Ale já vím, že když Achab vidí, co vidí, to řekne.
+     Potíže s Achabovi
+     Achab má velmi dobrý pocit z jeho obličeje, jako by se mu v očích proklínal obličej. Achab vidí, že se díval do očí. Achab má na hlavě ležet a líbat. Achab chce vědět, že jeho ruce jsou úplně ponořeny, takže může vidět jeho tělo. Achb: No, ten člověk má prsty na krku, achab ho učil. Achab říká: No, co? Achab tvrdí, že je to pravda. Ale co Achab? To není pravda, protože jeho obličej je hluboký. Achab si také myslí, že to není pravda. Achab řekne, že to je pravda, ale nevědomě. Achab dodává, že to není pravda
+
+  krok 11550/15000 │ loss 3,551 │ lr 1.08e-04 │ 39.1k tok/s │ čas 3:04:01 │ zbývá ~54:58
+  krok 11600/15000 │ loss 3,560 │ lr 1.07e-04 │ 39.1k tok/s │ čas 3:04:48 │ zbývá ~54:10
+  krok 11650/15000 │ loss 3,559 │ lr 1.05e-04 │ 39.1k tok/s │ čas 3:05:35 │ zbývá ~53:22
+  krok 11700/15000 │ loss 3,553 │ lr 1.04e-04 │ 39.1k tok/s │ čas 3:06:22 │ zbývá ~52:34
+  krok 11750/15000 │ loss 3,557 │ lr 1.02e-04 │ 39.1k tok/s │ čas 3:07:09 │ zbývá ~51:46
+  krok 11800/15000 │ loss 3,551 │ lr 1.01e-04 │ 39.1k tok/s │ čas 3:07:56 │ zbývá ~50:58
+  krok 11850/15000 │ loss 3,562 │ lr 9.91e-05 │ 39.1k tok/s │ čas 3:08:44 │ zbývá ~50:10
+  krok 11900/15000 │ loss 3,562 │ lr 9.76e-05 │ 39.1k tok/s │ čas 3:09:31 │ zbývá ~49:22
+  krok 11950/15000 │ loss 3,554 │ lr 9.62e-05 │ 39.1k tok/s │ čas 3:10:18 │ zbývá ~48:34
+  krok 12000/15000 │ loss 3,549 │ lr 9.47e-05 │ 39.1k tok/s │ čas 3:11:05 │ zbývá ~47:46
+
+  [EVAL krok 12000] val_corpus BPC 1,349 (loss 3,619) │ val_velryba BPC 1,820 (loss 4,319)  * nejlepší, uloženo
+     Kapitán Achab: Válka s Impériem, boj o moc a boje. Po několika dnech mi ale došlo, že se situace zlepšuje, že se země vzpamatovává a bude lepší se stát obětí.
+     Mrtvých je na seznamu méně než pět, ale s největší pravděpodobností to není tak, jak bylo. Když už teď vidím, co dělají v Evropě a na Ukrajině, tak to asi nic nemění. K tomu, aby lidé byli připraveni a byli schopni se přizpůsobit a žít.
+     „Pane prezidente,“ odpověděla na otázku.
+     Na základě těchto informací se rozhodl ukončit válku.
+     Jak to vidí?
+     Došlo k nějaké nečinnosti.
+     Posádka Agadiru-Ašláma, která byla ve vývoji. Zlepšila se nejen schopnost reagovat, ale i schopnost komunikace a spolupráce, která měla být postavena na silných emocích. Ale i schopnost komunikovat, takže bylo možné vést válku.
+     Známé osobnosti jako Ahab Bach, Mae Heim, Tobias Dimitri, Moritz Organ, Elena Flugnerová, Dany Allen, Christophe Gunn, Tita Arion-Simone, Eman Watson, Javier Omnidin, Evans Crusoe či Olivera Paola. Také v souvislosti s konfliktem mezi Spojenými státy a světem, jehož se účastní všichni členové
+
+  krok 12050/15000 │ loss 3,545 │ lr 9.33e-05 │ 39.1k tok/s │ čas 3:11:59 │ zbývá ~47:00
+  krok 12100/15000 │ loss 3,551 │ lr 9.19e-05 │ 39.1k tok/s │ čas 3:12:46 │ zbývá ~46:12
+  krok 12150/15000 │ loss 3,556 │ lr 9.05e-05 │ 39.1k tok/s │ čas 3:13:33 │ zbývá ~45:24
+  krok 12200/15000 │ loss 3,556 │ lr 8.91e-05 │ 39.1k tok/s │ čas 3:14:20 │ zbývá ~44:36
+  krok 12250/15000 │ loss 3,551 │ lr 8.78e-05 │ 39.1k tok/s │ čas 3:15:07 │ zbývá ~43:48
+  krok 12300/15000 │ loss 3,547 │ lr 8.65e-05 │ 39.1k tok/s │ čas 3:15:54 │ zbývá ~43:00
+  krok 12350/15000 │ loss 3,532 │ lr 8.52e-05 │ 39.1k tok/s │ čas 3:16:42 │ zbývá ~42:12
+  krok 12400/15000 │ loss 3,558 │ lr 8.39e-05 │ 39.1k tok/s │ čas 3:17:29 │ zbývá ~41:24
+  krok 12450/15000 │ loss 3,544 │ lr 8.26e-05 │ 39.1k tok/s │ čas 3:18:16 │ zbývá ~40:37
+  krok 12500/15000 │ loss 3,551 │ lr 8.14e-05 │ 39.1k tok/s │ čas 3:19:03 │ zbývá ~39:49
+
+  [EVAL krok 12500] val_corpus BPC 1,344 (loss 3,606) │ val_velryba BPC 1,813 (loss 4,302)  * nejlepší, uloženo
+     Kapitán Achab: Válka proti terorismu a zločinům, boj o moc a zločin. Pojďme společně podívat, jak se zdá, že se jedná jen o to, aby si lidé mohli v Rusku vybudovat vlastní stát.
+     Památky
+     V posledních letech se v rámci naší mise na Ukrajině v Iráku a v Afghánistánu nachází velmi početná skupina kostelů. Jejich duchovní a materiální zázemí je velice rozmanité a především i praktické, ale zároveň mají své místo na mapě Evropy. Pořádají se zde také různé akce, jako např. na náměstí Svobody v Praze nebo na hlavním nádraží v Praze.
+     Jak se vám líbilo na místě?
+     Naši hrdinové, ať už to byli příslušníci Ašského průplavu či z jiné země, navštívili sochu císaře Františka Josefa I., která byla postavena v roce 1877.
+     O čem byste měli vědět?
+     Je to obraz, který je v našich životech výjimečný. V této době se často stává, že se naše životy a události mění v něco naprosto odlišného, co se ve společnosti dělo, když jsme se dozvěděli něco nového o událostech našeho národa. Na rozdíl od toho, co se děje v naší zemi, jsou lidé, kteří na nás nejsou sami, v tomto světě se ocitají.
+     Co vás na těchto místech nejvíce zaujalo?
+     Dokázali jsme udělat velký kus práce. Přijali jsme lidi, kteří si přáli, aby se nám jejich činy staly součástí života. Zbavili jsme se jich
+
+  krok 12550/15000 │ loss 3,533 │ lr 8.02e-05 │ 39.1k tok/s │ čas 3:19:57 │ zbývá ~39:02
+  krok 12600/15000 │ loss 3,537 │ lr 7.90e-05 │ 39.1k tok/s │ čas 3:20:44 │ zbývá ~38:14
+  krok 12650/15000 │ loss 3,535 │ lr 7.78e-05 │ 39.1k tok/s │ čas 3:21:31 │ zbývá ~37:26
+  krok 12700/15000 │ loss 3,545 │ lr 7.67e-05 │ 39.0k tok/s │ čas 3:22:18 │ zbývá ~36:38
+  krok 12750/15000 │ loss 3,521 │ lr 7.55e-05 │ 39.0k tok/s │ čas 3:23:06 │ zbývá ~35:50
+  krok 12800/15000 │ loss 3,529 │ lr 7.44e-05 │ 39.0k tok/s │ čas 3:23:53 │ zbývá ~35:03
+  krok 12850/15000 │ loss 3,509 │ lr 7.34e-05 │ 39.0k tok/s │ čas 3:24:40 │ zbývá ~34:15
+  krok 12900/15000 │ loss 3,531 │ lr 7.23e-05 │ 39.1k tok/s │ čas 3:25:27 │ zbývá ~33:27
+  krok 12950/15000 │ loss 3,544 │ lr 7.13e-05 │ 39.1k tok/s │ čas 3:26:15 │ zbývá ~32:39
+  krok 13000/15000 │ loss 3,537 │ lr 7.03e-05 │ 39.1k tok/s │ čas 3:27:02 │ zbývá ~31:51
+
+  [EVAL krok 13000] val_corpus BPC 1,340 (loss 3,595) │ val_velryba BPC 1,810 (loss 4,294)  * nejlepší, uloženo
+     Kapitán Achab: Válka je to nejhorší, co si můžete udělat.
+     Ahab: Ahab si uvědomil, že jeho vlastní život byl úplně jiný než jeho budoucí životy. Uvědomil si, že jeho život je takový, jak je to jen možné, a že ho nikdy nikdo nevrátí. Když se vrátil, řekl mu, že je to něco, co měl od sebe, a proto udělal věci, které mohl dělat, a tak jej postavil do role nějakého velkého člověka. Tak začal znovu přemýšlet o svém životě.
+     Ahab: Ona byla prostě jiná. Udělala mnoho věcí, které jí pomohlo dosáhnout svých snů. Zůstala v takové situaci, protože se snažila najít své místo v životě, ale nikdy neměla dostatek odvahy. Ale teď se vrátila zpět, aby mohla být ve stavu, který ji naplňuje. Proto se pokoušela opustit svůj život, ale nemohla si na nic vzít.
+     Bhakim: Ale ona začala říkat pravdu. A pak řekla: Vyzývám Boha, aby se vrátil domů. Neměla ani žádný důvod. Začala myslet na vše, co se stalo.
+     Ahab: Myšlenka žít pro něco, co je dobré nebo špatné, a to je dobré. Když člověk zjistí, že je šťastný a věří v Boha, jeho láska k člověku je větší než smrt a její síla. Když je člověk nespokojený, potřebuje od něj lásku. A my jsme všichni sami sebou.
+     Ahab: To
+
+  krok 13050/15000 │ loss 3,527 │ lr 6.93e-05 │ 39.1k tok/s │ čas 3:27:55 │ zbývá ~31:04
+  krok 13100/15000 │ loss 3,530 │ lr 6.83e-05 │ 39.1k tok/s │ čas 3:28:43 │ zbývá ~30:16
+  krok 13150/15000 │ loss 3,525 │ lr 6.74e-05 │ 39.1k tok/s │ čas 3:29:30 │ zbývá ~29:28
+  krok 13200/15000 │ loss 3,513 │ lr 6.65e-05 │ 39.1k tok/s │ čas 3:30:17 │ zbývá ~28:40
+  krok 13250/15000 │ loss 3,504 │ lr 6.56e-05 │ 39.1k tok/s │ čas 3:31:04 │ zbývá ~27:53
+  krok 13300/15000 │ loss 3,521 │ lr 6.47e-05 │ 39.1k tok/s │ čas 3:31:51 │ zbývá ~27:05
+  krok 13350/15000 │ loss 3,523 │ lr 6.39e-05 │ 39.1k tok/s │ čas 3:32:38 │ zbývá ~26:17
+  krok 13400/15000 │ loss 3,529 │ lr 6.30e-05 │ 39.1k tok/s │ čas 3:33:26 │ zbývá ~25:29
+  krok 13450/15000 │ loss 3,513 │ lr 6.22e-05 │ 39.1k tok/s │ čas 3:34:13 │ zbývá ~24:41
+  krok 13500/15000 │ loss 3,522 │ lr 6.15e-05 │ 39.1k tok/s │ čas 3:35:00 │ zbývá ~23:53
+
+  [EVAL krok 13500] val_corpus BPC 1,337 (loss 3,587) │ val_velryba BPC 1,808 (loss 4,289)  * nejlepší, uloženo
+     Kapitán Achab: Válka proti
+     Zpátky do Zlína.
+     Domažlická Matušova, Vranovská Matušova, v.p.s.
+     Domažlická Matušová
+     Vrany – I. část – Praha
+     Achbar a Hodkovská
+     Vrany – Dny Zlínu
+     Blanka Polanská
+     Štěpánek a Žampach
+     Kulturní areál
+     Petrova, Hrušovany
+     Č. Budějovice, Otrokovice
+     Zlín
+     Folkman
+     Závody
+     Ulice
+     Partneři:
+     Novodobá historie, Praha
+     Mapy
+     Mapy
+     Moravskoslezský kraj
+     Jihomoravské kraje
+     Královéhradecký kraj
+     Praha, Česko
+     Zlínský kraj
+     Třinec, Zlínský kraj
+     Přemyslovsko
+     
+     Agropodnik a.s.,
+     vedoucí oddělení pro služby a služby společnosti
+     Sdružení pro rozvoj měst a obcí
+     Adresa sídla:
+     Obecní úřad Sv. Václava, Vranovská 546/7,
+     110 00 Praha 10
+     Tel.:+420 723 289 326 (dále jen „obec“)
+     email@example.com
+     Telefon: +420 603 306 586
+     Zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl B, vložka 14
+
+  krok 13550/15000 │ loss 3,523 │ lr 6.07e-05 │ 39.1k tok/s │ čas 3:35:54 │ zbývá ~23:06
+  krok 13600/15000 │ loss 3,519 │ lr 6.00e-05 │ 39.1k tok/s │ čas 3:36:41 │ zbývá ~22:18
+  krok 13650/15000 │ loss 3,514 │ lr 5.93e-05 │ 39.1k tok/s │ čas 3:37:28 │ zbývá ~21:30
+  krok 13700/15000 │ loss 3,513 │ lr 5.86e-05 │ 39.1k tok/s │ čas 3:38:15 │ zbývá ~20:43
+  krok 13750/15000 │ loss 3,520 │ lr 5.80e-05 │ 39.1k tok/s │ čas 3:39:02 │ zbývá ~19:55
+  krok 13800/15000 │ loss 3,520 │ lr 5.74e-05 │ 39.1k tok/s │ čas 3:39:49 │ zbývá ~19:07
+  krok 13850/15000 │ loss 3,517 │ lr 5.68e-05 │ 39.1k tok/s │ čas 3:40:36 │ zbývá ~18:19
+  krok 13900/15000 │ loss 3,529 │ lr 5.62e-05 │ 39.1k tok/s │ čas 3:41:24 │ zbývá ~17:31
+  krok 13950/15000 │ loss 3,505 │ lr 5.57e-05 │ 39.1k tok/s │ čas 3:42:11 │ zbývá ~16:43
+  krok 14000/15000 │ loss 3,506 │ lr 5.51e-05 │ 39.1k tok/s │ čas 3:42:58 │ zbývá ~15:56
+
+  [EVAL krok 14000] val_corpus BPC 1,335 (loss 3,580) │ val_velryba BPC 1,804 (loss 4,280)  * nejlepší, uloženo
+     Kapitán Achab: Válka je to, co se nám děje.
+     - Jaká je šance?
+     Média, která se netají tím, že je v Rusku a Rusku málo kdo, se v médiích schází už dlouho a dost často. Na tom je několik příkladů.
+     - Proč jsme my a naše děti. Jak říká Becherovka: „Jsme v pořádku, protože si musíme uvědomit, jak moc se snažíme žít.“
+     - Co nás čeká a co nám přinese válka?
+     Ona je velmi důležitá věc. Ta, kterou jsme si vybrali, je to, kde máme být. A o co nám jde?
+     V minulosti jsme měli velké štěstí. Ona byla na prvním místě, v zahraničí, a nikdy neměla tak dobré vztahy. Ale teď se jí nedaří. A já jí nechci dávat šanci. Nikdy jsem jí neudělala dobře. Takže je důležité, aby se stala tím, kým byla.
+     Přemýšlím nad tím, co mě nejvíc mrzelo.
+     „Hm…“
+     Nebudu vám lhát. Myslím, že jsme byli hloupí, a proto vás žádám o vaši podporu. A také proto, abyste se přesvědčili, jak moc jste si mysleli, že jste byli na Ukrajině.
+     Přijde mi, že vaše podpora byla pro nás velmi důležitá. Protože naše podpora je důležitá. Ale když se cítíte dobře, tak to máte. To je pravda, ale ne vždy.
+     - Pokud si myslíte, že jsme v kontaktu
+
+  krok 14050/15000 │ loss 3,529 │ lr 5.46e-05 │ 39.1k tok/s │ čas 3:43:52 │ zbývá ~15:08
+  krok 14100/15000 │ loss 3,529 │ lr 5.42e-05 │ 39.1k tok/s │ čas 3:44:39 │ zbývá ~14:20
+  krok 14150/15000 │ loss 3,511 │ lr 5.37e-05 │ 39.1k tok/s │ čas 3:45:26 │ zbývá ~13:33
+  krok 14200/15000 │ loss 3,511 │ lr 5.33e-05 │ 39.1k tok/s │ čas 3:46:13 │ zbývá ~12:45
+  krok 14250/15000 │ loss 3,511 │ lr 5.29e-05 │ 39.1k tok/s │ čas 3:47:00 │ zbývá ~11:57
+  krok 14300/15000 │ loss 3,508 │ lr 5.25e-05 │ 39.1k tok/s │ čas 3:47:47 │ zbývá ~11:09
+  krok 14350/15000 │ loss 3,514 │ lr 5.22e-05 │ 39.1k tok/s │ čas 3:48:35 │ zbývá ~10:21
+  krok 14400/15000 │ loss 3,504 │ lr 5.19e-05 │ 39.1k tok/s │ čas 3:49:22 │ zbývá ~9:33
+  krok 14450/15000 │ loss 3,493 │ lr 5.16e-05 │ 39.1k tok/s │ čas 3:50:09 │ zbývá ~8:46
+  krok 14500/15000 │ loss 3,497 │ lr 5.13e-05 │ 39.1k tok/s │ čas 3:50:56 │ zbývá ~7:58
+
+  [EVAL krok 14500] val_corpus BPC 1,333 (loss 3,574) │ val_velryba BPC 1,801 (loss 4,273)  * nejlepší, uloženo
+     Kapitán Achab Bahamota
+     - Aquamarina – 2. místo v soutěži World Masters
+     - Aquamarin Ajaga – 1. místo v soutěži World Masters
+     - Aquamarino – 3. místo v soutěži World Masters
+     - Aquamarino – 4. místo v soutěži World Masters
+     Aquamarino – 4. místo v soutěži World Masters
+     Aquamarino - 5. místo v soutěži World Masters
+     
+     Nastavit vlastní lokality
+     Hlídat tyto slevy
+     Od: Kč Do: Kč
+     Načítám...
+     Pánská móda a obuv > Šortky a botky
+     4,9 / 5 Položkalené Zvuk a barvy Adidas
+     2,8 / 5 Položkalené Zvuk a barva Bavlněné povlečení, noční stolky
+     3,5 / 5 Perfektní Hračky a potřeby Na mapě
+     700 Kč od 399 Kč + více variant
+     Ostrava Ručně Nákupní košík
+     Nezaujala vás tato nabídka? Dámská móda a obuv > Šortky a botky
+     999 Kč 490 Kč
+     Dámské kraťasy Kostarika Slevomat
+     Pánská móda a obuv > Šortky
+     Načítám...
+     Zobrazit další slevy
+     Uložené seznamy jsou prázdné
+     Seznamy slouží pro uložení slev, které tě zaujaly a nechceš
+
+  krok 14550/15000 │ loss 3,490 │ lr 5.10e-05 │ 39.1k tok/s │ čas 3:51:50 │ zbývá ~7:10
+  krok 14600/15000 │ loss 3,503 │ lr 5.08e-05 │ 39.1k tok/s │ čas 3:52:37 │ zbývá ~6:22
+  krok 14650/15000 │ loss 3,493 │ lr 5.06e-05 │ 39.1k tok/s │ čas 3:53:24 │ zbývá ~5:35
+  krok 14700/15000 │ loss 3,519 │ lr 5.05e-05 │ 39.1k tok/s │ čas 3:54:11 │ zbývá ~4:47
+  krok 14750/15000 │ loss 3,507 │ lr 5.03e-05 │ 39.1k tok/s │ čas 3:54:58 │ zbývá ~3:59
+  krok 14800/15000 │ loss 3,497 │ lr 5.02e-05 │ 39.1k tok/s │ čas 3:55:46 │ zbývá ~3:11
+  krok 14850/15000 │ loss 3,511 │ lr 5.01e-05 │ 39.1k tok/s │ čas 3:56:33 │ zbývá ~2:23
+  krok 14900/15000 │ loss 3,501 │ lr 5.01e-05 │ 39.1k tok/s │ čas 3:57:20 │ zbývá ~1:36
+  krok 14950/15000 │ loss 3,485 │ lr 5.00e-05 │ 39.1k tok/s │ čas 3:58:07 │ zbývá ~0:48
+  krok 15000/15000 │ loss 3,502 │ lr 5.00e-05 │ 39.1k tok/s │ čas 3:58:54 │ zbývá ~0:00
+
+  [EVAL krok 15000] val_corpus BPC 1,331 (loss 3,569) │ val_velryba BPC 1,800 (loss 4,272)  * nejlepší, uloženo
+     Kapitán Achab: Válka je to, co se nám děje.
+     - Jaká je šance na přežití? Tolik času a energie pro nás.
+     - Jak dlouho trvá smrt? Je to vůbec možné?
+     - Jak dlouho trvá smrt? Když je to tak, jak to může dopadnout?
+     - Kolikrát se lidé rozhodují o smrti.
+     - Jaké jsou možnosti přežití ve dne? Je čas, aby bylo všechno v pořádku?
+     Jakmile člověk dosáhne cíle a začne žít v míru, v čase, kdy se musí vyrovnat s tím, co je právě teď.
+     - Jak dlouho trvá smrt? A jaké jsou příčiny ztráty?
+     - Kde je ta chvíle? A co když se stane něco špatného?
+     - Jakým způsobem mohou nastat situace, kdy je těžké vystát?
+     - Jak dlouho je těžké odpustit, abychom byli v bezpečí?
+     - Jak dlouho ještě mohou být problémy?
+     - Co dělat, když jste v bezpečí?
+     - Co udělat, když ztratíte?
+     - Kolikrát se budete cítit ve stresu? Kdy se z vás stal člověk?
+     - Jaké jsou důvody k úmrtí?
+     - Jaká je šance na přežití?
+     - Jaké jsou důvody, proč se lidé bojí nebo chtějí pochodovat po světě?
+     Jaká může být doba, během které se lidé probudí?
+     Stěžejní věc je to, že člověk nemůže odejít.
+     Neexistuje žádný důvod, aby se lidé naučili žít v míru, což znamená, že se
+
+==================================================================================
+  Hotovo za 3:59:01 (15000 kroků, 553.0M tokenů).
+  Nejlepší krok 15000: val_corpus BPC 1,331, val_velryba BPC 1,800
+==================================================================================
+
+--- Ukázka: "Kapitán Achab" ---
+  Kapitán Achab Mossa (1902-1984) se narodil v Moskvě a začal se učit v Rusku jako novinář, novinář a diplomat.
+  Achab je jedním z prvních cizinců na Ukrajině, který se po smrti svého otce stal velitelem ruského obranného velitelství. V roce 1941 bylo při jeho pohřbu pohřbeno 115 lidí.
+  Známé osobnosti, jako například ministr obrany USA Dalibor Šmíd, prezident Barack Obama, prezident Baracka Obamy nebo premiér Putin, se uchýlili k různým druhům nájezdů a škůdců, jako jsou například kožešiny, oděvy nebo mořští koně. Od té doby se objevují v mnoha zemích světa a jejich podíl na nich roste.
+  V roce 2011 byli vybráni do čela skupiny bojovníků za mír v Rusku, která byla založena v roce 2007 a později začala postupně měnit svůj název. V roce 2014 byl založen první český státník, který v současnosti stojí na prahu vlády Vladimira Putina.
+  Achab je jedním z nejvýznamnějších osobností v Rusku. Ve své době měl velký vliv na ruské politiky a svou roli hrál i v mezinárodních médiích. V 90. letech se stal námětem dopisu ruského prezidenta Putina
+
+--- Ukázka: "Česká republika je" ---
+  Česká republika je za svou práci odpovědná. V současnosti má ale v této oblasti větší podíl, a to v případě, že by se jeho firma stala součástí firmy, která je na trhu už více než půl století.
+  Zájemci o práci z Česka mají k dispozici vlastní webovou stránku. Ta obsahuje informace o všech dostupných zdrojích, které jsou k dispozici online, a také přehled firem, které se o práci zajímají. Kromě toho portál nabízí i další užitečné informace ohledně volných míst na internetu.
+  A právě proto jsme pro vás připravili seznam pracovních nabídek, které vám pomohou najít zaměstnání v Česku. Najdete je na adrese https://www.czechbazar.cz/cs/app/index.php?id=537.
+  Další místa, která hledáte, jsou:
+  - Firmy v kraji
+  - Hospodářská komora
+  - Zemědělské podniky
+  - Pozemky
+  - Středočeský kraj
+  - Středočeský kraj
+  - Středočeský kraj
+  - Jihočeský kraj
+  - Moravskoslezský kraj
+  - Jihočeský kraj
+  - Ústecký kraj
+  - Olomoucký kraj
+  - Olomoucký kraj
+  - Olomoucký kraj
+  - Liberecký kraj
+  - Karlovarský kraj
+  - Královéhradecký kraj
+  - Pardubický kraj
+  
+
+--- Ukázka: "Jednoho zimního večera" ---
+  Jednoho zimního večera zažijete s dětmi i jejich rodiče příjemné chvíle. A nezapomeňte, že se na ně v případě nouze můžete těšit!
+  Sraz je v 9:30.
+  U nás v hotelu je připravena skupina s dětmi a rodiči z celé ČR. Pořádáme ve středu 1. prosince 2017 od 18 hod.
+  Ve čtvrtek 2. prosince 2017 odpoledne začíná od 10:00 hodin tradiční koncert na náměstí Svobody. Sraz je v 18:00 hodin.
+  Těšíme se na vás.
+  
+  Motorové pily EVO
+  Obyčejně se jedná o speciální nářadí určené k navíjení a leštění kol nebo kol na pily a převodovky. Dále existují různé typy pily a samozřejmě také další příslušenství, které jsou pro dané vozidlo k dispozici. Provádíme jejich výměnu za novou značku v místě, kde je možno pily použít a opravit. Zajišťujeme také výměnu pilovéků a spojovacích dílů za nové.
+  Srovnání cen
+  Ceny za pronájem vozů se liší podle výrobce a velikosti. Nejlevnější typy jsou nabízeny v různých rozměrech, takže si můžete vybrat, zda se bude jednat o základní či nižší varianty. V případě zájmu o pronájem vozu je možné dokoupit i nové.
+  
+
+Uloženo: vystup/2026-12-07_151502_gpu_72m_fineweb_v3/model.pt (175.0 MB)

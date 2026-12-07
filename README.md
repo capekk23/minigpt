@@ -34,8 +34,9 @@ Architektura: 10 vrstev × šířka 512, SwiGLU FFN 1408, 8 query / 4 KV hlavy (
 
 | Pokus | Korpus | Trénováno | Čas (RX 9070 XT) | Val corpus BPC | Val *Bílá velryba* BPC | Poznámka |
 |---|---|---|---|---|---|---|
-| `gpu_38m_cz` (`v1`) | Česká Wikipedie (250 MB, 60,4M tok) | 2 499 kroků (81,9M tok) | 25,1 min | **1,460** | **2,038** | -0,282 BPC oproti vanilla základu; encyklopedický styl |
-| **`gpu_38m_fineweb_v2`** (`v2`) | **FineWeb-2 `ces_Latn` (1,2 GB) + čistá Wiki (354M tok)** | 1 196 kroků (39,2M tok) | 12,1 min | **1,735** | **2,135** | pestrá moderní čeština bez HTML entit (`&nbsp;`), 1 100× víc dat než *Bílá velryba* |
+| `gpu_38m_cz` (`v1`, 37,9M) | Česká Wikipedie (250 MB, 60,4M tok) | 2 499 kroků (81,9M tok) | 25,1 min | 1,460 | 2,038 | -0,282 BPC oproti vanilla základu; encyklopedický styl |
+| `gpu_38m_fineweb_v2` (`v2`, 37,9M) | FineWeb-2 `ces_Latn` (1,2 GB) + čistá Wiki (354M tok) | 1 196 kroků (39,2M tok) | 12,1 min | 1,735 | 2,135 | pestrá moderní čeština bez HTML entit (`&nbsp;`), `model.pt` (88,3 MB) přímo v repu |
+| **`gpu_72m_fineweb_v3`** (`v3`, **71,8M**) | **FineWeb-2 `ces_Latn` (10 GB) + čistá Wiki (~2,7 mld. tok)** | **15 000 kroků (553,0M tok)** | **239,0 min (3:59)** | **1,331** | **1,800** | **12L×640d, 10H/5KV, BPE 24 576; -0,520 BPC oproti základu** (`model.pt` 175 MB lokálně) |
 
 ---
 
@@ -49,6 +50,17 @@ Architektura: 10 vrstev × šířka 512, SwiGLU FFN 1408, 8 query / 4 KV hlavy (
   > Česká republika je členem Evropské unie, a to s jejím vedením... V roce 2002 byl zvolen do Senátu Parlamentu ČR za obvod č. 3 – Praha 6.
 - **GPU `v2` (FineWeb-2 + čistá Wiki, 354M tokenů):**
   > „Je to pro nás v plánu,“ vzpomíná ředitel nemocnice Jana Machara z Českého náměstí. „V sobotu dopoledne jsme se našly a připravujeme na další místo...“ řekla mluvčí hasičů Lenka Koláčková.
+- **GPU `v3` (71,8M parametrů, 10 GB FineWeb-2, 553M trénovaných tokenů, BPC 1,331 / 1,800):**
+  Umí plynulé české odstavce, strukturované seznamy i rozhovorový styl (prompt `Karel Čapek`, `T=0.8, top_p=0.9, top_k=50`):
+  > Karel Čapek.
+  > Prý je to v době, kdy byl Karel Gott, tedy na počátku 20. století. Byl to vlastně jeho první syn a byl to jeho otec.
+  > Zase tak starý, jako je to dnes?
+  > To byl ten nejtěžší moment, který měřil. Je to můj sen, co se stalo?
+  > Kdo to udělal, byl ten jediný člověk v dějinách. Jeho život nebyl špatný. Už jenom pro to, aby ho mohl za každou cenu milovat. Ale já už to nikdy neudělal. V tom roce se narodil syn a to bylo ten den.
+  > Pochopitelně jste se v tomto ohledu dostal do situace, která byla ve vašem životě zcela opačná. Nevíte, co vám bylo k srdci?
+  > Nemám pocit, že by něco bylo špatně. Když jsem začal psát o něm, tak jsem si myslel, že je to takový malý, ale ne moc velký člověk, který to dokázal. Že to tak je. To je moje rodina, mám radost, že to byl ten, kdo mi řekl, že je to v podstatě náš život.
+  > Slyšel jste někdy, jak je to za války?
+  > Ano. A tak jsem se snažil mluvit. Slyšel jsem o válce v zahraničí. V té době jsem žil v Německu a byl to ten druhý svět. Z těch velkých, zlých, to byl svět. Ale v té době už byly tyto věci jako válka a pak se to odehrálo na Ukrajině. A když jsem měl možnost vyjádřit svůj
 
 ---
 

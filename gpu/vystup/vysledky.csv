@@ -1,3 +1,4 @@
 ﻿spusteno;pokus;vrstvy;hlavy;kv_hlavy;sirka;ffn_sirka;kontext;slovnik;parametry;kroky;tokeny_M;minut;nejlepsi_krok;val_corpus_bpc;val_velryba_bpc;slozka
 2026-12-07 14:14;gpu_38m_cz;10;8;4;512;1408;512;16384;37890560;2499;81,9;25,1;2499;1,460;2,038;2026-12-07_141430_gpu_38m_cz
 2026-12-07 14:40;gpu_38m_fineweb_v2;10;8;4;512;1408;512;16384;37890560;1196;39,2;12,1;1196;1,735;2,135;2026-12-07_144012_gpu_38m_fineweb_v2
+2026-12-07 15:15;gpu_72m_fineweb_v3;12;10;5;640;1792;512;24576;71777920;15000;553,0;239,0;15000;1,331;1,800;2026-12-07_151502_gpu_72m_fineweb_v3

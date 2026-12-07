@@ -1,0 +1,45 @@
+# =====================================================================
+#  MiniGPT Pro v3 (GPU / ROCm) – 72M model na 10 GB FineWeb-2 + Wiki
+# =====================================================================
+
+nazev_pokusu = "gpu_72m_fineweb_v3"
+
+[data]
+adresar = "data/pripravene_v3"
+velryba_soubor = "../vanilla/data/bila_velryba.txt"
+velryba_validace = 0.1
+
+[tokenizer]
+slovnik = 24576
+
+[model]
+vrstvy = 12
+hlavy = 10
+kv_hlavy = 5
+sirka = 640
+ffn_sirka = 1792
+kontext = 512
+dropout = 0.0
+
+[trenink]
+kroky = 15000       # ~553M unikátních tokenů (Chinchilla-optimální pro 72M model)
+max_minut = 240     # až 4 hodiny na pozadí v tmuxu (kdykoli lze čistě ukončit Ctrl+C)
+davka = 12
+akumulace = 6       # efektivní batch = 72 × 512 = 36 864 tokenů/krok
+uceni = 0.0005
+min_uceni = 0.00005
+zahrati = 300
+weight_decay = 0.1
+eval_kazdych = 500
+eval_davek = 40
+bf16 = true
+compile = false
+seed = 42
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 300
+teplota = 0.8
+top_k = 50
+top_p = 0.9
+penale_opakovani = 1.12

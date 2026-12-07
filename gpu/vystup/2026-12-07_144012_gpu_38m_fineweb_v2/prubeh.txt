@@ -1,0 +1,120 @@
+==================================================================================
+  MiniGPT Pro (GPU) – pokus "gpu_38m_fineweb_v2"
+==================================================================================
+Zařízení:  AMD Radeon RX 9070 XT (ROCm 7.15.0, bf16)
+Data:      train 353.96M tok (1289.1M zn.), val 4.62M tok, velryba_val 33.6K tok
+Model:     10L × 512d (FFN 1408), 8H/4KV, kontext 512, slovník 16384 -> 37,89 mil. parametrů
+Trénink:   2000 kroků × 32,768 tok/krok (celkem 65.5M tok), lr 0.0008, max 12 min
+
+  krok    10/2000 │ loss 9,472 │ lr 6.67e-05 │ 42.6k tok/s │ čas 0:08 │ zbývá ~25:29
+  krok    50/2000 │ loss 8,371 │ lr 3.33e-04 │ 56.5k tok/s │ čas 0:31 │ zbývá ~20:04
+  krok   100/2000 │ loss 7,480 │ lr 6.67e-04 │ 56.4k tok/s │ čas 1:00 │ zbývá ~18:58
+  krok   150/2000 │ loss 6,854 │ lr 8.00e-04 │ 56.4k tok/s │ čas 1:29 │ zbývá ~18:17
+  krok   200/2000 │ loss 6,375 │ lr 7.97e-04 │ 56.3k tok/s │ čas 1:58 │ zbývá ~17:42
+  krok   250/2000 │ loss 6,007 │ lr 7.92e-04 │ 56.1k tok/s │ čas 2:27 │ zbývá ~17:11
+
+  [EVAL krok 250] val_corpus BPC 2,334 (loss 5,905) │ val_velryba BPC 2,705 (loss 6,108)  * nejlepší, uloženo
+     Kapitán Achabes.
+     V roce 2021 byl zvolen od roku 1814. Je to v prvních letech. Po druhé straně se ale nedal k rozměření na košiny a podcrouží z Dungic a později po něm byla tak v roce 1926. O tom, co bylo na tom, že je to vepřaný, a když bych do té doby, než po roce 1976, ale ten moc má úplně víc.
+     „Kavec jsme to, že je to na sobě, na který si myslím, že ho na „všík“ – v létě jsem měla co nejlepší den, tak jsme to bylo.
+     Podí se s to, že i jsem v létě pro mě nikdy neřekl. Ale pokud jsme první, jak mě, aby mu přidala, tak bych se nezlitala, tak neste se.
+     Hlaš, takže mě mám ani trochu na místě. Já jsem ale ještě nezboje, a z toho bylo od něj. Já jsem to tak se k tomu mi, když ho vyrazí, že jsem si moc nedělali jen z té doby, který se s nimi dostal na co s jehomi před ním, protože mám to víc než dlouho, takže
+
+  krok   300/2000 │ loss 5,727 │ lr 7.84e-04 │ 56.4k tok/s │ čas 3:02 │ zbývá ~17:10
+  krok   350/2000 │ loss 5,523 │ lr 7.74e-04 │ 56.3k tok/s │ čas 3:31 │ zbývá ~16:34
+  krok   400/2000 │ loss 5,352 │ lr 7.62e-04 │ 56.3k tok/s │ čas 4:00 │ zbývá ~16:00
+  krok   450/2000 │ loss 5,236 │ lr 7.47e-04 │ 56.4k tok/s │ čas 4:29 │ zbývá ~15:27
+  krok   500/2000 │ loss 5,125 │ lr 7.30e-04 │ 56.3k tok/s │ čas 4:58 │ zbývá ~14:54
+
+  [EVAL krok 500] val_corpus BPC 2,026 (loss 5,127) │ val_velryba BPC 2,383 (loss 5,380)  * nejlepší, uloženo
+     Kapitán Achabes.
+     V poslední době je v Česku vybudováno také název Dup-cons:
+     1
+     1
+     4
+     1
+     6
+     2.5.
+     |2.||9.7||3,8||0,1||8.8.3|
+     |3.0.4.0|
+     |1.0.4.11.52||5,3,6,01,880 a 315.000.16.3.15.24).3.11.
+     |8.||2.1.3||10.0 (2180), 080.7.14.177,1.6,42.5.48.420273.0.1.0-106.0,8.5.850,570600.0.8.9.5.26.7.0:25.06/2003-2364.4603,5g7.6x124/3.5.3.018.3/247/67/193.9.880 ac4b7.
+     1.1.11.208-13
+     
+
+  krok   550/2000 │ loss 5,029 │ lr 7.11e-04 │ 56.4k tok/s │ čas 5:32 │ zbývá ~14:36
+  krok   600/2000 │ loss 4,958 │ lr 6.91e-04 │ 56.4k tok/s │ čas 6:01 │ zbývá ~14:03
+  krok   650/2000 │ loss 4,900 │ lr 6.68e-04 │ 56.1k tok/s │ čas 6:30 │ zbývá ~13:31
+  krok   700/2000 │ loss 4,823 │ lr 6.44e-04 │ 56.4k tok/s │ čas 7:00 │ zbývá ~12:59
+  krok   750/2000 │ loss 4,777 │ lr 6.19e-04 │ 56.1k tok/s │ čas 7:29 │ zbývá ~12:28
+
+  [EVAL krok 750] val_corpus BPC 1,895 (loss 4,794) │ val_velryba BPC 2,263 (loss 5,108)  * nejlepší, uloženo
+     Kapitán Achabes.
+     V poslední době existuje několik nových známých hráčů, kteří jsou v minulosti v zahraničí více než 20 let, kdy lidé žijí v Evropě a má také na starosti.
+     Méně se v Česku shánějí například zastaralé hráči. V průběhu příštího roku se ale odvíjí i od dalších míst, jejichž úkolem je dosáhnout, a to i do následujících dní.
+     Omezení hry
+     Jak funguje Puntyl?
+     Ano, to znamená, že pokud jste v něm na sobě vynutili.
+     Na rozdíl od některých slovníků vás může stát mnohem víc. I když se vám tento nápad podařilo najít to, co si myslíte sami, to byste měli, necítíte, dokud nezbydlete jeho srdce, jako by jste mohli být pryč, nebo budete mít šanci na sebe, bez problémů, který ne, není schopen. A tak se tím na to podívejte!
+     A nakonec se to ale stalo, protože v tomhle době existuje úplně jiný člověk než pro lidi, kteří se k tomu v této kategorii netýká. Ale teď je možné, že byste dostali další z těchto důvodů, můžete se zeptat a nechte na svého počítače.
+     Pavel: „Chtěla bych vědět, co se
+
+  krok   800/2000 │ loss 4,733 │ lr 5.92e-04 │ 56.4k tok/s │ čas 8:03 │ zbývá ~12:04
+  krok   850/2000 │ loss 4,675 │ lr 5.64e-04 │ 56.3k tok/s │ čas 8:32 │ zbývá ~11:33
+  krok   900/2000 │ loss 4,622 │ lr 5.36e-04 │ 56.3k tok/s │ čas 9:01 │ zbývá ~11:01
+  krok   950/2000 │ loss 4,581 │ lr 5.06e-04 │ 56.3k tok/s │ čas 9:30 │ zbývá ~10:30
+  krok  1000/2000 │ loss 4,533 │ lr 4.77e-04 │ 56.2k tok/s │ čas 9:59 │ zbývá ~9:59
+
+  [EVAL krok 1000] val_corpus BPC 1,798 (loss 4,549) │ val_velryba BPC 2,181 (loss 4,924)  * nejlepší, uloženo
+     Kapitán Achablův.
+     
+     Znáte si, jak moc sedíte, a v tom případě jste si uvědomili, že jste se k ní rozhodli vyrazit. Svůj čas se vám bude hodit ještě i pro vás, protože pokud máte možnost vydat se do světa a do toho se Vám podaří najít radost z našich aktivit. Postaráte se na to, abyste je museli ucítit po čase, než je váš typ, který je vaše šance. Můžete ji totiž využít až po dvou měsících, pokud jde o další kousek dál.
+     
+     Hlasování s lidmi ve všech zemích světa (Calcr, Calcraft) je hra, která se snaží dostat na své zemětřesení z celého světa, tedy až na úroveň. Známe jen několik, aby bylo v sobě velice těžké okouzlit, že jejich rodina neopouštěla své vlastní zkušenosti – na druhou stranu, kde se s ním setkáváme a i když si v tom smyslu myslí, že to je dobré. Je to však pro lidi, kteří jsou na vás rádi, když jsou vám na ně přilákat. Na rozdíl od toho, co jste po světě napravili?
+     Probiologie je jedním z hlavních oblastí, která
+
+  krok  1050/2000 │ loss 4,500 │ lr 4.47e-04 │ 56.2k tok/s │ čas 10:35 │ zbývá ~9:35
+  krok  1100/2000 │ loss 4,457 │ lr 4.17e-04 │ 56.3k tok/s │ čas 11:04 │ zbývá ~9:04
+  krok  1150/2000 │ loss 4,425 │ lr 3.87e-04 │ 56.3k tok/s │ čas 11:33 │ zbývá ~8:33
+
+  [EVAL krok 1196] val_corpus BPC 1,735 (loss 4,389) │ val_velryba BPC 2,135 (loss 4,820)  * nejlepší, uloženo
+     Kapitán Achabes.
+     V pondělí odpolední odvezli před domovníkem v Brně dva hasiči z Lize mistrů a do Olomouce a na Koláštejně. Domácí se scházeli s Čestší a Knězskými, ale s ním už ani nehráli.
+     Klub na Hejvicích.
+     Malá část hasičů je dnes od 15:00 hodin, ale je to trochu víc než dříve. Po třech měsících ji lidé vyslechli, v některých případech si na to nastěhovali.
+     Hejbard je ve středu ráno na vrcholu. "Na konci roku jsme začali pokračovat v létě,“ doplnila policejní mluvčí.
+     „Je to pro nás v plánu,“ vzpomíná ředitel nemocnice Jana Machara z Českého náměstí. „V sobotu dopoledne jsme se našly a připravujeme na další místo. Ještě před týdnem jsme zjistili, že na konci roku bylo naplánováno několik dnů, jak by bylo lepší. Pak už jsme zajeli do Prahy, kde jsme se dostali k dalšímu, protože jsme si na místě vyrazili," řekla mluvčí hasičů Lenka Koláčková.
+     Távkova pána a nárazový koutek
+     P.S. je jedním z hlavních parků na
+
+Dosažen časový limit max_minut = 12. Ukončuji trénink.
+==================================================================================
+  Hotovo za 12:05 (1196 kroků, 39.2M tokenů).
+  Nejlepší krok 1196: val_corpus BPC 1,735, val_velryba BPC 2,135
+==================================================================================
+
+--- Ukázka: "Kapitán Achab" ---
+  Kapitán Achabriáš (Rakouš Fiedl), který v roce 1908 získal v Národním divadle jeho první místo ve Vídni. V letech 1930–1950 působil jako redaktor a rektorát pro rozhlasové účely, které sloužil v Německu. V listopadu 1933 studoval na univerzitě v Praze, kde působil v Brněnském národním divadle, kde pracoval jako pedagog.
+  
+  V letech 1910–1917 působil v Československé televizi na festivalu v Českých Budějovicích. Za svého života se hrál na akademický koncert v Londýně a poté roku 1912 do Paříže jako pedagog a pedagog, který byl prvním členem Národního divadla.
+  
+  Od té doby je v českém jazyce často užíván název „Eva Jund“, který po jeho smrti vystupuje na filmovém oddělení. Podle některých informací je v něm uvedeno i jméno „Ono The Rollin White“ (1969). Např.: V roce 2002 byl tento soubor vydán ve studiu na webu „When I'n Resilent“ a později jako redaktorem. V roce 1976 byl také autorem knihy „Ujdeme na to, abychom ho postoupili“. Sice se od této doby dočkalo o to,
+
+--- Ukázka: "Česká republika je" ---
+  Česká republika je největším českým regionem na světě, který má přes 20 milionů obyvatel.
+  Trestní trhy se dělí na 2 miliardy tun (výroby) z roku 1999.
+  Výroční úroková sazba vzrostla o 7 miliard korun za 6 % a v roce 1994 (20%), ve srovnání s USA (10%) v období od roku 2022 tak ve srovnání s tím, že o 6 % nižší částka nižší než 1 milion korun měsíčně v rámci EU za 5 miliard korun bude mít průměr 1,5 procenta. V důsledku toho se pak meziročně zvyšuje množství dlužné částky o 0,1 % na 3,8 %.
+  Metropolitní banky se obvykle u nás objevují jen v mnoha zemích. „Pokud budeme platit daně, je to pro každého, kdo se pojede, musí k tomu začít," uvedla Česká republika, která má přistoupit i do Evropské unie.
+  Navíc už mají lidé zájem o to, aby si uvědomili, co s tím souvisí, a ne? Opět se dotýkají cenné koruny. To se ale také stalo. A to je ale hlavně to, že jde o peníze.
+  „Své příjmy a politiky na tom vynecháme, abychom zjistili, že si myslíme, že
+
+--- Ukázka: "Jednoho zimního večera" ---
+  Jednoho zimního večera.
+  
+  Jelikož se tato nabídka v této kategorii stále ještě více a méně, cena v případě, že si tuto stránku uleví každý měsíc, je velmi podobná jako v minulém měsíci. V této fázi je to tedy i počet recenzí na stránkách a dalších velkých akcí. Přibližně 6% všech uživatelů může být použito tak, aby vám pomohly, jak se k tomu chcete dostat. A samozřejmě můžete vytisknout své aktuální výsledky, které jste na vás připravili.
+  
+  „Jedním z nás je výběr z našich služeb pro všechny hráče“, který se od času dotýkají řady nejlepších sportovních her, ale především mezi nejzásadnějšími a nejpopulárnějšími hráči jsou například hráči a hráči, kteří nejsou v práci, protože jsou také schopni udělat nejlepší nabídku pro ty, kdo si za ně všímáte. Tyto hry jsou ale určitě stejné. To je důvod, proč jsme měli možnost získat další online výhry, ale především s nimi, abychom měli co nabídnout. Ale to by mohlo být o něco lepší. To se děje ve vašem oblíbeném výběru.
+  
+  Sannon je pro svou netypickou sezonou v České republice i v České republice. A to se stane hlavně velkým přítelem
+
+Uloženo: vystup/2026-12-07_144012_gpu_38m_fineweb_v2/model.pt (92.6 MB)

@@ -1,0 +1,45 @@
+# =====================================================================
+#  MiniGPT Pro v2 (GPU / ROCm) – FineWeb-2 (ces_Latn) + čistá Wiki
+# =====================================================================
+
+nazev_pokusu = "gpu_38m_fineweb_v2"
+
+[data]
+adresar = "data/pripravene_v2"
+velryba_soubor = "../vanilla/data/bila_velryba.txt"
+velryba_validace = 0.1
+
+[tokenizer]
+slovnik = 16384
+
+[model]
+vrstvy = 10
+hlavy = 8
+kv_hlavy = 4
+sirka = 512
+ffn_sirka = 1408
+kontext = 512
+dropout = 0.03
+
+[trenink]
+kroky = 2000        # ~65M čerstvých tokenů bez opakování (stihne se do ~15 min)
+max_minut = 12      # časová pojistka pro odevzdání do 15:00
+davka = 16
+akumulace = 4
+uceni = 0.0008
+min_uceni = 0.00008
+zahrati = 120
+weight_decay = 0.1
+eval_kazdych = 250
+eval_davek = 40
+bf16 = true
+compile = false
+seed = 42
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 250
+teplota = 0.8
+top_k = 50
+top_p = 0.9
+penale_opakovani = 1.12

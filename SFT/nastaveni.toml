@@ -1,0 +1,30 @@
+# =====================================================================
+#  MiniGPT SFT – Supervised Fine-Tuning na českých Q&A / instrukcích
+# =====================================================================
+
+nazev_pokusu = "sft_72m_cz_v1"
+
+[model]
+base_model = "../gpu/vystup/2026-12-07_151502_gpu_72m_fineweb_v3/model.pt"
+
+[data]
+train_jsonl = "data/train.jsonl"
+val_jsonl = "data/val.jsonl"
+
+[trenink]
+epochy = 3
+davka = 8
+akumulace = 4          # efektivní batch = 32 příkladů
+uceni = 0.00005        # 5e-5 peak (nízký LR pro SFT)
+min_uceni = 0.000005   # 5e-6 konec cosine
+zahrati_podil = 0.05
+weight_decay = 0.01
+bf16 = true
+seed = 42
+
+[chat]
+delka = 220
+teplota = 0.7
+top_k = 40
+top_p = 0.9
+penale_opakovani = 1.15

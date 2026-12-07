@@ -26,3 +26,6 @@ vanilla/vystup/*/model.pt
 !vanilla/vystup/2026-12-07_134104_zaklad/model.pt
 !vanilla/vystup/2026-12-07_140849_05_drop025_40ep/model.pt
 gpu/vystup/**/checkpoint_*.pt
+SFT/data/
+SFT/vystup/sft.log
+SFT/vystup/*/model.pt

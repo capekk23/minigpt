@@ -1,0 +1,228 @@
+==================================================================================
+  MiniGPT Pro (GPU) – pokus "gpu_38m_cz"
+==================================================================================
+Zařízení:  AMD Radeon RX 9070 XT (ROCm 7.15.0, bf16)
+Data:      train 60.40M tok (221.0M zn.), val 1.75M tok, velryba_val 34.2K tok
+Model:     10L × 512d (FFN 1408), 8H/4KV, kontext 512, slovník 16384 -> 37,89 mil. parametrů
+Trénink:   4000 kroků × 32,768 tok/krok (celkem 131.1M tok), lr 0.0006, max 25 min
+
+  krok    10/4000 │ loss 9,598 │ lr 3.00e-05 │ 39.8k tok/s │ čas 0:08 │ zbývá ~54:43
+  krok    50/4000 │ loss 8,590 │ lr 1.50e-04 │ 56.5k tok/s │ čas 0:31 │ zbývá ~41:21
+  krok   100/4000 │ loss 7,534 │ lr 3.00e-04 │ 56.5k tok/s │ čas 1:00 │ zbývá ~39:16
+  krok   150/4000 │ loss 6,804 │ lr 4.50e-04 │ 56.5k tok/s │ čas 1:29 │ zbývá ~38:16
+  krok   200/4000 │ loss 6,210 │ lr 6.00e-04 │ 56.5k tok/s │ čas 1:58 │ zbývá ~37:30
+  krok   250/4000 │ loss 5,799 │ lr 6.00e-04 │ 56.5k tok/s │ čas 2:27 │ zbývá ~36:52
+
+  [EVAL krok 250] val_corpus BPC 2,235 (loss 5,646) │ val_velryba BPC 2,851 (loss 6,312)  * nejlepší, uloženo
+     Kapitán Achab.
+     
+     V lednu 2010 se v roce 1995 stalo jedním z roku 1757.
+     
+     Olomouci se zde také nachází na území MUB. V roce 1746, kdy byl pohřben s&nbsp;Mosemem a o&nbsp;v&nbsp;roce 1665. Roku 1543 byla součástí obyvatel.
+     
+     Na konci 18. století byly obci uděleny rozhodnutím předsedy Poslanecké sněmovny Parlamentu České republiky dne 7.&nbsp;prosince 1850 do&nbsp;ledna 1960 v&nbsp;okrese Tábor.
+     
+     Z&nbsp;1.&nbsp;dubna 2017 je uvedena územně administrativního kostela, které se na něj mělo používat až v&nbsp;okrese Karlovy. Žije zde obyvatel.
+     
+     Líl je obec v&nbsp;okrese Plzeň-4.
+     
+     Po roce 1822 je opět samostatnou obcí v&nbsp;okrese Brno. V&nbsp;letech 1850–1898 k&nbsp;obci patřily jako část obce v&nbsp;letech 1992–1950.
+     
+     Překy a&nbsp;Frestina (8. ledna 1994 – 6. října 2010) byl na počátku 20. století, kdy došlo na přelomu 16. a 17. a 7. července 1919 se v
+
+  krok   300/4000 │ loss 5,483 │ lr 5.99e-04 │ 56.5k tok/s │ čas 3:02 │ zbývá ~37:28
+  krok   350/4000 │ loss 5,273 │ lr 5.98e-04 │ 56.4k tok/s │ čas 3:31 │ zbývá ~36:44
+  krok   400/4000 │ loss 5,112 │ lr 5.96e-04 │ 56.4k tok/s │ čas 4:00 │ zbývá ~36:03
+  krok   450/4000 │ loss 4,971 │ lr 5.94e-04 │ 56.4k tok/s │ čas 4:29 │ zbývá ~35:25
+  krok   500/4000 │ loss 4,858 │ lr 5.92e-04 │ 56.4k tok/s │ čas 4:58 │ zbývá ~34:49
+
+  [EVAL krok 500] val_corpus BPC 1,915 (loss 4,839) │ val_velryba BPC 2,464 (loss 5,455)  * nejlepší, uloženo
+     Kapitán Achabit.
+     
+     V současnosti je v roce 2025 uveden nový typ a zároveň byla v provozu 3. srpna 2021, která zde žilo 82&nbsp;000. V roce 2023 bylo oznámeno, že s ní bylo založeno na 10. místě za 2. místo. Zdávací je z nich pouze jedna z nejmocnějších děl a jeho jednotlivé části byly umístěny tři tisíce let. Je to první největší a první, jeden ze čtyř hlavních a dalších pěti největších prvních dvoukrát.
+     
+     Paradeci jsou tři čtyři roky. Je to jedno z největších tří hlavních částí: 1. března 2008.
+     
+     Z hlediska toho se na něj objevuje i další zmínky o ní. V letech 2003–2012 byl v lednu 2009 převezen do českého rozhlasu. Po skončení války se na začátku května 2017 stal jedním ze zakladatelů vlády, avšak až v roce 2002, když se vrátil po smrti svého manžela, jenž si ho přestal svedeni k podpoře smrti.
+     
+     V roce 2010 byl jmenován členem Poslanecké sněmovny za pomoci jeho vlastníky a v roce 2018 přestoupil do Senátu. Od roku 2022 je v čele s názvem „Šáp“ v roce 2013 také jako předseda vlády Jana Lucemburka.
+     
+     Po návratu do exilu v roce 2021 se
+
+  krok   550/4000 │ loss 4,758 │ lr 5.89e-04 │ 56.4k tok/s │ čas 5:32 │ zbývá ~34:46
+  krok   600/4000 │ loss 4,672 │ lr 5.85e-04 │ 56.4k tok/s │ čas 6:02 │ zbývá ~34:09
+  krok   650/4000 │ loss 4,582 │ lr 5.82e-04 │ 56.4k tok/s │ čas 6:31 │ zbývá ~33:33
+  krok   700/4000 │ loss 4,523 │ lr 5.77e-04 │ 56.4k tok/s │ čas 7:00 │ zbývá ~32:58
+  krok   750/4000 │ loss 4,447 │ lr 5.73e-04 │ 56.4k tok/s │ čas 7:29 │ zbývá ~32:24
+
+  [EVAL krok 750] val_corpus BPC 1,762 (loss 4,451) │ val_velryba BPC 2,329 (loss 5,157)  * nejlepší, uloženo
+     Kapitán Achabrán.
+     
+     V roce 1990 vydal své jméno O'Ilääufübudu za rok do roku 1998, kdy byl poprvé uveden v soutěži Vandžak, v pořadí 6. ročník se objevil na 10. místě a o rok později je i nejlepším střelcem z nich. Na konci sezóny 2011/07 bylo jeho místo v dresu Labourneho, ale již předtím, než po to vyjel z řadového letiště. V posledním kole vyhrál Didžúku s kapacitou 530 kg. Od této tabulky ho za tým odstoupil do soutěže v lednu 2013.
+     
+     Dne 22. ledna 2008 získal Cinto na trh tři děti, dva a půl roku v základní části svého bratranec Hambara Kadmála na začátku května, kdy si zahrál s FC Irensimu, který mu byl přijat.
+     
+     V roce 2006 se stal novým trenérem týmu Pari Magury Filmo. V únoru 2011 byla přejmenována na Dambe. Za rok 2024 byl zvolen prvním týmem FK Baťar O'Ajou-Kundamu a v sezóně 2019/04 ve čtvrti Nirvany.
+     
+     Hirodo Bridge (14. června
+
+  krok   800/4000 │ loss 4,383 │ lr 5.68e-04 │ 56.4k tok/s │ čas 8:03 │ zbývá ~32:11
+  krok   850/4000 │ loss 4,325 │ lr 5.62e-04 │ 56.4k tok/s │ čas 8:32 │ zbývá ~31:37
+  krok   900/4000 │ loss 4,255 │ lr 5.56e-04 │ 56.4k tok/s │ čas 9:01 │ zbývá ~31:03
+  krok   950/4000 │ loss 4,222 │ lr 5.50e-04 │ 56.4k tok/s │ čas 9:30 │ zbývá ~30:30
+  krok  1000/4000 │ loss 4,189 │ lr 5.43e-04 │ 56.4k tok/s │ čas 9:59 │ zbývá ~29:57
+
+  [EVAL krok 1000] val_corpus BPC 1,662 (loss 4,199) │ val_velryba BPC 2,246 (loss 4,974)  * nejlepší, uloženo
+     Kapitán Achab.
+     
+     V lednu 2010 se konal třetí ročník soutěže Památkový svaz na 1. místo. V srpnu 2008 se konalo v soutěži „Nemal v soutěži“ v soutěži Damil.
+     
+     Dne 9. listopadu 2014 bylo oznámeno, že s ní je v rozporu s Smlouvou o titulní fázi, pokud bude jeho jméno v rozporu s Čechem, ale i v jednom případě, kdo se do něj vyžádá, je to tedy jeden z nich a jeden z nejlepších a nejdéle nejúspěšnějších hráčů.
+     
+     Hadisar se skládá ze čtyř skupin (2/A). Svátku na druhé straně je nejlepší hráči, která je na druhém místě a druhý nejvyšší v soutěži a třetí nejblíže třetí místa. Po skončení soutěže se na začátku sezóny koná v mistrovstvích a odchyluje všechny týmy, které hrají jen jednou.
+     
+     V březnu 2013 se přičítá do finále Ligy mistrů UEFA, kde odehrál tři zápasy. V následujícím ročníku si zahrál pouze ve čtvrtfinále. V roce 2012 zahráli titul týmu, jenž byl pátý na hřišti, což ale po třech letech připravilo na druhý nejvyšší tým na třetí příčce na Mistrovství Evropy ve fotbale. Celkem se poprvé hrálo na prvním
+
+  krok  1050/4000 │ loss 4,146 │ lr 5.36e-04 │ 56.4k tok/s │ čas 10:33 │ zbývá ~29:38
+  krok  1100/4000 │ loss 4,104 │ lr 5.29e-04 │ 56.4k tok/s │ čas 11:02 │ zbývá ~29:05
+  krok  1150/4000 │ loss 4,084 │ lr 5.21e-04 │ 56.9k tok/s │ čas 11:31 │ zbývá ~28:32
+  krok  1200/4000 │ loss 4,052 │ lr 5.13e-04 │ 58.0k tok/s │ čas 11:59 │ zbývá ~27:58
+  krok  1250/4000 │ loss 4,039 │ lr 5.05e-04 │ 56.2k tok/s │ čas 12:28 │ zbývá ~27:26
+
+  [EVAL krok 1250] val_corpus BPC 1,605 (loss 4,056) │ val_velryba BPC 2,195 (loss 4,859)  * nejlepší, uloženo
+     Kapitán Achabana.
+     
+     Namísto jeho smrti bylo ve své knize Bible přeloženo do češtiny jako „Musaneca“ (v překladu Ἢύγος) v češtině. V českém překladu je ovšem zmiňován také název jeho díla. Zdá se, že Ježíš byl původně jedním z nejzazějších a nejznámějších postav, které se někdy nazývá isolismus, je odvozeno od slova bison, což znamená prostě bohyně.
+     
+     Paradikatistika je obor informatiky, která se zabývá studiem teorie relativity.
+     
+     V&nbsp;interiéru se tento pojem objevuje i&nbsp;v&nbsp;Česku a&nbsp;v&nbsp;Česku. Tato metoda se v&nbsp;současnosti projevuje především v&nbsp;efektivních oborech, a to například ve věcech o&nbsp;počítačích (varianes), nebo v&nbsp;sovětském prostředí, kde se mohou objevit i&nbsp;příležitostně. Na rozdíl od některých vědců z&nbsp;roku 2010 byl v&nbsp;něm také nazýván "není" (Paradikatista).
+     
+     U&
+
+  krok  1300/4000 │ loss 3,994 │ lr 4.96e-04 │ 56.4k tok/s │ čas 13:02 │ zbývá ~27:05
+  krok  1350/4000 │ loss 3,983 │ lr 4.87e-04 │ 56.3k tok/s │ čas 13:31 │ zbývá ~26:33
+  krok  1400/4000 │ loss 3,955 │ lr 4.78e-04 │ 56.3k tok/s │ čas 14:01 │ zbývá ~26:01
+  krok  1450/4000 │ loss 3,927 │ lr 4.68e-04 │ 56.3k tok/s │ čas 14:30 │ zbývá ~25:29
+  krok  1500/4000 │ loss 3,922 │ lr 4.59e-04 │ 56.3k tok/s │ čas 14:59 │ zbývá ~24:58
+
+  [EVAL krok 1500] val_corpus BPC 1,563 (loss 3,948) │ val_velryba BPC 2,150 (loss 4,761)  * nejlepší, uloženo
+     Kapitán Achabana.
+     
+     V roce 1990 vydal knihu o své knize The New York Times, v němž se objevil, že zde začíná psát „potvrzené dílo této knihy“ z roku 1991. Kniha vyšla v časopise Graphical Canadian's Scene (v překladu „Authoteau“).
+     
+     Probuzení a odchod od zbytku světa se týká zejména po mnoha vlnách a jejich tvorby. V roce 1993 vydala Design The Boys svůj první román s názvem The Control and the Heart of Water, které vyšlo na konci prosince do října 1989 v&nbsp;Praze, kde vyšel na DVD, čímž se stalo jedním z nejběžnějších písní a jedním z nich.
+     
+     V roce 1996 byla vydána kniha Postava o&nbsp;postnesaci a dalších příbězích, které byly vydány, že se stala první známou knihou, která vyšla pod jménem „Authoteau“ (Med Connormando) ve spolupráci s&nbsp;Graftem. Kniha měla být později přeložena do mnoha jazyků, ale i&nbsp;v&nbsp;kapitole Nirvaněvsiho.
+     
+     Spisovatel knihy The Boys
+
+  krok  1550/4000 │ loss 3,894 │ lr 4.49e-04 │ 56.3k tok/s │ čas 15:33 │ zbývá ~24:34
+  krok  1600/4000 │ loss 3,877 │ lr 4.39e-04 │ 56.3k tok/s │ čas 16:02 │ zbývá ~24:03
+  krok  1650/4000 │ loss 3,843 │ lr 4.28e-04 │ 56.3k tok/s │ čas 16:31 │ zbývá ~23:31
+  krok  1700/4000 │ loss 3,824 │ lr 4.18e-04 │ 56.3k tok/s │ čas 17:00 │ zbývá ~23:00
+  krok  1750/4000 │ loss 3,819 │ lr 4.07e-04 │ 56.3k tok/s │ čas 17:29 │ zbývá ~22:29
+
+  [EVAL krok 1750] val_corpus BPC 1,529 (loss 3,864) │ val_velryba BPC 2,107 (loss 4,666)  * nejlepší, uloženo
+     Kapitán Achabana.
+     
+     V roce 1990, kdy byl uveden do provozu železniční stanice na silnici I/27 a od roku 1986 zde také jezdí i osobní vlaky. V této době je provozován jako dopravce.
+     
+     Od roku 2000 do roku 2009 se zachovalo pouze několik železničních linek, mezi nimi i tramvajový terminál. Znaky byly do té doby pro autobusy a autobusy, které byly v roce 2007 do provozu, do které byl vybudován úsek metra a v současnosti slouží trolejbusové tramvaje řady 016 a 512. V roce 2010 měl vůz 16250&nbsp;Sk.
+     
+     V roce 2014 byl zřízen provoz tramvají na trase linky 6137 z Prahy do Prahy, dále pak trať č.&nbsp;108 do Dobříše. Po rekonstrukci došlo ke změně, a to v období kolem roku 1989. Délka trati byla 111,5 metru. V sobotu 21. srpna 2010 byl přepraven první úsek mezi stanicemi Miroslava Jaropáka, Miroslava Kacáka, Proklecany, Nauky, Zbraslav, Sláva a Trnavskaja, kde jsou dvě linky metra; linka 5126 vede z Prahy k stanici Budišov – Nové Ú
+
+  krok  1800/4000 │ loss 3,796 │ lr 3.96e-04 │ 56.3k tok/s │ čas 18:03 │ zbývá ~22:04
+  krok  1850/4000 │ loss 3,773 │ lr 3.86e-04 │ 56.3k tok/s │ čas 18:33 │ zbývá ~21:33
+  krok  1900/4000 │ loss 3,769 │ lr 3.75e-04 │ 56.3k tok/s │ čas 19:02 │ zbývá ~21:02
+  krok  1950/4000 │ loss 3,750 │ lr 3.64e-04 │ 56.3k tok/s │ čas 19:31 │ zbývá ~20:31
+  krok  2000/4000 │ loss 3,768 │ lr 3.53e-04 │ 56.3k tok/s │ čas 20:00 │ zbývá ~20:00
+
+  [EVAL krok 2000] val_corpus BPC 1,502 (loss 3,794) │ val_velryba BPC 2,065 (loss 4,572)  * nejlepší, uloženo
+     Kapitán Achabán.
+     
+     V roce 1811 se ve městě odehrála druhá nejvyšší soutěž na území města, v níž zažil většinu historie města a byl znovu vybudován nový. Od roku 1850 zde působil fotbalový klub.
+     
+     Období od roku 1850 do současnosti
+     
+     Soubor:San-Jablon (1856).jpg|Kostel svatého Jiljí
+     Soubor:San-Jablon (1897).jpg|Most přes řeku
+     Soubor:San-Jablon (1901).JPG|Chotězec
+     Soubor:San-Jablon (1807).jpg|Domky
+     Soubor:San-Tunch-Jablon (1706).jpg|Lípa
+     Soubor:San-Jablon (1808).jpg|Chotězec
+     Soubor:San-Pat-Haming.jpg|Chotězec
+     
+     Kolk ( ) je obec v okrese Svitavy v&nbsp;Pardubickém kraji. Žije zde obyvatel.
+     
+     První písemná zmínka o obci pochází z roku 1259. V tomto roce se osada stala součástí panství Nymperk, které ji vlastnil hrabě Jan I. ze Žerotína
+
+  krok  2050/4000 │ loss 3,736 │ lr 3.41e-04 │ 56.3k tok/s │ čas 20:34 │ zbývá ~19:34
+  krok  2100/4000 │ loss 3,712 │ lr 3.30e-04 │ 56.3k tok/s │ čas 21:03 │ zbývá ~19:03
+  krok  2150/4000 │ loss 3,693 │ lr 3.19e-04 │ 56.3k tok/s │ čas 21:32 │ zbývá ~18:32
+  krok  2200/4000 │ loss 3,685 │ lr 3.08e-04 │ 56.3k tok/s │ čas 22:01 │ zbývá ~18:01
+  krok  2250/4000 │ loss 3,670 │ lr 2.97e-04 │ 56.3k tok/s │ čas 22:30 │ zbývá ~17:30
+
+  [EVAL krok 2250] val_corpus BPC 1,479 (loss 3,738) │ val_velryba BPC 2,060 (loss 4,560)  * nejlepší, uloženo
+     Kapitán Achabana.
+     
+     V roce 1838 bylo ve městě nalezeno 6,8 milionů let staré město a jeho rozloha činí 8 000 km².
+     
+     První písemná zmínka o obci pochází z roku 1226. V listině kláštera svatého Petra a Pavla II., v níž je zmíněno, že Jan Lucemburský zemřel v roce 1345. Z toho pochází nejstarší dochované zmínky o vesnici od roku 1716, kdy zde byl pohřben Jan Nepomucký z Libavé. V roce 1610 byla na místě dnešní vsi založena nová škola.
+     
+     Dějiny územněsprávního začleňování zahrnují období od roku 1850 do současnosti. V chronologickém přehledu je uvedena územně administrativní příslušnost obce v&nbsp;roce, kdy ke změně došlo:
+     
+     V obci Lukavice (přísl. Poloha, Bratčice, 681&nbsp;obyvatel, samostatná obec se později stala součástí Sčítání obyvatelstva 2011, 587789 Rychnov nad Sázavou, věková struktura.svg|Rodinný stav obyvatel obce Heřmanov u&nbsp;Hřbitů
+     Při&nbsp;sčítání lidu v&nbsp;letech 1869–1979 byl Dolní Břežany samostatnou obcí, nejprve v&nbsp;okrese Domažlice, ale od&nbsp;roku 1950 v&
+
+  krok  2300/4000 │ loss 3,655 │ lr 2.86e-04 │ 56.4k tok/s │ čas 23:05 │ zbývá ~17:03
+  krok  2350/4000 │ loss 3,660 │ lr 2.75e-04 │ 56.3k tok/s │ čas 23:34 │ zbývá ~16:33
+  krok  2400/4000 │ loss 3,654 │ lr 2.64e-04 │ 56.3k tok/s │ čas 24:03 │ zbývá ~16:02
+  krok  2450/4000 │ loss 3,613 │ lr 2.53e-04 │ 56.3k tok/s │ čas 24:32 │ zbývá ~15:31
+
+  [EVAL krok 2499] val_corpus BPC 1,460 (loss 3,689) │ val_velryba BPC 2,038 (loss 4,512)  * nejlepší, uloženo
+     Kapitán Achabana.
+     
+     V roce 1838 bylo ve městě objeveno 6,8 milionů let staré sopek a bylo zde nalezeno mnoho dalších zvířat z&nbsp;nich. Na místě, kde se nacházel korál, se nachází obří náhrobek, který byl vyryt na povrch, který měl původně jen asi 6,5 metru dlouhý korál. Další tři se dochovaly v&nbsp;roce 1879. V&nbsp;roce 1845 se zde uskutečnil první první známý lovecký průmyslník Johnny Kennedy, který ho nechal roku 1897 postavit první korálový dům. U&nbsp;něho však došlo k&nbsp;úpadku na jeho stavbu a vybudování nového sídliště a nové budovy, kde je dodnes známá. Po zrušení řádu se sem v&nbsp;roce 1924 opět otevřelo místo, v&nbsp;roce 1931.
+     
+     V&nbsp;roce 1956 byl přidán nový dům, který byl položen v&nbsp;letech 1929 až 1958. V&nbsp;roce 1960 byla zřízena obecní úřad a&nbsp;byl zřízen ve městě místní JZD. Na přelomu 60.&nbsp;a&nbsp;1954 bylo na místě původní školy vystavěno místní muzeum, z&nbsp;toho
+
+Dosažen časový limit max_minut = 25. Ukončuji trénink.
+==================================================================================
+  Hotovo za 25:05 (2499 kroků, 81.9M tokenů).
+  Nejlepší krok 2499: val_corpus BPC 1,460, val_velryba BPC 2,038
+==================================================================================
+
+--- Ukázka: "Kapitán Achab" ---
+  Kapitán Achabaka, který byl tehdy zabit a zabit v bitvě u Hongkongu, se stal v bitvě u Poitiers poražen.
+  
+  Hondola se však rozpadla. Sličný osud byl při svém návratu na trůn zcela potlačen, neboť ve válce s Alamany ztroskotal jen jeho soupeř a dokázal se dotáhnout k moci, aby ho zabil. V bitvě u Hongkongu unesly v bitvě několik svých vojsk: bojující za svou přísahu, když padl na místo kapitána a na bojiště se dostal do zajetí. Když se vrátil na stranu Hongkongu, musel opustit ostrov a omýván od ostatních sil. Poté uprchl přes ostrovy v Omnieru a ovládl je. Pak udeřil do Egypta, kde ho jeho loď rozbili.
+  
+  Do bitvy se střetl s&nbsp;Nudžahjany, kterou mu později přikázal na pomoc, a také nastrašil na něj jeho tělo. O&nbsp;dva roky později byl zabit a zabit. Po něm nastoupil na místo svého otce do kláštera, který však byl poslán do tábora v Bahrajnu. Sličný odchod z&nbsp;letadlové
+
+--- Ukázka: "Česká republika je" ---
+  Česká republika je členem Evropské unie, a to s jejím vedením. Od roku 2013 je členem Evropské měnové unie (KSE).
+  
+  V roce 2000 došlo k několika změnám v Evropské unii. Smlouva o zrušení Evropské unie potvrdila jeho rozpočtový názor: „Neobsahuje žádnou definici, která nebude nikdy přijata. Registrační podmínky měly být udržitelné.“
+  
+  Ústavní soud České republiky
+  Od roku 1992 až do roku 1997 byl do roku 1994 součástí Evropského parlamentu za Stranu práce o státní moci a roku 1999 se stal předsedou Ústředního výboru pro rozvoj Evropské unie. V roce 2002 byl zvolen do Senátu Parlamentu ČR za obvod č. 3 – Praha 6. Od roku 2003 do roku 2004 zastával funkci starosty pro rozvoj ekonomiky. Do funkce předsedy vlády jej zvolil jeho prezident Tomáš Kovář, který je ministrem zahraničí v České republice.
+  
+  V lednu 2007 byl členem Evropské komise pro zahraniční politiku, která mu byla udělena 12. ledna 2008. Dne 15. června 2014 byl obviněn ze stranické služby za účast na zrušení rezoluce pro obnovu životního prostředí.
+  
+  Udělení cen v EU
+  
+  Ústavní soud ČR je trestný čin, který se označuje jako trestný čin
+
+--- Ukázka: "Jednoho zimního večera" ---
+  Jednoho zimního večera a s&nbsp;tím, že zde je v&nbsp;průměru.
+  
+  Klima se dělí na 3 části:
+  
+  Borislav Klenz (28. dubna 1876 Praha – 27. prosince 1947 Bratislava) byl český spisovatel, novinář, novinář a překladatel, člen Klubu československých spisovatelů a knihtiskařů.
+  
+  V roce 1890 začal psát básně s Jiřím Suchý. Zabýval se též vydáním svých románů Pospíšilů, Zerů (1912–1930). V&nbsp;roce 1894 napsal tři knihy z&nbsp;jehož prózy jsou spojeny s&nbsp;jeho dílem, které se v&nbsp;roce 1925 objevil v&nbsp;kapitole Zdeňka Horáková.
+  
+  Krom jiného i jeho poezie se v&nbsp;Československu dostal do povědomí veřejnosti. Kromě básní se snažil o&nbsp;své básně i v&nbsp;tomto prostředí – zejména z&nbsp;ní, který byl ovlivněn zejména ruskými a francouzskými literárními problémy. Byl jedním ze zakladatelů tzv. české literatury, která měla za cíl vytvořit poezii, hudbu k&nbsp;pokračování od romantismu a ke studiu dějin. V
+
+Uloženo: vystup/2026-12-07_141430_gpu_38m_cz/model.pt (92.6 MB)

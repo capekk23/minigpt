@@ -16,6 +16,9 @@ gpu/data/*.bz2
 gpu/data/*.bin
 gpu/data/knihy/
 gpu/data/wiki/
+gpu/data/fineweb2/
+gpu/data/pripravene/
+gpu/data/pripravene_v2/
 !gpu/data/README.md
 
 # Intermediate checkpoints (keep baseline + winning vanilla model and final GPU model)

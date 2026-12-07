@@ -1,0 +1,146 @@
+Pokus „03_dropout_02_20ep“, 07. 12. 2026 14:06
+bila_velryba.txt; BPE, slovník 3000 tokenů; {'vrstvy': 4, 'hlavy': 4, 'sirka': 128, 'kontext': 64, 'dropout': 0.2}; {'epochy': 20.0, 'max_minut': 20.0, 'davka': 32, 'uceni': 0.002, 'seed': 42}; 1,19 mil. parametrů
+
+
+  ✔ Před tréninkem │ validace loss 8,05 │ BPC 3,808  ★ nejlepší, uloženo
+     Kapitán Achab mořem nevístav vzduch tomutolna povin význam0 kon nemohlvně pohalivsa Z takový prvním sam Ka chudák použí odže veliko lodi uve stewaržnénout zach& slov nakdíte pohy úplně vysvětdí zvadlomou mal řádtní
+
+Trénuji… (přerušit jde klávesami Ctrl+C, nejlepší model zůstane uložený)
+  Jedna epocha potrvá asi 0:02, celý trénink asi 1:37 → hotovo kolem 14:08.
+
+  ✔ Epocha 1/20 (0:01) │ trénink loss 6,99 │ validace loss 6,28 │ BPC 2,972  ★ nejlepší, uloženo
+     Kapitán Achab již ji protěal na povinz0, nemohl, že se zrřeno samné mrové odže, jen uvelého, když to být ještě zdíte, tak nejdí. Tak je maljí v připoli a jeho začal, mohl v koli velkou sklo cheoI„„Tak, že je se za
+
+  ✔ Epocha 2/20 (0:01) │ trénink loss 6,05 │ validace loss 5,81 │ BPC 2,749  ★ nejlepší, uloženo
+     Kapitán Achab, že protě, že se, že se nemohl být rychliv, ale takový ji samé mrové odže, jen uveha, když zachská slov.
+     Vuge.
+     Vojí v OTu jsem, mohl v koli na skloše.
+     „BOUpiser se zablívá se to prožnou.
+     PII. Vovný a
+
+  ✔ Epocha 3/20 (0:01) │ trénink loss 5,71 │ validace loss 5,58 │ BPC 2,640  ★ nejlepší, uloženo
+     Kapitán Achab, že pro to, že tak, že se nemohl si vám, jak se doho samým mrové odbí.
+     CUDYume.“
+     „Vymdí. „Vojí v ITak jsem se mohl v kolíženou nocš se to nic, jako by si Stubb na vlajíme vám se znovu, nemá. Dlem?
+     RV
+
+  ✔ Epocha 4/20 (0:01) │ trénink loss 5,50 │ validace loss 5,43 │ BPC 2,567  ★ nejlepší, uloženo
+     Kapitán Achab již vbotě, že se do údínášenou.
+     Za mého přízku, jak skončili, že je vorvaň, aby se zachnekl z moře – tak nejdí. Tak je malící. Vytrdat jsem se mohl v koli na sklošný.
+     „Pojď, že je to byla hovědil. Je
+
+  ✔ Epocha 5/20 (0:01) │ trénink loss 5,34 │ validace loss 5,32 │ BPC 2,517  ★ nejlepší, uloženo
+     Kapitán Achab již plula páchu a povinnost, a nemohl být rychlostí, ale takový přízku, které skončili, když je vorvaň, aby spou pohybů.
+     Všechny nejvíc pochází loď malého v takovýchkrát a podle všeho neopuje kolížen
+
+  ✔ Epocha 6/20 (0:01) │ trénink loss 5,21 │ validace loss 5,24 │ BPC 2,477  ★ nejlepší, uloženo
+     Kapitán Achab již plula páčilo povinný, a nemohl být zaliv zrčeny samým mém odbídky, i když v mrave.
+     Vyzeje se nas malící. Itak jsem se mohl v kolíženou cestující se u ní jako by si, že je to byla hově se znovu pro
+
+  ✔ Epocha 7/20 (0:01) │ trénink loss 5,12 │ validace loss 5,16 │ BPC 2,441  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     Když jsem si povinný, že jste si lékosil, že si sám, abych tedy zažednu, že je jeho mrave.
+     Všechny nejostanevírá malého důvodu, a potom jsem se mohl v ruce, že se na třikrát, ale jako by si tohohle
+
+  ✔ Epocha 8/20 (0:01) │ trénink loss 5,03 │ validace loss 5,07 │ BPC 2,401  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     „Bylo!“ křičel Stubb, nemohl si, „Trt „Mroď tedy odlo mi teď, stewarde, to je to. „Probomdívejte se na malého, raklověk,“ odpověděl, „Buj se naš, ne,“ řekl jsem si, kamarády se, „Zebýt bal! Kde! Tak
+
+  ✔ Epocha 9/20 (0:01) │ trénink loss 4,95 │ validace loss 5,02 │ BPC 2,377  ★ nejlepší, uloženo
+     Kapitán Achab již ji provrhl na povinností, neboť jste si léka, ale takový člověk samým maluje odložil v Al, který už být zapovat. Jemdívejte se na malého muže. Vytrak jsem ji, aby se chtěli v místnosti, že nejméně
+
+  ✔ Epocha 10/20 (0:01) │ trénink loss 4,88 │ validace loss 4,97 │ BPC 2,353  ★ nejlepší, uloženo
+     Kapitán Achab již plula to, že se podle toho konkrývce, jak se mi zdá sám, jak skončili, že by se na palubu, zachránil z moře.
+     „Víkal něco malí, co je marnou.“
+     „Je to je to dělaš, nemysluv nač.“
+     „Nevím se o tom napo
+
+  ✔ Epocha 11/20 (0:01) │ trénink loss 4,82 │ validace loss 4,93 │ BPC 2,332  ★ nejlepší, uloženo
+     Kapitán Achab již plula po větru a nikdo významný, nemohl být zastavil zrčeno samým padesát palců.
+     CVÁ NA
+     ALÍVALOLAVSKASABEBY
+     BELRYBNÍ
+     ADOB
+     SAOHLADEVEANU
+     KÁDNÍ
+     OVELRYBAMUBY8000 JaO (BU
+     HAMALVĚBVATYLILUNOORARA[A HO
+
+  ✔ Epocha 12/20 (0:01) │ trénink loss 4,76 │ validace loss 4,89 │ BPC 2,315  ★ nejlepší, uloženo
+     Kapitán Achab již plula pánající povinností, a nemohl být zapsazen. Tím, že skončili, že by se na palubu, zachrácen z moře – úplně při každém druhého počasí vyvrdil, a potom jsem ji mohl v kolíženou cestující se la
+
+  ✔ Epocha 13/20 (0:01) │ trénink loss 4,72 │ validace loss 4,87 │ BPC 2,303  ★ nejlepší, uloženo
+     Kapitán Achab již plula pármu povinností, a nemohl být zatouhnout svého úho samého tvora, když se všichni lodi, i když jsou zachloubenými následování obou velryb. Bylo to malí velrybaření, a jeho vlastní jako zjev
+
+  ✔ Epocha 14/20 (0:01) │ trénink loss 4,67 │ validace loss 4,84 │ BPC 2,289  ★ nejlepší, uloženo
+     Kapitán Achab zalezlýmal na zábradlí, Taštego, nemohl být zapsazen. „Mám se tedy odložil všechny tyto lůžko, řeknoume to z tohoto kabátu? Pojď, že je po tomhle je brzo provářen, co kolík a naš, ne, jako by si kouřil
+
+  ✔ Epocha 15/20 (0:01) │ trénink loss 4,63 │ validace loss 4,82 │ BPC 2,280  ★ nejlepší, uloženo
+     Kapitán Achab již plula párkou povinností, neboť Achab se téměř v jejich nástroj samém žraloci odlody lodi, kde je možno zachrácen z moře. Jemnámalitelné pomyšlení a jeho skromné barvy je tak skloněné.
+     „Najď – ano
+
+  ✔ Epocha 16/20 (0:01) │ trénink loss 4,60 │ validace loss 4,80 │ BPC 2,271  ★ nejlepší, uloženo
+     Kapitán Achab již plula párčije, až se nadšenou stavbur. Tím, že skončili, všichni lodivod, budeme zachloubenými následky obou velryb.
+     V malící se všemi těmitomi a mohl v kolíženou cestu do majevu a vláknavé velrybě
+
+  ✔ Epocha 17/20 (0:01) │ trénink loss 4,58 │ validace loss 4,78 │ BPC 2,264  ★ nejlepší, uloženo
+     Kapitán Achab již plula párkou povinností, neboť nemohl být založeno v nízkou, jakém odložil jen jednu nohu, když už neneškeblivou touhu.
+     V malící šňůře a potom jsem ji mohl v kolíknout na přídi, když jsme se všichni
+
+  ✔ Epocha 18/20 (0:01) │ trénink loss 4,56 │ validace loss 4,77 │ BPC 2,257  ★ nejlepší, uloženo
+     Kapitán Achab již plula pásaly povinností, neboť nemohl být založeno v nízkou, jak tedy odložil jen jednu nohu, když už neneškeblivou nejtvrznější malého muže. I když je to byla zmačka, když se naznameno, a všichni
+
+  ✔ Epocha 19/20 (0:01) │ trénink loss 4,53 │ validace loss 4,77 │ BPC 2,255  ★ nejlepší, uloženo
+     Kapitán Achab již plula párkou povinností, neboť nemohl být zapsadit. Tím, že skončili, že je vorvaň, který nám zachrácen z tohoto pohybu. Podobovala něco malého muže. I když je to opravdu, kdo se chtěli jen nazna
+
+  ✔ Epocha 20/20 (0:01) │ trénink loss 4,53 │ validace loss 4,76 │ BPC 2,252  ★ nejlepší, uloženo
+     Kapitán Achab již plula pár na povinností, a nemohl být založeno v ní.
+     Všechny ostatní odlody lodi, kdy je možno zachrácen z tohoto pohybu. Podobné znamení malého muže je naložena jako kustarova, když se narátila.
+
+==============================================================================
+  Hotovo za 0:30. Nejlepší model: Epocha 20/20, BPC 2,252
+==============================================================================
+
+Průběh na validačním textu (BPC = bity na znak, nižší je lepší):
+    start ████████████████████████████████████████ 3,808
+    ep. 1 ███████████████████████████████          2,972
+    ep. 2 █████████████████████████████            2,749
+    ep. 3 ████████████████████████████             2,640
+    ep. 4 ███████████████████████████              2,567
+    ep. 5 ██████████████████████████               2,517
+    ep. 6 ██████████████████████████               2,477
+    ep. 7 ██████████████████████████               2,441
+    ep. 8 █████████████████████████                2,401
+    ep. 9 █████████████████████████                2,377
+   ep. 10 █████████████████████████                2,353
+   ep. 11 ████████████████████████                 2,332
+   ep. 12 ████████████████████████                 2,315
+   ep. 13 ████████████████████████                 2,303
+   ep. 14 ████████████████████████                 2,289
+   ep. 15 ████████████████████████                 2,280
+   ep. 16 ████████████████████████                 2,271
+   ep. 17 ████████████████████████                 2,264
+   ep. 18 ████████████████████████                 2,257
+   ep. 19 ████████████████████████                 2,255
+   ep. 20 ████████████████████████                 2,252  ★
+
+Závěrečný test nejlepšího modelu – stejný začátek, různé teploty:
+
+  teplota 0,5:
+     Kapitán Achab, že se to přijdete, že se to bylo vidět, a to je to opravdu, co je to, co je to všechno, když to být pro mne? Proč se v tomhle je to udělat, co je to je to, co se na to je to dělat? To je to, co dělá
+
+  teplota 0,8:
+     Kapitán Achab již plula pár na povinností, a nemohl být založeno v ní.
+     Všechny ostatní odlody lodi, kdy je možno zachrácen z tohoto pohybu. Podobné znamení malého muže je naložena jako kustarova, když se narátila.
+
+  teplota 1,2:
+     Kapitán Achab již plula pár stále povinností, neboť nemohl být léliv zrčeno samým vrcholskou odlodkem uveden, když už být ještě z tohoto pohybu obou velryb. Bylo něco malého muže. Ilověk jsem ji mohl v kolíženou cestu
+
+Tvoje pokusy (celá tabulka: vystup/vysledky.csv), nižší BPC je lepší:
+  pokus                tokenizer  model                param.  epoch   min    BPC
+  zaklad               bpe 3000   4×128 k64         1,19 mil.   10,0   2,9  2,320
+  01_slovnik_1000      bpe 1000   4×128 k64          930 tis.   10,0   0,4  2,369
+  02_kontext_128       bpe 3000   4×128 k128        1,19 mil.   10,0   0,2  2,670
+  03_dropout_02_20ep   bpe 3000   4×128 k64         1,19 mil.   20,0   0,5  2,252 ★
+
+Model, ukázky a průběh jsou ve složce vystup/2026-12-07_140655_03_dropout_02_20ep

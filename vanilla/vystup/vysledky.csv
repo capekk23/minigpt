@@ -1,2 +1,9 @@
 ﻿spusteno;pokus;data;tokenizer;slovnik;vrstvy;hlavy;sirka;kontext;dropout;epochy;davka;uceni;seed;parametry;minut;nejlepsi;val_bpc;slozka
 2026-12-07 13:40;zaklad;bila_velryba.txt;bpe;3000;4;4;128;64;0,10;10,0;32;0,002;42;1185536;2,9;Epocha 10/10;2,320;2026-12-07_134104_zaklad
+2026-12-07 14:06;01_slovnik_1000;bila_velryba.txt;bpe;1000;4;4;128;64;0,10;10,0;32;0,002;42;929536;0,4;Epocha 10/10;2,369;2026-12-07_140617_01_slovnik_1000
+2026-12-07 14:06;02_kontext_128;bila_velryba.txt;bpe;3000;4;4;128;128;0,10;10,0;32;0,002;42;1193728;0,2;Epocha 10/10;2,670;2026-12-07_140641_02_kontext_128
+2026-12-07 14:06;03_dropout_02_20ep;bila_velryba.txt;bpe;3000;4;4;128;64;0,20;20,0;32;0,002;42;1185536;0,5;Epocha 20/20;2,252;2026-12-07_140655_03_dropout_02_20ep
+2026-12-07 14:07;04_kombinace_final;bila_velryba.txt;bpe;1000;6;6;192;128;0,25;25,0;32;0,0015;42;2886144;0,8;Epocha 25/25;2,278;2026-12-07_140728_04_kombinace_final
+2026-12-07 14:08;05_drop025_40ep;bila_velryba.txt;bpe;3000;4;4;128;64;0,25;40,0;32;0,002;42;1185536;1,0;Epocha 40/40;2,224;2026-12-07_140849_05_drop025_40ep
+2026-12-07 14:09;06_vanilla_best;bila_velryba.txt;bpe;3000;6;6;192;128;0,30;60,0;32;0,0015;42;3270144;1,6;Epocha 53/60;2,241;2026-12-07_140949_06_vanilla_best
+2026-12-07 14:11;07_vanilla_optimal;bila_velryba.txt;bpe;3000;4;4;128;64;0,30;60,0;32;0,002;42;1185536;1,5;Epocha 60/60;2,229;2026-12-07_141158_07_vanilla_optimal

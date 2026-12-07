@@ -101,6 +101,9 @@ def main():
     torch.manual_seed(tr['seed'])
     if zarizeni.type == 'cuda':
         torch.cuda.manual_seed_all(tr['seed'])
+        if torch.version.hip:
+            torch.backends.cuda.enable_flash_sdp(False)
+            torch.backends.cuda.enable_mem_efficient_sdp(False)
     # Velmi malá (denormální) čísla ve vahách procesor počítá několikanásobně pomaleji;
     # nastaví se na nulu (bez vlivu na výsledek, trénink s velkým learning rate jinak zpomalí 2–3×)
     torch.set_flush_denormal(True)

@@ -18,5 +18,8 @@ gpu/data/knihy/
 gpu/data/wiki/
 !gpu/data/README.md
 
-# Intermediate checkpoints (keep final models)
+# Intermediate checkpoints (keep baseline + winning vanilla model and final GPU model)
+vanilla/vystup/*/model.pt
+!vanilla/vystup/2026-12-07_134104_zaklad/model.pt
+!vanilla/vystup/2026-12-07_140849_05_drop025_40ep/model.pt
 gpu/vystup/**/checkpoint_*.pt

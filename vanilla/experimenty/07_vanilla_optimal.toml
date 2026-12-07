@@ -1,0 +1,28 @@
+nazev_pokusu = "07_vanilla_optimal"
+
+[data]
+soubor = "data/bila_velryba.txt"
+validace = 0.1
+
+[tokenizer]
+druh = "bpe"
+slovnik = 3000
+
+[model]
+vrstvy = 4
+hlavy = 4
+sirka = 128
+kontext = 64
+dropout = 0.30
+
+[trenink]
+epochy = 60
+max_minut = 20
+davka = 32
+uceni = 0.002
+seed = 42
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 200
+teplota = 0.8

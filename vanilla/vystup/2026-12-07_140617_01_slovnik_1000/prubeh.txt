@@ -1,0 +1,114 @@
+Pokus „01_slovnik_1000“, 07. 12. 2026 14:06
+bila_velryba.txt; BPE, slovník 1000 tokenů; {'vrstvy': 4, 'hlavy': 4, 'sirka': 128, 'kontext': 64, 'dropout': 0.1}; {'epochy': 10.0, 'max_minut': 20.0, 'davka': 32, 'uceni': 0.002, 'seed': 42}; 930 tis. parametrů
+
+
+  ✔ Před tréninkem │ validace loss 6,93 │ BPC 4,149  ★ nejlepší, uloženo
+     Kapitán Achab již plubo pá zprdšichni sv0dínášen rychrdvlá Zhla T když skoeziskou odže všichni lodi čU ranout m být9 nakovat velrybář třemdíma teě mal vyidil Ilověak jsemřen mohldu koŇého sk troníci ma la dů níční
+
+Trénuji… (přerušit jde klávesami Ctrl+C, nejlepší model zůstane uložený)
+  Jedna epocha potrvá asi 0:03, celý trénink asi 1:47 → hotovo kolem 14:07.
+
+  ✔ Epocha 1/10 (0:02) │ trénink loss 5,78 │ validace loss 5,05 │ BPC 3,023  ★ nejlepší, uloženo
+     Kapitán Achabovi. SULIÁH0ITXNKT ZN TMVINZNOKCUDXX
+     AEÍVTE„LCIIXNVITak jsem neoBINÁTKAPoe.
+     „BONCCDEVLANU
+     KKDN
+     N„TIVUVCŘH8BSPO ( ryU
+     ÍA
+     ALVLBVI„CLX_DNKOCPRANX HORBKÁČŘ NLJLŘLVKTCNÁLOSKŘEDEanNCTIILNS„TUCI
+     UO še řítucke
+
+  ✔ Epocha 2/10 (0:02) │ trénink loss 4,87 │ validace loss 4,69 │ BPC 2,808  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     ULE
+     V04
+     XNE
+      ZU TRVENA
+     OPEURY
+     
+     AEÉVAE
+     LCICXSVITBA PBYNÁTKAPORIIIOHCHAEVEANU
+     EK
+     P
+     EVOHVUVCIHOBSPO ( ryU
+     VA
+     ALVRBVI cí_UN__NOOCARANA HORADÁČŘ NYJE
+     AVATANÁLOSKŘEDEVNOTO
+     KNUCTUCI
+     UOČŽÉ.
+     LI.
+     PSTVANEA
+     
+
+  ✔ Epocha 3/10 (0:01) │ trénink loss 4,65 │ validace loss 4,53 │ BPC 2,715  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     Upakázní knámír, jakému ji když skonskou oddávky, i když jsou mep. Nubornáme o něco malého v různé výší než mohl v kostičnou nahehnu a všichni povrčenopraviná se o věžnou radky o co, poněvadž jsou
+
+  ✔ Epocha 4/10 (0:02) │ trénink loss 4,49 │ validace loss 4,37 │ BPC 2,619  ★ nejlepší, uloženo
+     Kapitán Achabovi. Stěl jsem se, že se totižit zrčeno když skoro za odlostil, že je v mekl.
+     Vymý kopisné pokuláků a jeho šířené v kolízko nahe.
+     „To, ano?“ řekl hloubit se břeží, pane Starbucku, „Ve okostrazem se zdá
+
+  ✔ Epocha 5/10 (0:02) │ trénink loss 4,35 │ validace loss 4,25 │ BPC 2,544  ★ nejlepší, uloženo
+     Kapitán Achabovi. Stěl jsem takhle, chodíte, jakste do Titolem, když se vysvětl, že to být ještě z moře. Pudíte tedy něco malého v různých výšem, jako kolíčky na tři majevcetického hroma, hloubity břeží, potom je op
+
+  ✔ Epocha 6/10 (0:01) │ trénink loss 4,24 │ validace loss 4,15 │ BPC 2,484  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     Upakázní knách, když se stále do Titolandlo vychází na raděnou vznešené velrybářské lodi.
+     Pospojíc Žlověstně byla zvykli houbite.
+     „Bučíme-li, hloubit! Kajed?
+     Oba!“
+     „U otecházel se zdál, pane, že st
+
+  ✔ Epocha 7/10 (0:01) │ trénink loss 4,14 │ validace loss 4,07 │ BPC 2,440  ★ nejlepší, uloženo
+     Kapitán Achabovi. Stěl jsem si, že chodíte, jakži do Titolandlogu, kde je spoutne. Taková sem hrozná a malící rýlověkové, mohl v kolíčky na tři stožáry, jako by si nebylo na širostorovalo pro břeží, že je opět cho
+
+  ✔ Epocha 8/10 (0:02) │ trénink loss 4,07 │ validace loss 4,01 │ BPC 2,404  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     Upakázní hádřivé suchové velrybí významnivého leviatana, které jsou mepationta. Ale teprve v různých výších, v kolíků a tropitácky a všichni suchny tohoto vlajky a se muže za takto nemohu oné, poněvadž
+
+  ✔ Epocha 9/10 (0:02) │ trénink loss 4,01 │ validace loss 3,98 │ BPC 2,382  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     Upakázní chobor, jakživu ji když skoneme odlosté čtyři, mládivost velrybářské lodi. Ale teplo pokud jde o jeho šířky, koli houpající se nemající jako proččeno sedmlouval jako věžkáním, a o co je proti
+
+  ✔ Epocha 10/10 (0:01) │ trénink loss 3,98 │ validace loss 3,96 │ BPC 2,369  ★ nejlepší, uloženo
+     Kapitán Achabovi.
+     Upakázní hádal se vprvekovat, můj odloživ, nahnout mravit z moře, vytahuje na loď malého v různých výšk, jako koli hounových majestách, ačkoli je to nejlepší žebil takto slyšet, poněvadž to bylo tak
+
+==============================================================================
+  Hotovo za 0:25. Nejlepší model: Epocha 10/10, BPC 2,369
+==============================================================================
+
+Průběh na validačním textu (BPC = bity na znak, nižší je lepší):
+    start ████████████████████████████████████████ 4,149
+    ep. 1 █████████████████████████████            3,023
+    ep. 2 ███████████████████████████              2,808
+    ep. 3 ██████████████████████████               2,715
+    ep. 4 █████████████████████████                2,619
+    ep. 5 █████████████████████████                2,544
+    ep. 6 ████████████████████████                 2,484
+    ep. 7 ████████████████████████                 2,440
+    ep. 8 ███████████████████████                  2,404
+    ep. 9 ███████████████████████                  2,382
+   ep. 10 ███████████████████████                  2,369  ★
+
+Závěrečný test nejlepšího modelu – stejný začátek, různé teploty:
+
+  teplota 0,5:
+     Kapitán Achabovi, že to je to tak, že se totiž vprvejme, jak se odložil v této chvíli, když se nahlížela na lodi.
+     Pospoňte si, ať jsem se na palubu, že je to děla, nechceš, že je to všechno, že si se totiž takto s
+
+  teplota 0,8:
+     Kapitán Achabovi.
+     Upakázní hádal se vprvekovat, můj odloživ, nahnout mravit z moře, vytahuje na loď malého v různých výšk, jako koli hounových majestách, ačkoli je to nejlepší žebil takto slyšet, poněvadž to bylo tak
+
+  teplota 1,2:
+     Kapitán Achab již ji protěl účel sv041870 rčeno když skoneme odloži lodi čita, mravestutí velrybářské lodi velrybí než loď malí velryba různých výšřených v koli velryb sklostie.
+     „Zmačímejí se, hloubaví nad břeží de
+
+Tvoje pokusy (celá tabulka: vystup/vysledky.csv), nižší BPC je lepší:
+  pokus                tokenizer  model                param.  epoch   min    BPC
+  zaklad               bpe 3000   4×128 k64         1,19 mil.   10,0   2,9  2,320 ★
+  01_slovnik_1000      bpe 1000   4×128 k64          930 tis.   10,0   0,4  2,369
+
+Model, ukázky a průběh jsou ve složce vystup/2026-12-07_140617_01_slovnik_1000

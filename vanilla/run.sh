@@ -8,6 +8,9 @@ LOG_FILE="$ROOT/vystup/last.log"
 ROCM_INDEX_URL="${ROCM_INDEX_URL:-https://rocm.nightlies.amd.com/v2/gfx120X-all/}"
 
 export PYTHONDONTWRITEBYTECODE=1
+if [[ -d "$VENV/lib-compat" ]]; then
+    export LD_LIBRARY_PATH="$VENV/lib-compat:${LD_LIBRARY_PATH:-}"
+fi
 
 usage() {
     cat <<'EOF'
@@ -67,6 +70,11 @@ cmd_setup() {
             ;;
         --system)
             "$py" -m venv --system-site-packages "$VENV"
+            if [[ ! -e /usr/lib/libaotriton_v2.so.0.13.0 && -e /usr/lib/libaotriton_v2.so.0.15.0 ]]; then
+                mkdir -p "$VENV/lib-compat"
+                ln -sf /usr/lib/libaotriton_v2.so.0.15.0 "$VENV/lib-compat/libaotriton_v2.so.0.13.0"
+                export LD_LIBRARY_PATH="$VENV/lib-compat:${LD_LIBRARY_PATH:-}"
+            fi
             if ! "$VENV/bin/python" -c 'import torch' 2>/dev/null; then
                 echo "ERROR: System Python does not have torch installed." >&2
                 echo "On CachyOS/Arch: sudo pacman -S python-pytorch-rocm" >&2

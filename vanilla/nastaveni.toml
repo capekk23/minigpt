@@ -1,37 +1,28 @@
-# =====================================================================
-#  MiniGPT – nastavení pokusu
-#
-#  Změň hodnotu, soubor ulož a spusť znovu START.bat.
-#  Každý pokus se uloží do vlastní složky ve „vystup“ a zapíše se do
-#  tabulky vystup/vysledky.csv, takže pokusy můžeš porovnat.
-#  Text za znakem # je komentář, program ho ignoruje.
-# =====================================================================
-
-nazev_pokusu = "zaklad"   # pojmenuj pokus (třeba "8-vrstev"), objeví se ve výsledcích
+nazev_pokusu = "05_drop025_40ep"
 
 [data]
-soubor = "data/bila_velryba.txt"  # textový soubor (UTF-8), nebo složka s .txt soubory
-validace = 0.1                    # podíl textu (od konce), na kterém se model netrénuje, jen se na něm měří
+soubor = "data/bila_velryba.txt"
+validace = 0.1
 
 [tokenizer]
-druh = "bpe"        # "bpe" = kousky slov, "znaky" = po jednotlivých písmenech
-slovnik = 3000      # jen pro bpe: kolik různých tokenů (kousků slov) má slovník
+druh = "bpe"
+slovnik = 3000
 
 [model]
-vrstvy = 4          # počet bloků Transformeru (hloubka sítě)
-hlavy = 4           # počet attention hlav; musí beze zbytku dělit "sirka"
-sirka = 128         # délka vektoru, kterým model popisuje každý token
-kontext = 64        # kolik tokenů dozadu model vidí, když hádá další
-dropout = 0.1       # náhodné vypínání neuronů proti učení nazpaměť (0 až 0.5)
+vrstvy = 4
+hlavy = 4
+sirka = 128
+kontext = 64
+dropout = 0.25
 
 [trenink]
-epochy = 10         # kolikrát model projde celý trénovací text
-max_minut = 20      # pojistka: trénink se zkrátí, aby skončil do tolika minut (0 = bez limitu)
-davka = 32          # batch: kolik úseků textu se zpracuje v jednom kroku
-uceni = 0.002       # learning rate: jak velké kroky dělá optimalizátor
-seed = 42           # stejný seed = stejný výsledek; jiný seed ukáže, kolik dělá náhoda
+epochy = 40
+max_minut = 20
+davka = 32
+uceni = 0.002
+seed = 42
 
 [ukazka]
-zacatek = "Kapitán Achab"   # čím začíná ukázkový text po každé epoše
-delka = 200                 # délka ukázky ve znacích
-teplota = 0.8               # 0.1 = opatrný a opakující se, 1.5 = divoký a chaotický
+zacatek = "Kapitán Achab"
+delka = 200
+teplota = 0.8

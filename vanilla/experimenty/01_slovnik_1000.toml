@@ -1,0 +1,28 @@
+nazev_pokusu = "01_slovnik_1000"
+
+[data]
+soubor = "data/bila_velryba.txt"
+validace = 0.1
+
+[tokenizer]
+druh = "bpe"
+slovnik = 1000
+
+[model]
+vrstvy = 4
+hlavy = 4
+sirka = 128
+kontext = 64
+dropout = 0.1
+
+[trenink]
+epochy = 10
+max_minut = 20
+davka = 32
+uceni = 0.002
+seed = 42
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 200
+teplota = 0.8

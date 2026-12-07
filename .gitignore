@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Temporary caches & raw logs
+vanilla/vystup/.mezipamet/
+vanilla/vystup/last.log
+gpu/vystup/.mezipamet/
+gpu/vystup/last.log
+
+# Large downloaded raw datasets for GPU track (reproducible via gpu/scripts/stahni_data.py)
+gpu/data/*.txt
+gpu/data/*.xml
+gpu/data/*.bz2
+gpu/data/*.bin
+gpu/data/knihy/
+gpu/data/wiki/
+!gpu/data/README.md
+
+# Intermediate checkpoints (keep final models)
+gpu/vystup/**/checkpoint_*.pt

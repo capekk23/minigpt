@@ -1,0 +1,2 @@
+﻿spusteno;pokus;data;tokenizer;slovnik;vrstvy;hlavy;sirka;kontext;dropout;epochy;davka;uceni;seed;parametry;minut;nejlepsi;val_bpc;slozka
+2026-12-07 13:40;zaklad;bila_velryba.txt;bpe;3000;4;4;128;64;0,10;10,0;32;0,002;42;1185536;2,9;Epocha 10/10;2,320;2026-12-07_134104_zaklad

@@ -1,0 +1,45 @@
+# =====================================================================
+#  MiniGPT Pro (GPU / ROCm) – nastavení pokusu
+# =====================================================================
+
+nazev_pokusu = "gpu_38m_cz"
+
+[data]
+adresar = "data/pripravene"
+velryba_soubor = "../vanilla/data/bila_velryba.txt"
+velryba_validace = 0.1
+
+[tokenizer]
+slovnik = 16384
+
+[model]
+vrstvy = 10         # 10 LLaMA-style bloků (RMSNorm + RoPE + GQA + SwiGLU)
+hlavy = 8           # query heads
+kv_hlavy = 4        # grouped-query attention (2:1)
+sirka = 512         # embedding dim
+ffn_sirka = 1408    # SwiGLU hidden dim (~2.75x sirka)
+kontext = 512       # kontextové okno (8x delší než vanilla)
+dropout = 0.05
+
+[trenink]
+kroky = 4000        # 4000 * 64 * 512 = ~131M trénovacích tokenů
+max_minut = 25      # časová pojistka
+davka = 16          # micro-batch na GPU
+akumulace = 4       # efektivní batch = 64 úseků (32 768 tokenů/krok)
+uceni = 0.0006      # peak learning rate
+min_uceni = 0.00006 # konečný cosine LR
+zahrati = 200       # warmup kroky
+weight_decay = 0.1
+eval_kazdych = 250
+eval_davek = 40
+bf16 = true
+compile = false
+seed = 42
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 250
+teplota = 0.8
+top_k = 50
+top_p = 0.9
+penale_opakovani = 1.12

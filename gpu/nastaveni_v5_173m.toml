@@ -1,0 +1,47 @@
+# =====================================================================
+#  MiniGPT Pro v5 (172.5M, kontext 1024, vocab 32768) – Mega CZ korpus
+#  Data: Wikisource 3x + 746k Czech News + 10 GB FineWeb-2 (2.79B tok)
+#  Plný pause/resume: Ctrl+C uloží checkpoint_last.pt, obnovení přes --resume
+# =====================================================================
+
+nazev_pokusu = "gpu_173m_cz_v5"
+
+[data]
+adresar = "data/pripravene_v5"
+velryba_soubor = "../vanilla/data/bila_velryba.txt"
+velryba_validace = 0.1
+
+[tokenizer]
+slovnik = 32768
+
+[model]
+vrstvy = 16
+hlavy = 14
+kv_hlavy = 7
+sirka = 896
+ffn_sirka = 2432
+kontext = 1024
+dropout = 0.0
+
+[trenink]
+kroky = 47500       # 47500 × 73,728 = 3,50 mld. tokenů (~20,3 tok/param, Chinchilla optimum)
+max_minut = 0       # bez časového limitu (kdykoli lze čistě pozastavit Ctrl+C a pak --resume)
+davka = 12
+akumulace = 6       # efektivní batch = 72 × 1024 = 73 728 tok/krok (12,4 GB VRAM, ~50k tok/s)
+uceni = 0.0004
+min_uceni = 0.00004
+zahrati = 500
+weight_decay = 0.1
+eval_kazdych = 1000
+eval_davek = 30
+bf16 = true
+compile = true
+seed = 42
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 300
+teplota = 0.8
+top_k = 50
+top_p = 0.9
+penale_opakovani = 1.12

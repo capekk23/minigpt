@@ -46,7 +46,14 @@ def vyber_zarizeni():
 
 
 def main():
-    soubor_nastaveni = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else N.SOUBOR
+    args = sys.argv[1:]
+    resume_dir = None
+    if '--resume' in args:
+        i = args.index('--resume')
+        resume_dir = Path(args[i + 1]).resolve()
+        args = args[:i] + args[i + 2:]
+
+    soubor_nastaveni = Path(args[0]).resolve() if args else (resume_dir / 'nastaveni.toml' if resume_dir else N.SOUBOR)
     cfg = N.nacti(soubor_nastaveni)
     d, m, tr, uk = cfg['data'], cfg['model'], cfg['trenink'], cfg['ukazka']
 
@@ -76,10 +83,13 @@ def main():
     amp_ctx = torch.amp.autocast('cuda', dtype=torch.bfloat16) if use_bf16 else nullcontext()
 
     nazev = re.sub(r'[^\w\-]+', '-', cfg['nazev_pokusu']).strip('-') or 'gpu'
-    slozka = N.VYSTUP / f'{datetime.now():%Y-%m-%d_%H%M%S}_{nazev}'
-    slozka.mkdir(parents=True, exist_ok=True)
-    shutil.copy(soubor_nastaveni, slozka / 'nastaveni.toml')
-    shutil.copy(data_dir / 'tokenizer.json', slozka / 'tokenizer.json')
+    if resume_dir is not None:
+        slozka = resume_dir
+    else:
+        slozka = N.VYSTUP / f'{datetime.now():%Y-%m-%d_%H%M%S}_{nazev}'
+        slozka.mkdir(parents=True, exist_ok=True)
+        shutil.copy(soubor_nastaveni, slozka / 'nastaveni.toml')
+        shutil.copy(data_dir / 'tokenizer.json', slozka / 'tokenizer.json')
     log_path = slozka / 'prubeh.txt'
 
     def log(text=''):
@@ -202,6 +212,15 @@ def main():
         return tr['min_uceni'] + (tr['uceni'] - tr['min_uceni']) * 0.5 * (1.0 + math.cos(math.pi * p))
 
     nejlepsi = {'val_bpc': float('inf'), 'velryba_bpc': float('inf'), 'krok': 0}
+    start_krok = 1
+
+    if resume_dir is not None and (slozka / 'checkpoint_last.pt').exists():
+        ck = torch.load(slozka / 'checkpoint_last.pt', map_location=zarizeni, weights_only=False)
+        raw_model.load_state_dict(ck['stav'])
+        opt.load_state_dict(ck['opt'])
+        start_krok = int(ck['krok']) + 1
+        nejlepsi = ck.get('nejlepsi', nejlepsi)
+        log(f'*** RESUME z kroku {ck["krok"]} (nejlepší val_corpus BPC {c(nejlepsi["val_bpc"], 3)}) ***')
 
     def uloz_model(krok, val_bpc, velryba_bpc):
         stav_bf16 = {k: v.detach().to(torch.bfloat16).cpu() for k, v in raw_model.state_dict().items()}
@@ -215,16 +234,24 @@ def main():
             'dtype': 'bfloat16',
         }, slozka / 'model.pt')
 
+    def uloz_resume(krok):
+        torch.save({
+            'stav': {k: v.detach().cpu() for k, v in raw_model.state_dict().items()},
+            'opt': opt.state_dict(),
+            'krok': krok,
+            'nejlepsi': nejlepsi,
+        }, slozka / 'checkpoint_last.pt')
+
     start = time.time()
     max_s = tr['max_minut'] * 60 if tr['max_minut'] > 0 else float('inf')
     preruseno = False
-    krok = 0
+    krok = start_krok - 1
     loss_acc = 0.0
     loss_cnt = 0
     t_last = time.time()
 
     try:
-        for krok in range(1, tr['kroky'] + 1):
+        for krok in range(start_krok, tr['kroky'] + 1):
             lr = lr_v(krok - 1)
             for pg in opt.param_groups:
                 pg['lr'] = lr
@@ -249,7 +276,8 @@ def main():
                 dt = time.time() - t_last
                 tok_s = (loss_cnt * tok_per_step) / max(dt, 1e-6)
                 elapsed = time.time() - start
-                eta = (tr['kroky'] - krok) * (elapsed / krok)
+                done_here = max(1, krok - start_krok + 1)
+                eta = (tr['kroky'] - krok) * (elapsed / done_here)
                 log(f'  krok {krok:5d}/{tr["kroky"]} │ loss {c(loss_acc / loss_cnt, 3)} │ '
                     f'lr {lr:.2e} │ {tok_s / 1e3:.1f}k tok/s │ čas {cas(elapsed)} │ zbývá ~{cas(eta)}')
                 loss_acc = 0.0
@@ -265,6 +293,7 @@ def main():
                     nejlepsi.update(val_bpc=v_bpc, velryba_bpc=w_bpc, krok=krok)
                     uloz_model(krok, v_bpc, w_bpc)
                     flag = '  * nejlepší, uloženo'
+                uloz_resume(krok)
                 log(f'\n  [EVAL krok {krok}] val_corpus BPC {c(v_bpc, 3)} (loss {c(v_loss, 3)}) │ '
                     f'val_velryba BPC {c(w_bpc, 3)} (loss {c(w_loss, 3)}){flag}')
                 log('     ' + ukazka().replace('\n', '\n     ') + '\n')
@@ -276,7 +305,9 @@ def main():
 
     except KeyboardInterrupt:
         preruseno = True
-        log('\nTrénink přerušen (Ctrl+C).')
+        log('\nTrénink přerušen (Ctrl+C). Ukládám checkpoint_last.pt pro pozdější --resume.')
+        if krok >= start_krok:
+            uloz_resume(krok)
         if nejlepsi['krok'] == 0:
             v_loss, v_bpc = evaluuj(val_data, corpus_tpc, n_davek=tr['eval_davek'])
             w_loss, w_bpc = evaluuj(velryba_data, velryba_tpc, n_davek=None)

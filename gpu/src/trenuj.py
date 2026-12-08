@@ -55,9 +55,6 @@ def main():
     if zarizeni.type == 'cuda':
         torch.cuda.manual_seed_all(tr['seed'])
         torch.backends.cuda.matmul.allow_tf32 = True
-        if torch.version.hip:
-            torch.backends.cuda.enable_flash_sdp(False)
-            torch.backends.cuda.enable_mem_efficient_sdp(False)
 
     data_dir = Path(d['adresar'])
     if not data_dir.is_absolute():
@@ -112,6 +109,7 @@ def main():
         [{'params': matice, 'weight_decay': tr['weight_decay']},
          {'params': ostatni, 'weight_decay': 0.0}],
         lr=tr['uceni'], betas=(0.9, 0.95),
+        fused=(zarizeni.type == 'cuda'),
     )
 
     log('=' * SIRKA_RADKU)

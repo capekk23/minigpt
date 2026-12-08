@@ -19,12 +19,7 @@ def vyber_zarizeni():
     volba = os.environ.get('MINIGPT_DEVICE', 'auto').strip().lower()
     if volba == 'cpu':
         return torch.device('cpu')
-    if torch.cuda.is_available():
-        if torch.version.hip:
-            torch.backends.cuda.enable_flash_sdp(False)
-            torch.backends.cuda.enable_mem_efficient_sdp(False)
-        return torch.device('cuda')
-    return torch.device('cpu')
+    return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
 def modely():

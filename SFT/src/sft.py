@@ -34,12 +34,7 @@ def vyber_zarizeni():
     volba = os.environ.get('MINIGPT_DEVICE', 'auto').strip().lower()
     if volba == 'cpu':
         return torch.device('cpu')
-    if torch.cuda.is_available():
-        if torch.version.hip:
-            torch.backends.cuda.enable_flash_sdp(False)
-            torch.backends.cuda.enable_mem_efficient_sdp(False)
-        return torch.device('cuda')
-    return torch.device('cpu')
+    return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
 def format_prompt(prompt: str) -> str:
@@ -144,6 +139,7 @@ def main():
         [{'params': matice, 'weight_decay': tr['weight_decay']},
          {'params': ostatni, 'weight_decay': 0.0}],
         lr=tr['uceni'], betas=(0.9, 0.95),
+        fused=(zarizeni.type == 'cuda'),
     )
 
     log('=' * 78)

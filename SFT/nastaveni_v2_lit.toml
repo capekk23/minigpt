@@ -8,11 +8,11 @@ nazev_pokusu = "sft_72m_lit_v2"
 base_model = "AUTO_V4"
 
 [data]
-train_jsonl = "data/train.jsonl"
-val_jsonl = "data/val.jsonl"
+train_jsonl = "data/train_v2.jsonl"
+val_jsonl = "data/val_v2.jsonl"
 
 [trenink]
-epochy = 3
+epochy = 2
 davka = 8
 akumulace = 4
 uceni = 0.00005

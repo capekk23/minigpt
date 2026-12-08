@@ -1,0 +1,30 @@
+# =====================================================================
+#  MiniGPT SFT v2 – na v4 modelu (1B tokenů: FineWeb-2 + Česká literatura)
+# =====================================================================
+
+nazev_pokusu = "sft_72m_lit_v2"
+
+[model]
+base_model = "AUTO_V4"
+
+[data]
+train_jsonl = "data/train.jsonl"
+val_jsonl = "data/val.jsonl"
+
+[trenink]
+epochy = 3
+davka = 8
+akumulace = 4
+uceni = 0.00005
+min_uceni = 0.000005
+zahrati_podil = 0.05
+weight_decay = 0.01
+bf16 = true
+seed = 42
+
+[chat]
+delka = 220
+teplota = 0.7
+top_k = 40
+top_p = 0.9
+penale_opakovani = 1.15

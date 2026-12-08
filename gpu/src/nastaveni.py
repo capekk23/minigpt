@@ -40,6 +40,7 @@ VYCHOZI = {
         'eval_davek': 40,
         'bf16': True,
         'compile': False,
+        'resume_from': '',
         'seed': 42,
     },
     'ukazka': {

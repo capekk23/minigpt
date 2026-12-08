@@ -93,6 +93,16 @@ def main():
     model = MiniGPTPro(tok.velikost(), **m).to(zarizeni)
     parametru = pocet_parametru(model)
     raw_model = model
+    resume_path = tr.get('resume_from', '').strip()
+    if resume_path:
+        rp = Path(resume_path)
+        if not rp.is_absolute():
+            rp = (N.KOREN / rp).resolve()
+        if not rp.exists():
+            N.chyba(f'Checkpoint resume_from neexistuje: {rp}')
+        ckpt = torch.load(rp, map_location=zarizeni, weights_only=False)
+        raw_model.load_state_dict({k: v.float() for k, v in ckpt['stav'].items()})
+        print(f'Navazuji na checkpoint: {rp.parent.name}', flush=True)
     if tr['compile'] and zarizeni.type == 'cuda':
         model = torch.compile(model)
 

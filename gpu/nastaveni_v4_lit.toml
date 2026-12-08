@@ -1,0 +1,46 @@
+# =====================================================================
+#  MiniGPT Pro v4 (Continual Pretraining z v3) – Česká literatura + FineWeb-2
+# =====================================================================
+
+nazev_pokusu = "gpu_72m_literatura_v4"
+
+[data]
+adresar = "data/pripravene_v4_lit"
+velryba_soubor = "../vanilla/data/bila_velryba.txt"
+velryba_validace = 0.1
+
+[tokenizer]
+slovnik = 24576
+
+[model]
+vrstvy = 12
+hlavy = 10
+kv_hlavy = 5
+sirka = 640
+ffn_sirka = 1792
+kontext = 512
+dropout = 0.0
+
+[trenink]
+resume_from = "vystup/2026-12-07_151502_gpu_72m_fineweb_v3/model.pt"
+kroky = 12000       # +442M tokenů (celkem ~1,0 mld. tokenů včetně v3!)
+max_minut = 165     # cca 2h 45m -> končí kolem 14:15, aby zbylo 40 min na finální SFT v2 do 15:00
+davka = 12
+akumulace = 6
+uceni = 0.00025     # nižší LR pro continual pretraining z v3
+min_uceni = 0.00002
+zahrati = 200
+weight_decay = 0.1
+eval_kazdych = 500
+eval_davek = 40
+bf16 = true
+compile = false
+seed = 1337
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 300
+teplota = 0.8
+top_k = 50
+top_p = 0.9
+penale_opakovani = 1.12

@@ -1,0 +1,30 @@
+# =====================================================================
+#  MiniGPT SFT v3 HQ – 172.5M (kontext 1024) na 158k HQ českých Q&A
+# =====================================================================
+
+nazev_pokusu = "sft_173m_hq_v3"
+
+[model]
+base_model = "AUTO_V5_ANNEAL"
+
+[data]
+train_jsonl = "data/train_v3_hq.jsonl"
+val_jsonl = "data/val_v3_hq.jsonl"
+
+[trenink]
+epochy = 2
+davka = 4
+akumulace = 8          # efektivní batch = 32 příkladů (bezpečná VRAM na 173M k1024)
+uceni = 0.00003        # 3e-5 peak pro 173M SFT
+min_uceni = 0.000003   # 3e-6 konec cosine
+zahrati_podil = 0.04
+weight_decay = 0.01
+bf16 = true
+seed = 42
+
+[chat]
+delka = 300
+teplota = 0.7
+top_k = 40
+top_p = 0.9
+penale_opakovani = 1.15

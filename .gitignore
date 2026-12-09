@@ -22,6 +22,8 @@ gpu/data/pripravene_v2/
 gpu/data/pripravene_v3/
 gpu/data/pripravene_v4_lit/
 gpu/data/pripravene_v5/
+gpu/data/pripravene_v5_anneal/
+gpu/data/hq_cz/
 gpu/data/tmp_v5/
 gpu/data/literatura/
 !gpu/data/README.md

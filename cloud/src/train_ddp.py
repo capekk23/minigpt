@@ -604,7 +604,7 @@ def run_training(
 
         use_hq_phase = (phase == 'decay')
         opt.zero_grad(set_to_none=True)
-        step_loss = 0.0
+        step_loss_t = torch.zeros((), device=device, dtype=torch.float32)
 
         for micro in range(grad_accum):
             x_np, y_np = dataset.sample_batch(micro_batch, use_hq_phase=use_hq_phase)
@@ -612,17 +612,17 @@ def run_training(
             sync_ctx = train_model.no_sync() if (is_ddp and micro < grad_accum - 1) else nullcontext()
             with sync_ctx:
                 with amp_ctx:
-                    logity, ce_loss = train_model(xt, yt)
-                total_loss = ce_loss
-                if z_loss_weight > 0.0:
-                    z_loss = torch.logsumexp(logity.float(), dim=-1).pow(2).mean()
-                    total_loss = ce_loss + z_loss_weight * z_loss
+                    ce_loss, total_loss = train_model(
+                        xt, yt, z_loss_weight=z_loss_weight, return_logits=False
+                    )
                 (total_loss / grad_accum).backward()
             # Log pure cross-entropy so train and val BPC stay comparable.
-            step_loss += float(ce_loss.item()) / grad_accum
-            del logity, total_loss
+            with torch.no_grad():
+                step_loss_t.add_(ce_loss.float(), alpha=1.0 / grad_accum)
+            del ce_loss, total_loss
 
         grad_norm = float(torch.nn.utils.clip_grad_norm_(raw_model.parameters(), float(tr['grad_clip'])))
+        step_loss = float(step_loss_t.item())
 
         finite_flag = torch.tensor(
             [1 if (math.isfinite(step_loss) and math.isfinite(grad_norm)) else 0],

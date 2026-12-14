@@ -162,7 +162,13 @@ class MiniGPTPro(nn.Module):
         if isinstance(m, (nn.Linear, nn.Embedding)):
             nn.init.normal_(m.weight, 0.0, 0.02)
 
-    def forward(self, idx: torch.Tensor, cile: torch.Tensor | None = None):
+    def forward(
+        self,
+        idx: torch.Tensor,
+        cile: torch.Tensor | None = None,
+        z_loss_weight: float = 0.0,
+        return_logits: bool = True,
+    ):
         x = self.drop(self.tokeny(idx))
         for blok in self.bloky:
             if self.grad_checkpointing and self.training:
@@ -172,8 +178,17 @@ class MiniGPTPro(nn.Module):
         logity = self.hlava(self.norm(x))
         if cile is None:
             return logity, None
-        loss = F.cross_entropy(logity.reshape(-1, logity.size(-1)), cile.reshape(-1))
-        return logity, loss
+        flat_logits = logity.reshape(-1, logity.size(-1))
+        ce_loss = F.cross_entropy(flat_logits, cile.reshape(-1))
+        if z_loss_weight > 0.0:
+            lse = torch.logsumexp(flat_logits.float(), dim=-1)
+            total_loss = ce_loss + z_loss_weight * lse.pow(2).mean()
+            if return_logits:
+                return logity, total_loss
+            return ce_loss.detach(), total_loss
+        if return_logits:
+            return logity, ce_loss
+        return ce_loss.detach(), ce_loss
 
     @torch.no_grad()
     def generuj(

@@ -1,0 +1,204 @@
+==================================================================================
+  MiniGPT Pro (GPU) – pokus "gpu_72m_literatura_v4"
+==================================================================================
+Zařízení:  AMD Radeon RX 9070 XT (ROCm 7.17.0, bf16)
+Data:      train 332.82M tok (1209.3M zn.), val 6.12M tok, velryba_val 32.0K tok
+Model:     12L × 640d (FFN 1792), 10H/5KV, kontext 512, slovník 24576 -> 71,78 mil. parametrů
+Trénink:   27000 kroků × 36,864 tok/krok (celkem 995.3M tok), lr 0.00025, max 160 min
+
+  krok    10/27000 │ loss 3,959 │ lr 1.00e-05 │ 15.0k tok/s │ čas 0:25 │ zbývá ~18:28:25
+  krok    50/27000 │ loss 3,915 │ lr 5.00e-05 │ 105.0k tok/s │ čas 0:39 │ zbývá ~5:47:28
+  krok   100/27000 │ loss 3,869 │ lr 1.00e-04 │ 104.2k tok/s │ čas 0:56 │ zbývá ~4:12:45
+  krok   150/27000 │ loss 3,839 │ lr 1.50e-04 │ 104.3k tok/s │ čas 1:14 │ zbývá ~3:40:56
+  krok   200/27000 │ loss 3,821 │ lr 2.00e-04 │ 104.2k tok/s │ čas 1:32 │ zbývá ~3:24:54
+  krok   250/27000 │ loss 3,829 │ lr 2.50e-04 │ 104.1k tok/s │ čas 1:49 │ zbývá ~3:15:12
+  krok   300/27000 │ loss 3,838 │ lr 2.50e-04 │ 103.9k tok/s │ čas 2:07 │ zbývá ~3:08:41
+  krok   350/27000 │ loss 3,812 │ lr 2.50e-04 │ 103.7k tok/s │ čas 2:25 │ zbývá ~3:03:58
+  krok   400/27000 │ loss 3,809 │ lr 2.50e-04 │ 103.8k tok/s │ čas 2:43 │ zbývá ~3:00:21
+  krok   450/27000 │ loss 3,801 │ lr 2.50e-04 │ 103.7k tok/s │ čas 3:00 │ zbývá ~2:57:29
+  krok   500/27000 │ loss 3,795 │ lr 2.50e-04 │ 103.7k tok/s │ čas 3:18 │ zbývá ~2:55:08
+  krok   550/27000 │ loss 3,803 │ lr 2.50e-04 │ 103.7k tok/s │ čas 3:36 │ zbývá ~2:53:10
+  krok   600/27000 │ loss 3,775 │ lr 2.50e-04 │ 103.4k tok/s │ čas 3:54 │ zbývá ~2:51:30
+  krok   650/27000 │ loss 3,783 │ lr 2.50e-04 │ 103.6k tok/s │ čas 4:12 │ zbývá ~2:50:02
+  krok   700/27000 │ loss 3,774 │ lr 2.50e-04 │ 103.5k tok/s │ čas 4:29 │ zbývá ~2:48:45
+  krok   750/27000 │ loss 3,771 │ lr 2.50e-04 │ 103.5k tok/s │ čas 4:47 │ zbývá ~2:47:35
+  krok   800/27000 │ loss 3,769 │ lr 2.50e-04 │ 103.4k tok/s │ čas 5:05 │ zbývá ~2:46:33
+  krok   850/27000 │ loss 3,788 │ lr 2.50e-04 │ 103.3k tok/s │ čas 5:23 │ zbývá ~2:45:36
+  krok   900/27000 │ loss 3,762 │ lr 2.50e-04 │ 103.4k tok/s │ čas 5:41 │ zbývá ~2:44:43
+  krok   950/27000 │ loss 3,765 │ lr 2.50e-04 │ 103.4k tok/s │ čas 5:59 │ zbývá ~2:43:53
+  krok  1000/27000 │ loss 3,762 │ lr 2.50e-04 │ 103.3k tok/s │ čas 6:16 │ zbývá ~2:43:08
+
+  [EVAL krok 1000] val_corpus BPC 1,477 (loss 3,782) │ val_velryba BPC 1,728 (loss 4,099)  * nejlepší, uloženo
+     Kapitán Achab má na starost výrobu a montáž strojů, zařízení, vybavení, vybavení a obsluhu. V roce 2011 si uvědomil, že jeho vlastní stroje byly vyráběny v Normandii a v Londýně. O rok později se stal členem akadské skupiny Al-Thad, kde byl v roce 2014 acetyl.
+     V roce 2014 se účastnil akadské výpravy na východ, která byla založena na pobřeží, které bylo založeno v Ekvádorských ostrovech. V současné době žije v Kanadě, Anglii a ve Švédsku. Od roku 2012 je členem akadské skupiny Al-Thad.
+     Aragán:
+     Aragán:
+     Faragán Achab v Řecku
+     Arakván:
+     Kapitán A-thad Arakván:
+     Faragán Arakván:
+     Faragá Arakván:
+     Farachmán Arakván:
+     Farachmáni Arakván:
+     Farachmáni Arakván:
+     Gargora Arakván:
+     Farachmáni Arakván:
+     Farachman Arakván:
+     Farachman Arakván:
+     Farachmán Arakván:
+     Farachmánský Arakván:
+     Metallé Arakván:
+     Farachman Arakván:
+     Arakván Arakván:
+     Farachmáni Arak
+
+  krok  1050/27000 │ loss 3,751 │ lr 2.49e-04 │ 104.7k tok/s │ čas 7:02 │ zbývá ~2:54:02
+  krok  1100/27000 │ loss 3,747 │ lr 2.49e-04 │ 104.4k tok/s │ čas 7:20 │ zbývá ~2:52:44
+  krok  1150/27000 │ loss 3,744 │ lr 2.49e-04 │ 104.0k tok/s │ čas 7:38 │ zbývá ~2:51:32
+  krok  1200/27000 │ loss 3,740 │ lr 2.49e-04 │ 103.8k tok/s │ čas 7:56 │ zbývá ~2:50:26
+  krok  1250/27000 │ loss 3,739 │ lr 2.49e-04 │ 103.6k tok/s │ čas 8:13 │ zbývá ~2:49:25
+  krok  1300/27000 │ loss 3,723 │ lr 2.49e-04 │ 103.4k tok/s │ čas 8:31 │ zbývá ~2:48:27
+  krok  1350/27000 │ loss 3,731 │ lr 2.49e-04 │ 103.5k tok/s │ čas 8:49 │ zbývá ~2:47:32
+  krok  1400/27000 │ loss 3,721 │ lr 2.49e-04 │ 103.4k tok/s │ čas 9:07 │ zbývá ~2:46:40
+  krok  1450/27000 │ loss 3,727 │ lr 2.49e-04 │ 103.2k tok/s │ čas 9:25 │ zbývá ~2:45:51
+  krok  1500/27000 │ loss 3,720 │ lr 2.49e-04 │ 103.2k tok/s │ čas 9:43 │ zbývá ~2:45:05
+  krok  1550/27000 │ loss 3,725 │ lr 2.49e-04 │ 103.2k tok/s │ čas 10:00 │ zbývá ~2:44:20
+  krok  1600/27000 │ loss 3,720 │ lr 2.49e-04 │ 103.2k tok/s │ čas 10:18 │ zbývá ~2:43:36
+  krok  1650/27000 │ loss 3,726 │ lr 2.48e-04 │ 103.1k tok/s │ čas 10:36 │ zbývá ~2:42:55
+  krok  1700/27000 │ loss 3,708 │ lr 2.48e-04 │ 103.1k tok/s │ čas 10:54 │ zbývá ~2:42:14
+  krok  1750/27000 │ loss 3,722 │ lr 2.48e-04 │ 103.1k tok/s │ čas 11:12 │ zbývá ~2:41:36
+  krok  1800/27000 │ loss 3,714 │ lr 2.48e-04 │ 103.0k tok/s │ čas 11:30 │ zbývá ~2:40:58
+  krok  1850/27000 │ loss 3,698 │ lr 2.48e-04 │ 103.0k tok/s │ čas 11:48 │ zbývá ~2:40:22
+  krok  1900/27000 │ loss 3,705 │ lr 2.48e-04 │ 102.8k tok/s │ čas 12:06 │ zbývá ~2:39:47
+  krok  1950/27000 │ loss 3,703 │ lr 2.48e-04 │ 103.1k tok/s │ čas 12:24 │ zbývá ~2:39:12
+  krok  2000/27000 │ loss 3,679 │ lr 2.48e-04 │ 102.7k tok/s │ čas 12:42 │ zbývá ~2:38:39
+
+  [EVAL krok 2000] val_corpus BPC 1,471 (loss 3,766) │ val_velryba BPC 1,705 (loss 4,045)  * nejlepší, uloženo
+     Kapitán Achab: „Taková je moje slova, aby se na tom nezdržoval a nedělal mi to z hlavy, poněvadž by mě nebylo mrzí.
+     Když se tak stalo, šel jsem si s tím něco dělat a já jsem mu řekl, aby s ním nemluvil.“
+     
+     „Aha,“ pravil doktor. „Já vám neříkal nic, abyste měl u sebe psa, ale když jste ho chytil, tak jste to udělal. Já to dělal. Já vím, že je to na něm, ale pak si myslím, že ho držíte. Ale já vím, že když ho vezmu, tak mě zabije, nebo udělám, že mám být hotov. Ale ne, ten člověk nemůže být hotov.“ Achab ho poslouchal; když ho zavolal, bylo to hrozné, že se mu z toho polekal. A tak se stalo, že si ho začal dávat s sebou, když ho ještě viděl. Pak si řekl: „Nu, to není nic, já vám dám psa. To je pravda, ale nedejte tomu, abyste se k němu přiučil,“ a on řekl: „Pojďme k němu, jen ať ho vezmeme.“
+     
+     „Aha,“ pravil doktor. „To je pravda, vždyť mně nic neříká.“
+     
+     Byl bych si toho nechal ujít, že to byl ten, který si ho v tu dobu pamatoval, jak s ním hrál. Udělal si, že byl
+
+  krok  2050/27000 │ loss 3,708 │ lr 2.47e-04 │ 103.0k tok/s │ čas 13:06 │ zbývá ~2:39:23
+  krok  2100/27000 │ loss 3,694 │ lr 2.47e-04 │ 102.8k tok/s │ čas 13:24 │ zbývá ~2:38:49
+  krok  2150/27000 │ loss 3,685 │ lr 2.47e-04 │ 102.6k tok/s │ čas 13:42 │ zbývá ~2:38:16
+  krok  2200/27000 │ loss 3,675 │ lr 2.47e-04 │ 102.6k tok/s │ čas 14:00 │ zbývá ~2:37:44
+  krok  2250/27000 │ loss 3,669 │ lr 2.47e-04 │ 102.6k tok/s │ čas 14:18 │ zbývá ~2:37:13
+  krok  2300/27000 │ loss 3,692 │ lr 2.47e-04 │ 102.6k tok/s │ čas 14:36 │ zbývá ~2:36:42
+  krok  2350/27000 │ loss 3,678 │ lr 2.47e-04 │ 102.5k tok/s │ čas 14:54 │ zbývá ~2:36:12
+  krok  2400/27000 │ loss 3,683 │ lr 2.46e-04 │ 102.4k tok/s │ čas 15:12 │ zbývá ~2:35:43
+  krok  2450/27000 │ loss 3,670 │ lr 2.46e-04 │ 102.5k tok/s │ čas 15:29 │ zbývá ~2:35:14
+  krok  2500/27000 │ loss 3,681 │ lr 2.46e-04 │ 102.3k tok/s │ čas 15:48 │ zbývá ~2:34:46
+  krok  2550/27000 │ loss 3,684 │ lr 2.46e-04 │ 102.1k tok/s │ čas 16:06 │ zbývá ~2:34:18
+  krok  2600/27000 │ loss 3,658 │ lr 2.46e-04 │ 102.0k tok/s │ čas 16:24 │ zbývá ~2:33:51
+  krok  2650/27000 │ loss 3,678 │ lr 2.45e-04 │ 102.0k tok/s │ čas 16:42 │ zbývá ~2:33:24
+  krok  2700/27000 │ loss 3,656 │ lr 2.45e-04 │ 102.1k tok/s │ čas 17:00 │ zbývá ~2:32:58
+  krok  2750/27000 │ loss 3,670 │ lr 2.45e-04 │ 102.1k tok/s │ čas 17:18 │ zbývá ~2:32:32
+  krok  2800/27000 │ loss 3,651 │ lr 2.45e-04 │ 102.0k tok/s │ čas 17:36 │ zbývá ~2:32:06
+  krok  2850/27000 │ loss 3,658 │ lr 2.45e-04 │ 101.9k tok/s │ čas 17:54 │ zbývá ~2:31:41
+  krok  2900/27000 │ loss 3,651 │ lr 2.44e-04 │ 101.9k tok/s │ čas 18:12 │ zbývá ~2:31:15
+  krok  2950/27000 │ loss 3,664 │ lr 2.44e-04 │ 102.0k tok/s │ čas 18:30 │ zbývá ~2:30:50
+  krok  3000/27000 │ loss 3,653 │ lr 2.44e-04 │ 101.9k tok/s │ čas 18:48 │ zbývá ~2:30:26
+
+  [EVAL krok 3000] val_corpus BPC 1,466 (loss 3,754) │ val_velryba BPC 1,690 (loss 4,011)  * nejlepší, uloženo
+     Kapitán Achab má na prdel
+     -
+     Fotbalové hřiště na Floridě - Po stopách
+     Mario, to je pro mě nejtěžší zápas. To je pro nás těžší a náročnější. Ukázal nám, jak si to zapamatujeme.
+     Trochu jsem se obával, že to bude v pořádku. Pochopil jsem, že v této hře chceme bojovat o postup. Je mi jasné, že je to hodně těžký zápas.
+     Když se vrátím k tomu, co jsem v té hře viděl, tak na tom budu dlouho pracovat. V některých situacích mám pocit, že bych si to mohl zahrát znovu, ale nevím ani, kde přesně to hraju.
+     -
+     Prostě, ne? A pro mě je to hra na druhou stranu jako první možnost, kdy chci hrát pro sebe.
+     Tak to musím začít řešit. Pokud se ale dostanu na druhou stranu a začneš na druhou stranu, pak se s tím můžeš smířit.
+     Je mi líto, že to bylo jen pár dní. Ale to se dá čekat. Když si na to vzpomenu, tak jsem si říkal, že to není pro mě jednoduché, protože se nemohu zbavit toho, co mi teď narostlo do hlavy. A když už mám co dělat, tak bych si myslel, že to prostě nezvládnu.
+     A teď si představím, jak by to mohlo vypadat: že to je hra na třetí straně. A tak dál. A jestli si to vezmeš znovu, tak to může být hodně
+
+  krok  3050/27000 │ loss 3,671 │ lr 2.44e-04 │ 102.7k tok/s │ čas 19:13 │ zbývá ~2:30:53
+  krok  3100/27000 │ loss 3,658 │ lr 2.44e-04 │ 102.2k tok/s │ čas 19:31 │ zbývá ~2:30:28
+  krok  3150/27000 │ loss 3,642 │ lr 2.43e-04 │ 102.1k tok/s │ čas 19:49 │ zbývá ~2:30:03
+  krok  3200/27000 │ loss 3,652 │ lr 2.43e-04 │ 102.0k tok/s │ čas 20:07 │ zbývá ~2:29:38
+  krok  3250/27000 │ loss 3,654 │ lr 2.43e-04 │ 102.1k tok/s │ čas 20:25 │ zbývá ~2:29:13
+  krok  3300/27000 │ loss 3,663 │ lr 2.43e-04 │ 102.0k tok/s │ čas 20:43 │ zbývá ~2:28:49
+  krok  3350/27000 │ loss 3,643 │ lr 2.42e-04 │ 101.8k tok/s │ čas 21:01 │ zbývá ~2:28:25
+  krok  3400/27000 │ loss 3,650 │ lr 2.42e-04 │ 101.7k tok/s │ čas 21:19 │ zbývá ~2:28:01
+  krok  3450/27000 │ loss 3,635 │ lr 2.42e-04 │ 102.0k tok/s │ čas 21:38 │ zbývá ~2:27:37
+  krok  3500/27000 │ loss 3,625 │ lr 2.42e-04 │ 101.9k tok/s │ čas 21:56 │ zbývá ~2:27:14
+  krok  3550/27000 │ loss 3,628 │ lr 2.41e-04 │ 101.9k tok/s │ čas 22:14 │ zbývá ~2:26:50
+  krok  3600/27000 │ loss 3,632 │ lr 2.41e-04 │ 101.9k tok/s │ čas 22:32 │ zbývá ~2:26:27
+  krok  3650/27000 │ loss 3,624 │ lr 2.41e-04 │ 102.0k tok/s │ čas 22:50 │ zbývá ~2:26:03
+  krok  3700/27000 │ loss 3,631 │ lr 2.41e-04 │ 101.7k tok/s │ čas 23:08 │ zbývá ~2:25:41
+  krok  3750/27000 │ loss 3,631 │ lr 2.40e-04 │ 101.7k tok/s │ čas 23:26 │ zbývá ~2:25:18
+  krok  3800/27000 │ loss 3,643 │ lr 2.40e-04 │ 101.9k tok/s │ čas 23:44 │ zbývá ~2:24:55
+  krok  3850/27000 │ loss 3,637 │ lr 2.40e-04 │ 101.6k tok/s │ čas 24:02 │ zbývá ~2:24:33
+  krok  3900/27000 │ loss 3,635 │ lr 2.40e-04 │ 101.9k tok/s │ čas 24:20 │ zbývá ~2:24:10
+  krok  3950/27000 │ loss 3,645 │ lr 2.39e-04 │ 101.9k tok/s │ čas 24:39 │ zbývá ~2:23:48
+  krok  4000/27000 │ loss 3,633 │ lr 2.39e-04 │ 101.8k tok/s │ čas 24:57 │ zbývá ~2:23:26
+
+  [EVAL krok 4000] val_corpus BPC 1,462 (loss 3,743) │ val_velryba BPC 1,679 (loss 3,985)  * nejlepší, uloženo
+     Kapitán Achab má na prdel jiný pohled než jeho manžel.
+     
+     „A co je v tom? Je to jen tvůj sen?“
+     
+     Muž se vztyčil a upřel pohled na něj.
+     
+     „To je můj sen,“ řekla mu Achab. „Ale co? Je to můj sen.“
+     
+     „Je,“ pravil, „je to moje věc. Teď si musíme něco říci, ale já jí nic neřekl, protože ona je to tak. Na mě nemůže přijít žádný muž. Ale musí nás vidět. Já myslím, že se s tebou musí setkat. Ach, Achab, jak vypadáš! Zůstaneš tady. A co ty, Achab? Ahab, to je můj sen. Co chceš?“
+     
+     Ženu mu přisvědčil a políbil jí ruku. „Pojď sem k němu!“ pravila mu Achab.
+     
+     Achab se ušklíbl; pak ji zkřivil: „Prosím tě o pomoc. Chceš mi pomoci?“
+     
+     Achmed odpověděl, že by rád, aby se vdala, ale Achab se na ni mrknul. A tak si vzal Achaba za ženu. Byl sice ještě malý, ale byl by si pomyslil, že jeho žena by si přála, aby si mohl koupiti prsten. Proto ho poslal za ním Achab. Achmed s ním také šel k němu a pravil:
+
+  krok  4050/27000 │ loss 3,614 │ lr 2.39e-04 │ 101.8k tok/s │ čas 25:22 │ zbývá ~2:23:43
+  krok  4100/27000 │ loss 3,627 │ lr 2.38e-04 │ 102.2k tok/s │ čas 25:40 │ zbývá ~2:23:20
+  krok  4150/27000 │ loss 3,626 │ lr 2.38e-04 │ 102.0k tok/s │ čas 25:58 │ zbývá ~2:22:58
+  krok  4200/27000 │ loss 3,625 │ lr 2.38e-04 │ 101.9k tok/s │ čas 26:16 │ zbývá ~2:22:35
+  krok  4250/27000 │ loss 3,625 │ lr 2.38e-04 │ 102.0k tok/s │ čas 26:34 │ zbývá ~2:22:13
+  krok  4300/27000 │ loss 3,621 │ lr 2.37e-04 │ 101.9k tok/s │ čas 26:52 │ zbývá ~2:21:50
+  krok  4350/27000 │ loss 3,611 │ lr 2.37e-04 │ 101.8k tok/s │ čas 27:10 │ zbývá ~2:21:28
+  krok  4400/27000 │ loss 3,628 │ lr 2.37e-04 │ 101.8k tok/s │ čas 27:28 │ zbývá ~2:21:06
+  krok  4450/27000 │ loss 3,616 │ lr 2.36e-04 │ 101.6k tok/s │ čas 27:46 │ zbývá ~2:20:45
+  krok  4500/27000 │ loss 3,605 │ lr 2.36e-04 │ 101.7k tok/s │ čas 28:05 │ zbývá ~2:20:23
+  krok  4550/27000 │ loss 3,623 │ lr 2.36e-04 │ 101.8k tok/s │ čas 28:23 │ zbývá ~2:20:01
+  krok  4600/27000 │ loss 3,605 │ lr 2.35e-04 │ 101.9k tok/s │ čas 28:41 │ zbývá ~2:19:39
+  krok  4650/27000 │ loss 3,612 │ lr 2.35e-04 │ 101.7k tok/s │ čas 28:59 │ zbývá ~2:19:18
+  krok  4700/27000 │ loss 3,604 │ lr 2.35e-04 │ 101.9k tok/s │ čas 29:17 │ zbývá ~2:18:56
+  krok  4750/27000 │ loss 3,609 │ lr 2.34e-04 │ 101.8k tok/s │ čas 29:35 │ zbývá ~2:18:35
+  krok  4800/27000 │ loss 3,596 │ lr 2.34e-04 │ 101.6k tok/s │ čas 29:53 │ zbývá ~2:18:14
+  krok  4850/27000 │ loss 3,601 │ lr 2.34e-04 │ 101.8k tok/s │ čas 30:11 │ zbývá ~2:17:52
+  krok  4900/27000 │ loss 3,607 │ lr 2.33e-04 │ 102.2k tok/s │ čas 30:29 │ zbývá ~2:17:31
+  krok  4950/27000 │ loss 3,598 │ lr 2.33e-04 │ 101.9k tok/s │ čas 30:47 │ zbývá ~2:17:10
+  krok  5000/27000 │ loss 3,598 │ lr 2.33e-04 │ 102.2k tok/s │ čas 31:06 │ zbývá ~2:16:48
+
+  [EVAL krok 5000] val_corpus BPC 1,457 (loss 3,732) │ val_velryba BPC 1,670 (loss 3,962)  * nejlepší, uloženo
+     Kapitán Achab má na prérijnímu plánu, aby se na něj znovu podíval a řekl mu:
+     „Doufám, že jste mi dal rozum.“
+     Aha.
+     „Ale kdybych chtěl jít s tím mužem, který by byl tak dlouho v práci, jak jsem tu před lety říkal,“ dodal Achab.
+     „To je opravdu něco jiného,“ řekl Achab. „Opravdu, jak vidím, ten muž má o dva roky mladšího muže, než jsme my, a je to ten nejlepší muž na světě. Má o tři roky starší než já a já. Má o čtyři roky mladšího bratra a je to můj poslední. Já mám syna. Mám s ním kamarádku, ale v létě mi ho dali na starost.“
+     Zvedl se k němu a Achab přikývl.
+     „Jak?“ zeptal se a pohlédl. „Tatínek mi ukázal prst,“ odpověděl Achab, „a řekl mně: ‚Ty jsi z toho úplně šťastný.‘ Ale to se mu nelíbilo. Slyšel jsem, že jsou jeho dva synové horší než ty ostatní.“
+     „Nu tak,“ řekl Achab. „Přátelé si ho vážíte. Ale co se týče té mé manželky, jak jste ji poznal?“
+     „To víte,“ odpověděl Achab.
+     „Ano,“ řekl Achab. „Nevypadal bych jako takový, ale jak říkáš, je to také můj poslední. Měl
+
+  krok  5050/27000 │ loss 3,590 │ lr 2.32e-04 │ 103.1k tok/s │ čas 31:29 │ zbývá ~2:16:52
+
+Trénink přerušen (Ctrl+C).
+==================================================================================
+  Hotovo za 31:43 (5087 kroků, 187.5M tokenů).
+  Nejlepší krok 5000: val_corpus BPC 1,457, val_velryba BPC 1,670
+==================================================================================
+
+--- Ukázka: "Kapitán Achab" ---
+  Kapitán Achab zajel do hotelu na koni, aby mu oznámil, že má dobré srdce, a když vstal, uchopil ho za kliku na rameno, a když se dostal k posteli, nakrmil ho. Když ho zase odvedl domů, vzal ho do ruky a dal mu na hlavu láhev vína.
+  
+  »Pane Habásko, už vás nechci slyšet,« řekl na to Achab a zastrčil si v hlavě, že to nebude tak hrozné, jak chtěl, ale byl rád, že mu řekl, proč je tam nemocen, a co by to mělo být. »Tak, to je přece jen těžká věc, když se někdo rozhodne jít pryč,« říkal si Achabev. »To je všecko krásné, vždyť se dá spát, to je všechno krásné. A když se řekne, ať si vezme i těch pár korun. To je všechno pěkné, když se najde člověk, který bude chtít vidět, kam přijde a co přinese. To je nejlepší, jako by se něco stalo. Ach, to je všechno krásné, když se člověk může podívat na to, co je pro něho tak důležité, jak mu to připadá. Ale vy budete mít krásný sen. Vsaďte se, že budete
+
+--- Ukázka: "Česká republika je" ---

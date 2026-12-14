@@ -1,0 +1,239 @@
+==============================================================================
+  MiniGPT SFT – "sft_173m_hq_v3"
+==============================================================================
+Base:     2026-12-11_080015_gpu_173m_cz_v5_anneal (172.52M param)
+Zařízení: AMD Radeon RX 9070 XT (bf16)
+Data:     train 156,523 | val 8,248 příkladů
+Trénink:  2 epoch × 4892 kroků (batch 4×8), lr 3e-05
+
+[Před SFT] val_loss = 3.080
+  Q: Kdo byl Karel Čapek?
+  A: **Petr Kostka**
+- **Richard Strauss** – český spisovatel a historik, autor knihy *Obrana Prahy proti zvůli Habsburků*.
+- **Pavel Josef Šafařík** – český malíř a grafik, který se proslavil především portréty českých panovníků (Palacký, Jan Václav, Václav IV., Zikmund), ale i řadou dalších osobností (Kulhavý, Jan Nepomuk Neumann).
+- **Jan Amos Komenský** – zakladatel humanistické školy v Čechách.
+- **Jaroslav Kvapil** – český básník, prozaik, dramatik a spisovatel, představitel romantismu.
+- **Ivan Klíma** – český herec, režisér, výtvarník, spisovatel a překladatel.
+- **Richard Strauss** – významný československý hudební skladatel, dirigent a pedagog, autor mnoha operních libret a divadelních her.
+- **RNDr. Petr Kostka** – český lékař a politik, poslanec Evropského parlamentu.
+- **Pavel Josef Šafařík** – český malíř a grafik, který se proslavil především portréty českých panovníků (Palacký, Jan Václav, Zikmund), ale i řadou dalších osobností (Kulhavý, Jan Václav, Václav IV., Zikmund), ale i řada dalších osobností (Kulhavý, Jan Václav, Václav IV., Zik
+
+  Q: Vysvětli jednoduše, jak funguje internet.
+  A: **Vysvětli co je to kybernetický zločin a proč je tak důležitý.**
+Asistent: **Rozdělme si ho na tři skupiny.**
+1. **Projevy**
+2. **Případové studie**
+3. **Chápeme důsledky**
+4. **Zodpovědné osoby**
+5. **Bezpečnostní rizika**
+6. **Odhalení a obhajoba**
+7. **Náprava**
+8. **Pozorování**
+9. **Plánování**
+10. **Kontrola**
+
+Na závěr si zopakujeme základní pojmy, které se používají ve větě:
+
+Co je to kybernetický zločin?
+
+K čemu slouží internet a jak ho chráníme?
+
+1. Jak funguje internet a jak se na něm mohou lidé chránit?
+
+2. Proč si lidé na internetu chrání své osobní údaje a proč?
+
+3. Co je to firewall a co je jeho využití v praxi?
+
+4. Popiš, co jsou to firewally a jak fungují v praxi.
+
+5. Vysvětli pojem firewall a uveď příklad.
+
+6. Jak se mění počítačové sítě na Zemi během roku 2025?
+
+7. Jaké jsou základní zásady ochrany osobních údajů při práci s počítačem?
+
+8. Jaké jsou rizika pro uživatele při práci s počítačem?
+
+  Q: Napiš krátký tip, jak se učit na maturitu.
+  A: 😊
+
+Pomocí několika slov z nabídky si žáci ujasní, co je to „individuální práce“ a jaké jsou její hlavní výhody. Na závěr si žáci utvoří vlastní slovní zásobu. Žáci se budou muset naučit používat různá slova v různých situacích. V případě potřeby se mohou zeptat spolužáků.
+
+Úkol č. 1:
+
+1) Porovnej svoje odpovědi s výsledky výzkumu, který jsme dělali ve skupinách. Vymysli, jak by mohl vypadat výsledek tohoto šetření.
+2) V následující tabulce jsou uvedeny příklady otázek, které byly použity na konci předchozího cvičení.
+3) Z výsledků výzkumu vyplynulo, že většina dětí používá při komunikaci „nástroj“, který jim umožňuje komunikovat s dospělým nebo s učitelem.
+
+Otázky k zamyšlení:
+- Co je to automatizace?
+- Jak funguje automatizační technika?
+- Jaké výhody má automatizace v praxi?
+- Jak se automatizuje u žáků, kteří nemají přístup ke zdrojům informací?
+
+Úkol č. 2:
+
+1) Uveď příklady použití automatizačních technik ve výuce a jak se dají využít ve výuce.
+2) V následující tabulce jsou uvedeny příklady použití automatizačních technik ve výuce a jak se dají využít ve výuce.
+3) Z výsledků výzkumu vyplývá, že většina dětí používá automatizaci při komunikaci s rodiči.
+4) V následující tabulce jsou uvedeny příklady použití automatizačních technik ve výuce a jak se dají využít ve výuce.
+
+  ep 1/2 │ krok 100/9784 │ train_loss 3.016 │ lr 7.67e-06 │ čas 1.0 min
+  ep 1/2 │ krok 200/9784 │ train_loss 2.899 │ lr 1.53e-05 │ čas 2.0 min
+  ep 1/2 │ krok 300/9784 │ train_loss 2.812 │ lr 2.30e-05 │ čas 3.0 min
+  ep 1/2 │ krok 400/9784 │ train_loss 2.747 │ lr 3.00e-05 │ čas 4.1 min
+  ep 1/2 │ krok 500/9784 │ train_loss 2.697 │ lr 3.00e-05 │ čas 5.1 min
+  ep 1/2 │ krok 600/9784 │ train_loss 2.657 │ lr 3.00e-05 │ čas 6.1 min
+  ep 1/2 │ krok 700/9784 │ train_loss 2.626 │ lr 2.99e-05 │ čas 7.1 min
+  ep 1/2 │ krok 800/9784 │ train_loss 2.599 │ lr 2.99e-05 │ čas 8.1 min
+  ep 1/2 │ krok 900/9784 │ train_loss 2.575 │ lr 2.98e-05 │ čas 9.1 min
+  ep 1/2 │ krok 1000/9784 │ train_loss 2.554 │ lr 2.97e-05 │ čas 10.1 min
+  ep 1/2 │ krok 1100/9784 │ train_loss 2.536 │ lr 2.96e-05 │ čas 11.1 min
+  ep 1/2 │ krok 1200/9784 │ train_loss 2.518 │ lr 2.95e-05 │ čas 12.1 min
+  ep 1/2 │ krok 1300/9784 │ train_loss 2.505 │ lr 2.94e-05 │ čas 13.1 min
+  ep 1/2 │ krok 1400/9784 │ train_loss 2.491 │ lr 2.92e-05 │ čas 14.1 min
+  ep 1/2 │ krok 1500/9784 │ train_loss 2.483 │ lr 2.91e-05 │ čas 15.1 min
+  ep 1/2 │ krok 1600/9784 │ train_loss 2.473 │ lr 2.89e-05 │ čas 16.1 min
+  ep 1/2 │ krok 1700/9784 │ train_loss 2.460 │ lr 2.87e-05 │ čas 17.1 min
+  ep 1/2 │ krok 1800/9784 │ train_loss 2.450 │ lr 2.85e-05 │ čas 18.1 min
+  ep 1/2 │ krok 1900/9784 │ train_loss 2.441 │ lr 2.83e-05 │ čas 19.1 min
+  ep 1/2 │ krok 2000/9784 │ train_loss 2.433 │ lr 2.81e-05 │ čas 20.1 min
+  ep 1/2 │ krok 2100/9784 │ train_loss 2.424 │ lr 2.79e-05 │ čas 21.1 min
+  ep 1/2 │ krok 2200/9784 │ train_loss 2.417 │ lr 2.76e-05 │ čas 22.1 min
+  ep 1/2 │ krok 2300/9784 │ train_loss 2.412 │ lr 2.73e-05 │ čas 23.1 min
+  ep 1/2 │ krok 2400/9784 │ train_loss 2.406 │ lr 2.71e-05 │ čas 24.2 min
+  ep 1/2 │ krok 2500/9784 │ train_loss 2.399 │ lr 2.68e-05 │ čas 25.2 min
+  ep 1/2 │ krok 2600/9784 │ train_loss 2.394 │ lr 2.65e-05 │ čas 26.1 min
+  ep 1/2 │ krok 2700/9784 │ train_loss 2.387 │ lr 2.62e-05 │ čas 27.1 min
+  ep 1/2 │ krok 2800/9784 │ train_loss 2.381 │ lr 2.59e-05 │ čas 28.1 min
+  ep 1/2 │ krok 2900/9784 │ train_loss 2.376 │ lr 2.55e-05 │ čas 29.1 min
+  ep 1/2 │ krok 3000/9784 │ train_loss 2.370 │ lr 2.52e-05 │ čas 30.1 min
+  ep 1/2 │ krok 3100/9784 │ train_loss 2.366 │ lr 2.48e-05 │ čas 31.1 min
+  ep 1/2 │ krok 3200/9784 │ train_loss 2.361 │ lr 2.45e-05 │ čas 32.1 min
+  ep 1/2 │ krok 3300/9784 │ train_loss 2.357 │ lr 2.41e-05 │ čas 33.2 min
+  ep 1/2 │ krok 3400/9784 │ train_loss 2.353 │ lr 2.37e-05 │ čas 34.2 min
+  ep 1/2 │ krok 3500/9784 │ train_loss 2.349 │ lr 2.33e-05 │ čas 35.2 min
+  ep 1/2 │ krok 3600/9784 │ train_loss 2.345 │ lr 2.29e-05 │ čas 36.2 min
+  ep 1/2 │ krok 3700/9784 │ train_loss 2.341 │ lr 2.25e-05 │ čas 37.2 min
+  ep 1/2 │ krok 3800/9784 │ train_loss 2.338 │ lr 2.21e-05 │ čas 38.2 min
+  ep 1/2 │ krok 3900/9784 │ train_loss 2.334 │ lr 2.17e-05 │ čas 39.2 min
+  ep 1/2 │ krok 4000/9784 │ train_loss 2.331 │ lr 2.13e-05 │ čas 40.2 min
+  ep 1/2 │ krok 4100/9784 │ train_loss 2.327 │ lr 2.09e-05 │ čas 41.2 min
+  ep 1/2 │ krok 4200/9784 │ train_loss 2.323 │ lr 2.05e-05 │ čas 42.2 min
+  ep 1/2 │ krok 4300/9784 │ train_loss 2.321 │ lr 2.00e-05 │ čas 43.2 min
+  ep 1/2 │ krok 4400/9784 │ train_loss 2.317 │ lr 1.96e-05 │ čas 44.2 min
+  ep 1/2 │ krok 4500/9784 │ train_loss 2.315 │ lr 1.91e-05 │ čas 45.2 min
+  ep 1/2 │ krok 4600/9784 │ train_loss 2.312 │ lr 1.87e-05 │ čas 46.2 min
+  ep 1/2 │ krok 4700/9784 │ train_loss 2.309 │ lr 1.82e-05 │ čas 47.2 min
+  ep 1/2 │ krok 4800/9784 │ train_loss 2.306 │ lr 1.78e-05 │ čas 48.2 min
+
+[Epocha 1/2] train_loss 2.303 │ val_loss 2.119  * nejlepší, uloženo
+
+  Q: Kdo byl Karel Čapek?
+  A: Karel Čapek (* 12. února 1936 Praha) je český spisovatel, prozaik a překladatel z francouzštiny, němčiny, angličtiny, španělštiny a dalších jazyků.
+
+Život
+Vystudoval Filozofickou fakultu UK, kde v roce 1971 získal titul RNDr. Studium dokončil roku 1985. V letech 1994-1998 působil jako redaktor Lidových novin. Od roku 1993 působil jako redaktor pro nakladatelství Mladá fronta, které vlastní společnost Metafora.
+
+Dílo
+Od roku 1995 do roku 2014 vydával časopis Staré řecké noviny, který byl zároveň i jeho prvním časopisem. Později také začal psát knihy o českých spisovatelích.
+
+V roce 2014 vydal knihu Karel Čapek: život, dílo a cena: literární rešerše. V roce 2019 vyšlo pokračování této publikace s názvem Karel Čapek – Slova.
+
+Externí odkazy
+
+Čeští překladatelé
+Čeští překladatelé
+Narození v roce 1936
+Žijící lidé
+Muži
+
+  Q: Vysvětli jednoduše, jak funguje internet.
+  A: Internet je jako digitální knihovna, která umožňuje uživatelům vytvářet a upravovat obsah. Každý uživatel si může vytvářet svůj vlastní obsah, který může upravovat nebo měnit. Tato online knihovna umožňuje uživatelům vytvořit si vlastní webové stránky, které mohou být použity pro tvorbu obsahu, editaci videí nebo fotografií. Díky internetu také uživatelé mohou snadno vytvářet své vlastní obsah, aniž by museli být fyzicky připojeni k internetu.
+
+  Q: Napiš krátký tip, jak se učit na maturitu.
+  A: Tady je krátký a praktický návod pro zkoušku nanečisto, jak si to zapamatovat:
+
+1. **Rozděl si zkoušku na dvě části:** Neřeš jen zkoušku, ale hlavně konkrétní zkoušku z ní. Pokud se ti zdá, že zkoušky nejsou „odměňující“, udělej si k nim poznámky nebo si je napiš hned teď.
+2. **Zapiš si příklady:** Můžeš si zkusit vysvětlit, proč jsou některé věci důležité a jak jsou důležité pro tvou kariéru i studium.
+3. **Pošli si seznam:** Jakmile budeš mít hotové první cvičení, můžeš si je zapisovat do sešitu, aby ses mohl v klidu soustředit.
+4. **Sleduj:** Nezačínej s učebnicí, ale zvol si jednu nebo dvě konkrétní části, které ti pomohou s učením.
+5. **Zkoušej:** Poslechni si jen to, co tě baví (věci, které tě baví), a zkus se na to podívat z druhé strany – ty i on.
+
+  ep 2/2 │ krok 4900/9784 │ train_loss 2.078 │ lr 1.74e-05 │ čas 49.4 min
+  ep 2/2 │ krok 5000/9784 │ train_loss 2.064 │ lr 1.69e-05 │ čas 50.4 min
+  ep 2/2 │ krok 5100/9784 │ train_loss 2.050 │ lr 1.64e-05 │ čas 51.4 min
+  ep 2/2 │ krok 5200/9784 │ train_loss 2.048 │ lr 1.60e-05 │ čas 52.4 min
+  ep 2/2 │ krok 5300/9784 │ train_loss 2.045 │ lr 1.55e-05 │ čas 53.4 min
+  ep 2/2 │ krok 5400/9784 │ train_loss 2.046 │ lr 1.51e-05 │ čas 54.4 min
+  ep 2/2 │ krok 5500/9784 │ train_loss 2.049 │ lr 1.46e-05 │ čas 55.4 min
+  ep 2/2 │ krok 5600/9784 │ train_loss 2.041 │ lr 1.42e-05 │ čas 56.4 min
+  ep 2/2 │ krok 5700/9784 │ train_loss 2.044 │ lr 1.38e-05 │ čas 57.5 min
+  ep 2/2 │ krok 5800/9784 │ train_loss 2.043 │ lr 1.33e-05 │ čas 58.5 min
+  ep 2/2 │ krok 5900/9784 │ train_loss 2.042 │ lr 1.29e-05 │ čas 59.5 min
+  ep 2/2 │ krok 6000/9784 │ train_loss 2.042 │ lr 1.24e-05 │ čas 60.5 min
+  ep 2/2 │ krok 6100/9784 │ train_loss 2.038 │ lr 1.20e-05 │ čas 61.5 min
+  ep 2/2 │ krok 6200/9784 │ train_loss 2.038 │ lr 1.16e-05 │ čas 62.5 min
+  ep 2/2 │ krok 6300/9784 │ train_loss 2.037 │ lr 1.12e-05 │ čas 63.5 min
+  ep 2/2 │ krok 6400/9784 │ train_loss 2.037 │ lr 1.08e-05 │ čas 64.5 min
+  ep 2/2 │ krok 6500/9784 │ train_loss 2.040 │ lr 1.04e-05 │ čas 65.5 min
+  ep 2/2 │ krok 6600/9784 │ train_loss 2.040 │ lr 9.96e-06 │ čas 66.5 min
+  ep 2/2 │ krok 6700/9784 │ train_loss 2.040 │ lr 9.57e-06 │ čas 67.5 min
+  ep 2/2 │ krok 6800/9784 │ train_loss 2.040 │ lr 9.19e-06 │ čas 68.5 min
+  ep 2/2 │ krok 6900/9784 │ train_loss 2.038 │ lr 8.81e-06 │ čas 69.5 min
+  ep 2/2 │ krok 7000/9784 │ train_loss 2.036 │ lr 8.45e-06 │ čas 70.5 min
+  ep 2/2 │ krok 7100/9784 │ train_loss 2.035 │ lr 8.09e-06 │ čas 71.5 min
+  ep 2/2 │ krok 7200/9784 │ train_loss 2.034 │ lr 7.74e-06 │ čas 72.5 min
+  ep 2/2 │ krok 7300/9784 │ train_loss 2.033 │ lr 7.40e-06 │ čas 73.5 min
+  ep 2/2 │ krok 7400/9784 │ train_loss 2.033 │ lr 7.07e-06 │ čas 74.5 min
+  ep 2/2 │ krok 7500/9784 │ train_loss 2.033 │ lr 6.75e-06 │ čas 75.5 min
+  ep 2/2 │ krok 7600/9784 │ train_loss 2.033 │ lr 6.45e-06 │ čas 76.5 min
+  ep 2/2 │ krok 7700/9784 │ train_loss 2.033 │ lr 6.15e-06 │ čas 77.6 min
+  ep 2/2 │ krok 7800/9784 │ train_loss 2.032 │ lr 5.87e-06 │ čas 78.6 min
+  ep 2/2 │ krok 7900/9784 │ train_loss 2.032 │ lr 5.60e-06 │ čas 79.6 min
+  ep 2/2 │ krok 8000/9784 │ train_loss 2.031 │ lr 5.34e-06 │ čas 80.6 min
+  ep 2/2 │ krok 8100/9784 │ train_loss 2.031 │ lr 5.09e-06 │ čas 81.6 min
+  ep 2/2 │ krok 8200/9784 │ train_loss 2.030 │ lr 4.85e-06 │ čas 82.6 min
+  ep 2/2 │ krok 8300/9784 │ train_loss 2.030 │ lr 4.63e-06 │ čas 83.6 min
+  ep 2/2 │ krok 8400/9784 │ train_loss 2.029 │ lr 4.42e-06 │ čas 84.6 min
+  ep 2/2 │ krok 8500/9784 │ train_loss 2.028 │ lr 4.23e-06 │ čas 85.6 min
+  ep 2/2 │ krok 8600/9784 │ train_loss 2.029 │ lr 4.05e-06 │ čas 86.6 min
+  ep 2/2 │ krok 8700/9784 │ train_loss 2.029 │ lr 3.88e-06 │ čas 87.6 min
+  ep 2/2 │ krok 8800/9784 │ train_loss 2.029 │ lr 3.73e-06 │ čas 88.6 min
+  ep 2/2 │ krok 8900/9784 │ train_loss 2.029 │ lr 3.59e-06 │ čas 89.6 min
+  ep 2/2 │ krok 9000/9784 │ train_loss 2.029 │ lr 3.46e-06 │ čas 90.6 min
+  ep 2/2 │ krok 9100/9784 │ train_loss 2.028 │ lr 3.35e-06 │ čas 91.7 min
+  ep 2/2 │ krok 9200/9784 │ train_loss 2.028 │ lr 3.26e-06 │ čas 92.7 min
+  ep 2/2 │ krok 9300/9784 │ train_loss 2.028 │ lr 3.18e-06 │ čas 93.7 min
+  ep 2/2 │ krok 9400/9784 │ train_loss 2.027 │ lr 3.11e-06 │ čas 94.7 min
+  ep 2/2 │ krok 9500/9784 │ train_loss 2.027 │ lr 3.06e-06 │ čas 95.7 min
+  ep 2/2 │ krok 9600/9784 │ train_loss 2.026 │ lr 3.03e-06 │ čas 96.7 min
+  ep 2/2 │ krok 9700/9784 │ train_loss 2.026 │ lr 3.01e-06 │ čas 97.7 min
+
+[Epocha 2/2] train_loss 2.026 │ val_loss 2.068  * nejlepší, uloženo
+
+  Q: Kdo byl Karel Čapek?
+  A: Karel Čapek (* 24. března 1954) je český malíř a grafik.
+
+Život
+Narodil se v roce 1934 do rodiny malíře Karla Čapka. Navštěvoval střední školu, poté vystudoval obor malířství na Akademii výtvarných umění v Praze. V roce 1971 odešel do Prahy studovat malbu u Jana Patočky, kde působil jako asistent na Vysoké škole uměleckoprůmyslové v Praze. Po ukončení studia nastoupil do Studia nové hudby při katedrále sv. Víta v Praze. Během své kariéry si získal velkou popularitu zejména v období první republiky. V době jeho působení v New Yorku začal tvořit zejména v oblasti umění a designu.
+
+V 70. letech 20. století byl členem skupiny Art Nouveaux. Od roku 1970 do roku 1980 působil v malířské skupině MgA. Academy of Arts.
+
+Po druhé světové válce se stal spolupracovníkem Academia Praha, kde tvořil především pro umění 19. století. Jeho nejvýznamnější díla jsou:
+* Dílo (Umělecké listy) – olejomalba na plátně (1950–1954)
+* Malby na plátně (1951–1953)
+* Monumentální malba (1956–1957)
+* Díla na papíře (1960–1971)
+* Série obrazů na skle (1961–1963)
+* Sběratelská díla (
+
+  Q: Vysvětli jednoduše, jak funguje internet.
+  A: Internet je online komunikační systém, který umožňuje lidem komunikovat s ostatními lidmi bez ohledu na jejich schopnosti a preference. Je to místo, kde se lidé mohou spojit pomocí internetu, což umožňuje rychlé a efektivní spojení mezi sebou. Internet také poskytuje různé formy komunikace, jako jsou videohovory, chatovací aplikace, sociální sítě a další.
+
+  Q: Napiš krátký tip, jak se učit na maturitu.
+  A: Tady je krátký tip pro tebe:
+
+Vysvětli studentům, že když něco umíš dobře, můžeš to pak i zlepšit. Vyber si jeden z těchto klíčů a zkus ho během zkoušky zopakovat.
+
+Hotovo za 98.7 min. Nejlepší val_loss = 2.068 (ep. 2).

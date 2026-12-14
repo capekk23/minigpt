@@ -1,0 +1,48 @@
+# =====================================================================
+#  MiniGPT Pro v5 Annealing (172.5M, kontext 1024) – 3.4 GB HQ CZ mix
+#  Navazuje na hotový gpu_173m_cz_v5 (~3.5B tok) -> +800M HQ tokenů
+#  Mix: 25% Wiki, 23% MLP knihy, 23% FinePDFs-edu, 15% v5 replay, 8% Czech-PD, 5% titulky
+# =====================================================================
+
+nazev_pokusu = "gpu_173m_cz_v5_anneal"
+
+[data]
+adresar = "data/pripravene_v5_anneal"
+velryba_soubor = "../vanilla/data/bila_velryba.txt"
+velryba_validace = 0.1
+
+[tokenizer]
+slovnik = 32768
+
+[model]
+vrstvy = 16
+hlavy = 14
+kv_hlavy = 7
+sirka = 896
+ffn_sirka = 2432
+kontext = 1024
+dropout = 0.0
+
+[trenink]
+resume_from = "vystup/2026-12-08_120904_gpu_173m_cz_v5/model.pt"
+kroky = 10850       # ~800M HQ tokenů (~1 plná epocha, cca 4,5 h při 48k tok/s)
+max_minut = 0       # bez limitu, plná podpora Ctrl+C + --resume
+davka = 12
+akumulace = 6
+uceni = 0.00010     # annealing LR (navazuje pod peak LR v5 a chladne k nule)
+min_uceni = 0.000005
+zahrati = 100
+weight_decay = 0.1
+eval_kazdych = 500
+eval_davek = 30
+bf16 = true
+compile = true
+seed = 2026
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 300
+teplota = 0.8
+top_k = 50
+top_p = 0.9
+penale_opakovani = 1.12

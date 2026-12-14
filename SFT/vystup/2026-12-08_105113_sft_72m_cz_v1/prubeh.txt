@@ -1,0 +1,188 @@
+==============================================================================
+  MiniGPT SFT – "sft_72m_cz_v1"
+==============================================================================
+Base:     2026-12-07_151502_gpu_72m_fineweb_v3 (71.78M param)
+Zařízení: AMD Radeon RX 9070 XT (bf16)
+Data:     train 67,682 | val 3,561 příkladů
+Trénink:  3 epoch × 2116 kroků (batch 8×4), lr 5e-05
+
+[Před SFT] val_loss = 3.615
+  Q: Kdo byl Karel Čapek?
+  A: ~ Doc. PhDr. Petr Kůrka, PhD. (1997)
+Kliknutím na tlačítko zařadíte knihu do seznamu k pozdějšímu nákupu.Přidat do seznamu přání »
+Přejete si dostat určitou knihu? Přidejte ji do seznamu přání a zašlete jej svým známým.Přidat do přečtených knih »
+Máte již přečtenou danou knihu? Zařaďte si jí do knihovny a najděte podobné.
+|Adresa odběru||Poplatek||Kdy bude zboží připraveno?|
+|Praha 7, V Háji 15||ZDARMA||Nelze objednat|
+|Zásilkovna.cz||39 Kč||Nelze objednat|
+|* Cena je platná při platbě předem, platba na pobočce je zpoplatněna částkou 16,- Kč|
+|Způsob dopravy||Cena dopravy||Kdy zboží obdržím?|
+|Balík do ruky||49 Kč**||Nelze objednat|
+|Balík na poštu||49 Kč**||Nelze objednat|
+|PPL v České Republice||109 Kč**||Nelze objednat|
+|PPL na Slovensku||350 Kč**||Nelze
+
+  Q: Vysvětli jednoduše, jak funguje internet.
+  A: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-~~~~
+
+  Q: Napiš krátký tip, jak se učit na maturitu.
+  A: ~ Documents/Currents_From amount of anyone when the students are not to be able to do not never live at least. The aim is looking for a cut-friendly statement on the events.
+Zkouška se skládá z následujících úkolů:
+1. Založit si školu
+2. Vypracovat si základní znalosti
+3. Postavit si školu
+4. Ukázat si, co je potřeba
+5. Najít správnou školu
+6. Odkaz na školu
+7. Odkaz na školu
+8. Vybrat si školu podle zájmu
+9. Dopsat nebo odeslat žádost o práci
+10. Dopsat nebo odeslat žádost o práci
+11. Dopsat nebo odeslat žádost o práci
+12. Zařadit do výuky všechny předměty a předměty
+13. Odkaz na školu
+14. Vypracovat si potřebné znalosti
+15. Ukázat své znalosti a dovednosti
+16. Odkaz na školu
+
+  ep 1/3 │ krok 100/6348 │ train_loss 3.506 │ lr 1.58e-05 │ čas 0.6 min
+  ep 1/3 │ krok 200/6348 │ train_loss 3.377 │ lr 3.15e-05 │ čas 1.1 min
+  ep 1/3 │ krok 300/6348 │ train_loss 3.291 │ lr 4.73e-05 │ čas 1.7 min
+  ep 1/3 │ krok 400/6348 │ train_loss 3.234 │ lr 5.00e-05 │ čas 2.2 min
+  ep 1/3 │ krok 500/6348 │ train_loss 3.190 │ lr 4.99e-05 │ čas 2.7 min
+  ep 1/3 │ krok 600/6348 │ train_loss 3.155 │ lr 4.98e-05 │ čas 3.3 min
+  ep 1/3 │ krok 700/6348 │ train_loss 3.124 │ lr 4.96e-05 │ čas 3.8 min
+  ep 1/3 │ krok 800/6348 │ train_loss 3.096 │ lr 4.93e-05 │ čas 4.4 min
+  ep 1/3 │ krok 900/6348 │ train_loss 3.074 │ lr 4.90e-05 │ čas 4.9 min
+  ep 1/3 │ krok 1000/6348 │ train_loss 3.056 │ lr 4.86e-05 │ čas 5.5 min
+  ep 1/3 │ krok 1100/6348 │ train_loss 3.036 │ lr 4.82e-05 │ čas 6.0 min
+  ep 1/3 │ krok 1200/6348 │ train_loss 3.021 │ lr 4.77e-05 │ čas 6.6 min
+  ep 1/3 │ krok 1300/6348 │ train_loss 3.005 │ lr 4.71e-05 │ čas 7.1 min
+  ep 1/3 │ krok 1400/6348 │ train_loss 2.994 │ lr 4.65e-05 │ čas 7.7 min
+  ep 1/3 │ krok 1500/6348 │ train_loss 2.982 │ lr 4.59e-05 │ čas 8.2 min
+  ep 1/3 │ krok 1600/6348 │ train_loss 2.971 │ lr 4.52e-05 │ čas 8.8 min
+  ep 1/3 │ krok 1700/6348 │ train_loss 2.960 │ lr 4.44e-05 │ čas 9.3 min
+  ep 1/3 │ krok 1800/6348 │ train_loss 2.951 │ lr 4.36e-05 │ čas 9.9 min
+  ep 1/3 │ krok 1900/6348 │ train_loss 2.942 │ lr 4.28e-05 │ čas 10.4 min
+  ep 1/3 │ krok 2000/6348 │ train_loss 2.933 │ lr 4.19e-05 │ čas 11.0 min
+  ep 1/3 │ krok 2100/6348 │ train_loss 2.927 │ lr 4.10e-05 │ čas 11.5 min
+
+[Epocha 1/3] train_loss 2.925 │ val_loss 2.750  * nejlepší, uloženo
+
+  Q: Kdo byl Karel Čapek?
+  A: Dobrý den, Karel Čapek byl český spisovatel. Byl také autorem několika knih, např. v roce 1880, a to od Josefa Čapka, jeho práci na knize: BENEŠ, Josef. Český etymologický slovník : encyklopedie vědeckých pojmů. 1. vyd.. Praha : Academia, 2006. 319 s. ISBN 80-200-1349-0.
+
+  Q: Vysvětli jednoduše, jak funguje internet.
+  A: Internet je jako počítačová síť, která se skládá ze sítě propojených zařízení, počítačů a dalších technologií, které přenášejí data z internetu do počítače nebo jiných zařízení. Je to proto, že na rozdíl od tradičních systémů (jako jsou notebooky a počítače) a digitálních zařízení (jako jsou mobilní telefony, tablety a smartphony), existují jen ty nejběžnější možnosti přenosu dat, protože k přenosu dat používají různé formy.
+
+Existuje mnoho různých typů přenosných zařízení, které lze použít ke komunikaci mezi různými zařízeními nebo zařízením. Mezi běžné druhy přenosných zařízení patří:
+
+1. Instalace a instalace na internetu: V tomto případě může být připojení k internetu (např. k počítači připojenému k internetu) buďto pomocí vestavěné sítě, nebo síťovými adaptéry.
+
+2. Revize a aktualizace: síti se mohou ukládat, což znamená, že je možné, aby byl uživatelsky přívětivý.
+
+3. Opakování a nastavení: To umožňuje uživatelům přístup k citlivým informacím prostřednictvím vestavěného prohlížeče, jako je webový prohlížeč nebo mobilní aplikace.
+
+  Q: Napiš krátký tip, jak se učit na maturitu.
+  A: Jistě, tady je jeden jednoduchý způsob, jak se naučit na maturitu:
+
+1. Vyberte si učebnici: Studium na vysoké škole může být velmi užitečné pro všechny studenty, kteří mají vysokou úroveň vzdělání nebo jsou příliš studenti. Začněte tím, že se naučíte základy gramatiky a gramatiky.
+
+2. Udělejte si přestávky: Jakmile budete mít tyto hodiny, můžete začít znovu studovat a začít s prací. Můžete také vyzkoušet několik lekcí na téma, které vám pomohou vyčistit mysl a zlepšit vaši celkovou pohodu.
+
+3. Získejte dostatek spánku: Spánek je nezbytný pro udržení dobrého fyzického a duševního zdraví. Můžete si ho vzít domů a vychutnat si svou snídani před spaním.
+
+4. Naučte se češtinu: Před cestou do školy se naučte angličtinu. Udělejte si čas na to, abyste se naučili a pochopili jazyk. To může být zábavný způsob, jak zůstat informováni o všech aspektech života.
+
+5. Používejte učebnice a učebnice: Pravidelné
+
+  ep 2/3 │ krok 2200/6348 │ train_loss 2.626 │ lr 4.00e-05 │ čas 12.2 min
+  ep 2/3 │ krok 2300/6348 │ train_loss 2.605 │ lr 3.90e-05 │ čas 12.8 min
+  ep 2/3 │ krok 2400/6348 │ train_loss 2.604 │ lr 3.80e-05 │ čas 13.4 min
+  ep 2/3 │ krok 2500/6348 │ train_loss 2.607 │ lr 3.70e-05 │ čas 13.9 min
+  ep 2/3 │ krok 2600/6348 │ train_loss 2.608 │ lr 3.59e-05 │ čas 14.5 min
+  ep 2/3 │ krok 2700/6348 │ train_loss 2.603 │ lr 3.48e-05 │ čas 15.1 min
+  ep 2/3 │ krok 2800/6348 │ train_loss 2.597 │ lr 3.37e-05 │ čas 15.6 min
+  ep 2/3 │ krok 2900/6348 │ train_loss 2.596 │ lr 3.25e-05 │ čas 16.1 min
+  ep 2/3 │ krok 3000/6348 │ train_loss 2.594 │ lr 3.14e-05 │ čas 16.7 min
+  ep 2/3 │ krok 3100/6348 │ train_loss 2.596 │ lr 3.02e-05 │ čas 17.2 min
+  ep 2/3 │ krok 3200/6348 │ train_loss 2.594 │ lr 2.91e-05 │ čas 17.8 min
+  ep 2/3 │ krok 3300/6348 │ train_loss 2.594 │ lr 2.79e-05 │ čas 18.4 min
+  ep 2/3 │ krok 3400/6348 │ train_loss 2.593 │ lr 2.67e-05 │ čas 18.9 min
+  ep 2/3 │ krok 3500/6348 │ train_loss 2.590 │ lr 2.56e-05 │ čas 19.4 min
+  ep 2/3 │ krok 3600/6348 │ train_loss 2.591 │ lr 2.44e-05 │ čas 20.0 min
+  ep 2/3 │ krok 3700/6348 │ train_loss 2.591 │ lr 2.32e-05 │ čas 20.5 min
+  ep 2/3 │ krok 3800/6348 │ train_loss 2.590 │ lr 2.21e-05 │ čas 21.1 min
+  ep 2/3 │ krok 3900/6348 │ train_loss 2.588 │ lr 2.10e-05 │ čas 21.6 min
+  ep 2/3 │ krok 4000/6348 │ train_loss 2.586 │ lr 1.98e-05 │ čas 22.2 min
+  ep 2/3 │ krok 4100/6348 │ train_loss 2.586 │ lr 1.88e-05 │ čas 22.8 min
+  ep 2/3 │ krok 4200/6348 │ train_loss 2.585 │ lr 1.77e-05 │ čas 23.3 min
+
+[Epocha 2/3] train_loss 2.585 │ val_loss 2.688  * nejlepší, uloženo
+
+  Q: Kdo byl Karel Čapek?
+  A: Dobrý den, Karel Čapek byl český spisovatel. Byl také autorem několika knih, např. v roce 1861, 2000 a 2006. Jeho dílo bylo poprvé představeno v roce 1903.
+
+  Q: Vysvětli jednoduše, jak funguje internet.
+  A: Internet je jako nekonečná síť propojených zařízení, které jsou propojené a sdílené. Skládá se ze dvou zařízení, která fungují na stejném principu, a zahrnuje více možností, jako jsou domácí spotřebiče, mobilní telefony nebo chytrý telefon. Každý z nich má své jedinečné vlastnosti a funkce, včetně internetu věcí, mobilních telefonů, chytrých telefonů a chytrých telefonů.
+
+Jak Internet funguje, seřazuje různé části světa a podle toho upravuje, doplňujeme, aktualizujeme a analyzujeme data, abychom získali relevantní informace o světě kolem nás. To umožňuje přístup k základním informacím, jako jsou čísla a hodnoty, a pomáhá nám to pochopit, jak můžeme komunikovat s ostatními mezi sebou navzájem.
+
+Internet je celkově jeden z největších a nejnavštěvovanějších zdrojů informací a služeb ve světě. Je to způsob, jak šířit informace a zlepšit naši schopnost porozumět světu kolem nás.
+
+  Q: Napiš krátký tip, jak se učit na maturitu.
+  A: Jako asistent umělé inteligence nemám možnost studovat všechny předměty ve třídě nebo navštěvovat kurzy, takže vám mohu poskytnout návrhy a příklady, které byste mohli použít k získání znalostí o studentech.
+
+  ep 3/3 │ krok 4300/6348 │ train_loss 2.418 │ lr 1.66e-05 │ čas 24.0 min
+  ep 3/3 │ krok 4400/6348 │ train_loss 2.413 │ lr 1.56e-05 │ čas 24.5 min
+  ep 3/3 │ krok 4500/6348 │ train_loss 2.422 │ lr 1.47e-05 │ čas 25.1 min
+  ep 3/3 │ krok 4600/6348 │ train_loss 2.417 │ lr 1.37e-05 │ čas 25.6 min
+  ep 3/3 │ krok 4700/6348 │ train_loss 2.417 │ lr 1.28e-05 │ čas 26.2 min
+  ep 3/3 │ krok 4800/6348 │ train_loss 2.419 │ lr 1.19e-05 │ čas 26.7 min
+  ep 3/3 │ krok 4900/6348 │ train_loss 2.421 │ lr 1.11e-05 │ čas 27.3 min
+  ep 3/3 │ krok 5000/6348 │ train_loss 2.419 │ lr 1.03e-05 │ čas 27.8 min
+  ep 3/3 │ krok 5100/6348 │ train_loss 2.420 │ lr 9.60e-06 │ čas 28.4 min
+  ep 3/3 │ krok 5200/6348 │ train_loss 2.418 │ lr 8.91e-06 │ čas 28.9 min
+  ep 3/3 │ krok 5300/6348 │ train_loss 2.417 │ lr 8.28e-06 │ čas 29.5 min
+  ep 3/3 │ krok 5400/6348 │ train_loss 2.416 │ lr 7.69e-06 │ čas 30.0 min
+  ep 3/3 │ krok 5500/6348 │ train_loss 2.417 │ lr 7.16e-06 │ čas 30.6 min
+  ep 3/3 │ krok 5600/6348 │ train_loss 2.415 │ lr 6.69e-06 │ čas 31.1 min
+  ep 3/3 │ krok 5700/6348 │ train_loss 2.415 │ lr 6.27e-06 │ čas 31.7 min
+  ep 3/3 │ krok 5800/6348 │ train_loss 2.416 │ lr 5.91e-06 │ čas 32.2 min
+  ep 3/3 │ krok 5900/6348 │ train_loss 2.417 │ lr 5.61e-06 │ čas 32.8 min
+  ep 3/3 │ krok 6000/6348 │ train_loss 2.417 │ lr 5.37e-06 │ čas 33.3 min
+  ep 3/3 │ krok 6100/6348 │ train_loss 2.417 │ lr 5.19e-06 │ čas 33.9 min
+  ep 3/3 │ krok 6200/6348 │ train_loss 2.418 │ lr 5.07e-06 │ čas 34.4 min
+  ep 3/3 │ krok 6300/6348 │ train_loss 2.419 │ lr 5.01e-06 │ čas 35.0 min
+
+[Epocha 3/3] train_loss 2.419 │ val_loss 2.682  * nejlepší, uloženo
+
+  Q: Kdo byl Karel Čapek?
+  A: Dobrý den, Karel Čapek byl český spisovatel. Byl také autorem několika knih, z nichž některé byly vydány v roce 1899 (v letech 1898-1904).
+
+  Q: Vysvětli jednoduše, jak funguje internet.
+  A: Internet je jako kniha o historii, umění a kultuře. Často se používá k psaní a čtení knih prostřednictvím internetu. Tato kniha poskytuje informace o dějinách, kultuře, kultuře a kultuře, což lidem umožňuje psát a číst knihy s lehkostí. 
+
+V souhrnu je internet důležitou součástí našeho každodenního života a pomáhá nám vytvářet lepší svět pro všechny. Zde jsou některé z klíčových výhod:
+
+1. Zlepšuje kognitivní funkce: Internet umožňuje jednotlivcům učit se a učit se ze svých zkušeností a získat nové dovednosti v oblasti sociálních médií, marketingu nebo komunikace.
+
+2. Pomáhá při řešení problémů: Online technologie nám umožňují komunikovat s lidmi různých kultur a tradic. To zahrnuje komunikaci na sociálních médiích, vytváření sítí a budování vztahů se zákazníky.
+
+3. Podporuje sociální interakci: Internet má mnoho podobností ve způsobu, jakým komunikujeme a sdílíme informace, což z něj činí cenný nástroj pro lidi všech věkových kategorií.
+
+4. Podporuje porozumění a sounáležitost: Internet poskytuje studentům přístup k informacím o světě prostřednictvím různých zdrojů, včetně knih
+
+  Q: Napiš krátký tip, jak se učit na maturitu.
+  A: Jako UI nemám fyzické tělo ani fyzické schopnosti, takže nejsem schopen učit se na maturitní zkoušky. Nicméně mohu navrhnout některé kroky k pochopení gramatické třídy, které byste mohli použít při studiu maturity.
+
+1. Zvolte si datum a čas, kdy chcete studovat: Vezměte si jeden den a zkontrolujte, zda je to pro vás nejlepší. Je důležité, abyste se vyhnuli zbytečným výzvám nebo špatnému akademickému prostředí.
+
+2. Vyberte si termín a postupujte podle svého rozvrhu: Rozhodněte se o tom, jaký typ školy máte zájem, jako je vaše vysvědčení, dokončení zkoušky, nebo jen na základě vaší předchozí zkoušky.
+
+3. Použijte jazykovou školu: Začněte tím, že bude mít angličtina k dispozici více informací o vašem vzdělání. Ujistěte se, že se budete řídit pravidlem, která říká, že je dobré, aby vám každý student předal svou přihlášku.
+
+4. Vytvořit systém vzdělávání: Vytvořte systém vzdělávání, který zahrnuje několik tříd a programů, které jsou nezbytné pro vaše studium. To
+
+Hotovo za 35.4 min. Nejlepší val_loss = 2.682 (ep. 3).

@@ -1,0 +1,846 @@
+==================================================================================
+  MiniGPT Pro (GPU) – pokus "gpu_173m_cz_v5_anneal"
+==================================================================================
+Zařízení:  AMD Radeon RX 9070 XT (ROCm 7.17.0, bf16)
+Data:      train 825.61M tok (3138.5M zn.), val 8.19M tok, velryba_val 29.4K tok
+Model:     16L × 896d (FFN 2432), 14H/7KV, kontext 1024, slovník 32768 -> 172,52 mil. parametrů
+Trénink:   10850 kroků × 73,728 tok/krok (celkem 799.9M tok), lr 0.0001, max 0 min
+
+  krok    10/10850 │ loss 3,497 │ lr 1.00e-05 │ 17.1k tok/s │ čas 0:43 │ zbývá ~12:58:58
+  krok    50/10850 │ loss 3,424 │ lr 5.00e-05 │ 49.0k tok/s │ čas 1:43 │ zbývá ~6:11:41
+  krok   100/10850 │ loss 3,407 │ lr 1.00e-04 │ 48.6k tok/s │ čas 2:59 │ zbývá ~5:20:48
+  krok   150/10850 │ loss 3,387 │ lr 1.00e-04 │ 48.6k tok/s │ čas 4:15 │ zbývá ~5:03:06
+  krok   200/10850 │ loss 3,399 │ lr 1.00e-04 │ 48.4k tok/s │ čas 5:31 │ zbývá ~4:53:47
+  krok   250/10850 │ loss 3,385 │ lr 1.00e-04 │ 48.4k tok/s │ čas 6:47 │ zbývá ~4:47:48
+  krok   300/10850 │ loss 3,385 │ lr 9.99e-05 │ 48.3k tok/s │ čas 8:04 │ zbývá ~4:43:28
+  krok   350/10850 │ loss 3,374 │ lr 9.99e-05 │ 48.2k tok/s │ čas 9:20 │ zbývá ~4:40:02
+  krok   400/10850 │ loss 3,368 │ lr 9.98e-05 │ 48.2k tok/s │ čas 10:37 │ zbývá ~4:37:10
+  krok   450/10850 │ loss 3,353 │ lr 9.98e-05 │ 48.1k tok/s │ čas 11:53 │ zbývá ~4:34:41
+  krok   500/10850 │ loss 3,360 │ lr 9.97e-05 │ 48.1k tok/s │ čas 13:10 │ zbývá ~4:32:28
+
+  [EVAL krok 500] val_corpus BPC 1,216 (loss 3,285) │ val_velryba BPC 1,541 (loss 3,971)  * nejlepší, uloženo
+     Kapitán Achab se na Zemi vrací. Spaluje zde nahromaděné zásoby. V roce 2021 zde byly nalezeny první ostatky asteroidu, který je pojmenován podle místa, kde byl Achab v roce 1908 poprvé objeven.
+     
+     Archeologické nálezy
+     Krasavci z doby bronzové, kteří se zde objevili před více než 5 000 lety, jsou dnes již značně pokročilými tvory, a jejich tělo bylo dopraveno z Antarktidy do Severní Ameriky.
+     Dosavadní výzkumy naznačují, že Achab žil v období mezi 27 až 60 miliony let před naším letopočtem v oblasti dnešního Turecka. Na rozdíl od něj se však jeho délka pohybovala okolo 2 km a rychlost pohybu byla kolem 50 km/h.
+     V období, kdy byl Achab ještě naživu, se mu říkalo Achabův bratr. Když se narodil, začal mu říkat Achabova sestra.
+     
+     Achabův život
+     První syn Achaba se narodil 1. ledna roku 1911, kdy jej popsal německý historik Gerhard Heinrich a jeho příbuzný Karl Freiherr Emil Hieronymus. Podle této tradice žil Achab s Achabem v letech 686 až 543 před naším letopočtem. U něj se Achab narodil 7. března roku 613 před naším letopočtem. Jeho tělo bylo pojmenováno podle místa, kde žil.
+     
+     Životní dráha A
+
+  krok   550/10850 │ loss 3,382 │ lr 9.96e-05 │ 48.2k tok/s │ čas 15:09 │ zbývá ~4:43:38
+  krok   600/10850 │ loss 3,360 │ lr 9.95e-05 │ 48.1k tok/s │ čas 16:25 │ zbývá ~4:40:34
+  krok   650/10850 │ loss 3,346 │ lr 9.94e-05 │ 48.0k tok/s │ čas 17:42 │ zbývá ~4:37:48
+  krok   700/10850 │ loss 3,349 │ lr 9.93e-05 │ 48.0k tok/s │ čas 18:59 │ zbývá ~4:35:16
+  krok   750/10850 │ loss 3,343 │ lr 9.91e-05 │ 48.0k tok/s │ čas 20:16 │ zbývá ~4:32:54
+  krok   800/10850 │ loss 3,345 │ lr 9.90e-05 │ 48.0k tok/s │ čas 21:33 │ zbývá ~4:30:39
+  krok   850/10850 │ loss 3,328 │ lr 9.89e-05 │ 48.0k tok/s │ čas 22:49 │ zbývá ~4:28:31
+  krok   900/10850 │ loss 3,329 │ lr 9.87e-05 │ 48.0k tok/s │ čas 24:06 │ zbývá ~4:26:30
+  krok   950/10850 │ loss 3,340 │ lr 9.85e-05 │ 48.0k tok/s │ čas 25:23 │ zbývá ~4:24:33
+  krok  1000/10850 │ loss 3,339 │ lr 9.84e-05 │ 48.0k tok/s │ čas 26:40 │ zbývá ~4:22:40
+
+  [EVAL krok 1000] val_corpus BPC 1,204 (loss 3,252) │ val_velryba BPC 1,524 (loss 3,929)  * nejlepší, uloženo
+     Kapitán Achab se stal v roce 1770 členem štábu a na palubě lodi se objevila jako velitelka.
+     Achab byl ve službě od roku 1773 do dubna 1817.
+     Během druhé světové války, během Operace Barbarossa, bojoval Achab s britským oddílem na východní frontě a následně se zúčastnil bitvy u Marmarské zátoky u řeky Nil. V bitvě padl, ale brzy se zotavil a stal se velitelem jeho pluku. Během této doby sloužil jako velitel oddílu u maršála Radeckého v letech 1803–1805.
+     Po válce byl Achab povýšen do hodnosti generálporučíka, sloužil ve francouzské armádě. Byl vybrán k plnění úkolů v boji proti Francii a nakonec byl jmenován velitelem v roce 1900.
+     V roce 1817 dosáhl hodnosti plukovníka, když nahradil Alexeje Bucharina. Jako poručík byl také přidělen ke štábu v Alžírsku a bojoval zde až do roku 1820.
+     Během této doby byl velitelem 1. pěší divize u města Al-Aksá na severu země, kde bojoval na straně krále alžírského prince Mukabase. V roce 1819 se zúčastnil bitvy u Mohameda, která trvala tři roky.
+     Dne 12. července 1820 se stal velitelem 7. pěší divize v Alžíru. Po svém nástupu k armádě získal v roce 1825 hodnost generálporučíka a za druhé světové války sloužil jako velitel 3. pěší divize v
+
+  krok  1050/10850 │ loss 3,339 │ lr 9.82e-05 │ 48.2k tok/s │ čas 28:10 │ zbývá ~4:22:58
+  krok  1100/10850 │ loss 3,327 │ lr 9.80e-05 │ 48.0k tok/s │ čas 29:27 │ zbývá ~4:21:05
+  krok  1150/10850 │ loss 3,312 │ lr 9.78e-05 │ 47.9k tok/s │ čas 30:44 │ zbývá ~4:19:16
+  krok  1200/10850 │ loss 3,309 │ lr 9.76e-05 │ 47.9k tok/s │ čas 32:01 │ zbývá ~4:17:29
+  krok  1250/10850 │ loss 3,313 │ lr 9.73e-05 │ 47.9k tok/s │ čas 33:18 │ zbývá ~4:15:45
+  krok  1300/10850 │ loss 3,312 │ lr 9.71e-05 │ 47.9k tok/s │ čas 34:35 │ zbývá ~4:14:03
+  krok  1350/10850 │ loss 3,339 │ lr 9.69e-05 │ 47.8k tok/s │ čas 35:52 │ zbývá ~4:12:24
+  krok  1400/10850 │ loss 3,311 │ lr 9.66e-05 │ 47.9k tok/s │ čas 37:09 │ zbývá ~4:10:46
+  krok  1450/10850 │ loss 3,303 │ lr 9.64e-05 │ 47.9k tok/s │ čas 38:26 │ zbývá ~4:09:08
+  krok  1500/10850 │ loss 3,301 │ lr 9.61e-05 │ 47.9k tok/s │ čas 39:43 │ zbývá ~4:07:33
+
+  [EVAL krok 1500] val_corpus BPC 1,197 (loss 3,233) │ val_velryba BPC 1,519 (loss 3,916)  * nejlepší, uloženo
+     Kapitán Achab: "Ano, pane."
+     Požádal jej, aby mu přečetl svůj dopis.
+     Achab: „Mohu vám říct všechno, co se týká vaší rodiny a přátel, protože všichni mi s největší péčí svěřili svou rodinu.“
+     Achab: „Která je vaše matka?“
+     Achab: „Ne. Můžu jí důvěřovat.“
+     Achab: „Tak proč by ji nemilovala? Proč by mě měla milovat?“
+     Achab: „Protože jsem jí velmi vděčný za to, že mám bratra.“
+     Achab: „To není pravda,“ odpověděl, „je to pouze její vina. Její vina je jeho vina.“
+     Achab: „Její vina?“
+     Achab: „Ano, pane. Mne může těšit, že na ni mohu být hrdý, ale jen proto, abych se mohl stát jejím otcem.“
+     Achab: „Co pro vás můžu udělat?“
+     Achab: „Mohu vám pomoci. Pomáhám vám na tom.“
+     Achab: „Tak proč bych to nemohl zkusit na sobě? Co je to v životě lepší? Jak se mi může dařit?“
+     Achab: „S kým?“
+     Achab: „S kým?“
+     Achab: „V mém životě. Moji rodiče mě opustili. Můj syn se stal mým otcem.“
+     Achab: „Co je to s tebou?“
+     Achab: „Když
+
+  krok  1550/10850 │ loss 3,299 │ lr 9.58e-05 │ 48.1k tok/s │ čas 41:13 │ zbývá ~4:07:19
+  krok  1600/10850 │ loss 3,309 │ lr 9.55e-05 │ 48.0k tok/s │ čas 42:30 │ zbývá ~4:05:42
+  krok  1650/10850 │ loss 3,277 │ lr 9.52e-05 │ 47.9k tok/s │ čas 43:47 │ zbývá ~4:04:07
+  krok  1700/10850 │ loss 3,309 │ lr 9.49e-05 │ 47.9k tok/s │ čas 45:04 │ zbývá ~4:02:33
+  krok  1750/10850 │ loss 3,311 │ lr 9.46e-05 │ 47.9k tok/s │ čas 46:21 │ zbývá ~4:01:00
+  krok  1800/10850 │ loss 3,287 │ lr 9.43e-05 │ 47.9k tok/s │ čas 47:38 │ zbývá ~3:59:29
+  krok  1850/10850 │ loss 3,298 │ lr 9.39e-05 │ 47.9k tok/s │ čas 48:55 │ zbývá ~3:57:57
+  krok  1900/10850 │ loss 3,291 │ lr 9.36e-05 │ 48.0k tok/s │ čas 50:12 │ zbývá ~3:56:26
+  krok  1950/10850 │ loss 3,295 │ lr 9.32e-05 │ 48.0k tok/s │ čas 51:29 │ zbývá ~3:54:56
+  krok  2000/10850 │ loss 3,280 │ lr 9.29e-05 │ 47.9k tok/s │ čas 52:45 │ zbývá ~3:53:27
+
+  [EVAL krok 2000] val_corpus BPC 1,192 (loss 3,219) │ val_velryba BPC 1,512 (loss 3,898)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Chci, abys na mě ukázal prstem. Vzala si mě za hlavu.“
+     Podal jsem jí ruku a řekl: „Chceš mě vidět?“
+     „Ne,“ řekla. „Chci tě vidět.“
+     „Tak proč mě chceš?“ zeptala se.
+     „Já se tak stydím, že chci. Jsi hloupá.“
+     „Jsi hloupá, Achabe.“
+     „Jsi hloupá,“ řekl jsem. „Chci tě vidět.“
+     „Ano,“ řekla. „Chci tě vidět. Zabil jsi nás.“
+     „Chci tě vidět,“ řekl jsem.
+     „Zabil jsi mne?“ řekla. „Nevím, jestli je to pravda, nebo ne.“
+     „Je mi to jedno, protože jsem vdaná.“
+     „Proč? Proč?“
+     „Protože tě nenávidím, a proto tě miluju. Miluji tě!“
+     Podal jsem jí ruku a řekl: „Budu tě milovat!“
+     Adam mě políbil na rty, ale já jsem se bál, že by mohl mít nějaké potíže, a tak jsem rychle odešel.
+     V noci jsem spal a pak jsem viděl, jak v pokoji leží Adamova žena s hlavou položenou na posteli. Když jsem šel spát, Adam viděl, jak se k ní blíží jeho matka. Byl jsem zmatený a rozzlobený, že jsem se chtěl s touto ženou pomstít před svou matkou. Ale když jsem se probudil, uviděl jsem, že je to její otec, a tak jsem byl
+
+  krok  2050/10850 │ loss 3,298 │ lr 9.25e-05 │ 48.2k tok/s │ čas 54:15 │ zbývá ~3:52:55
+  krok  2100/10850 │ loss 3,299 │ lr 9.21e-05 │ 48.0k tok/s │ čas 55:32 │ zbývá ~3:51:25
+  krok  2150/10850 │ loss 3,305 │ lr 9.17e-05 │ 47.9k tok/s │ čas 56:49 │ zbývá ~3:49:55
+  krok  2200/10850 │ loss 3,285 │ lr 9.13e-05 │ 47.9k tok/s │ čas 58:06 │ zbývá ~3:48:27
+  krok  2250/10850 │ loss 3,290 │ lr 9.09e-05 │ 47.9k tok/s │ čas 59:23 │ zbývá ~3:46:59
+  krok  2300/10850 │ loss 3,273 │ lr 9.05e-05 │ 47.9k tok/s │ čas 1:00:40 │ zbývá ~3:45:31
+  krok  2350/10850 │ loss 3,270 │ lr 9.01e-05 │ 48.0k tok/s │ čas 1:01:57 │ zbývá ~3:44:04
+  krok  2400/10850 │ loss 3,275 │ lr 8.97e-05 │ 48.0k tok/s │ čas 1:03:14 │ zbývá ~3:42:37
+  krok  2450/10850 │ loss 3,271 │ lr 8.92e-05 │ 48.0k tok/s │ čas 1:04:30 │ zbývá ~3:41:10
+  krok  2500/10850 │ loss 3,281 │ lr 8.88e-05 │ 47.9k tok/s │ čas 1:05:47 │ zbývá ~3:39:44
+
+  [EVAL krok 2500] val_corpus BPC 1,186 (loss 3,203) │ val_velryba BPC 1,507 (loss 3,884)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Nač to je?“
+     „Nevím.“
+     „Proč jsi mě sem dopravil? Proč?“
+     „Abych tě mohl odvést, pane,“ řekl kapitán. „Nebyla jsem tu sama.“
+     „Je to nablízku.“
+     „Ne. Nemáš žádné příbuzné?“
+     „Nikoho.“
+     „Tak proč ne?“
+     „Protože vím, že to není moje vina. A proč ne?“
+     „Protože mě tady nikdo nebude potřebovat. Aspoň bych si s tebou mohla promluvit.“
+     „A cože?“
+     „To by bylo lepší, když nás hned po tvém odchodu někdo opustí. Vypadá to tak, jako kdyby ses vrátila do svého pokoje.“
+     Kapitán se usmál a řekl:
+     „Já tě také, kapitáne, nechci, aby tvoje slova způsobila, abys byl s námi.“
+     „Jak se jmenujete?“ zeptal se kapitán.
+     „Našli jsme si někoho jiného.“
+     „Proč?“
+     „Abys věděl,“ řekl kapitán, „a kdo je to? Mám ti to říct?“
+     „Ne.“
+     „Tak proč jsi s námi?“
+     „Protože jsi tady sám a já jsem tě potřebuje.“
+     „Tak proč?“
+     „Protože jsem tu sám.“
+     „To je dobře,“ odpověděl kapitán. „Jsem tady jenom pro tebe. Jsi k nám volný.“
+     „Cože?“
+     Kapitán se zasmál a řekl:
+     „Už
+
+  krok  2550/10850 │ loss 3,279 │ lr 8.83e-05 │ 48.2k tok/s │ čas 1:07:17 │ zbývá ~3:39:01
+  krok  2600/10850 │ loss 3,270 │ lr 8.79e-05 │ 48.0k tok/s │ čas 1:08:34 │ zbývá ~3:37:35
+  krok  2650/10850 │ loss 3,287 │ lr 8.74e-05 │ 48.0k tok/s │ čas 1:09:51 │ zbývá ~3:36:09
+  krok  2700/10850 │ loss 3,266 │ lr 8.69e-05 │ 48.0k tok/s │ čas 1:11:08 │ zbývá ~3:34:43
+  krok  2750/10850 │ loss 3,268 │ lr 8.65e-05 │ 48.0k tok/s │ čas 1:12:25 │ zbývá ~3:33:17
+  krok  2800/10850 │ loss 3,265 │ lr 8.60e-05 │ 48.0k tok/s │ čas 1:13:42 │ zbývá ~3:31:52
+  krok  2850/10850 │ loss 3,260 │ lr 8.55e-05 │ 48.0k tok/s │ čas 1:14:58 │ zbývá ~3:30:27
+  krok  2900/10850 │ loss 3,268 │ lr 8.50e-05 │ 48.0k tok/s │ čas 1:16:15 │ zbývá ~3:29:03
+  krok  2950/10850 │ loss 3,281 │ lr 8.45e-05 │ 48.0k tok/s │ čas 1:17:32 │ zbývá ~3:27:38
+  krok  3000/10850 │ loss 3,277 │ lr 8.39e-05 │ 48.0k tok/s │ čas 1:18:49 │ zbývá ~3:26:14
+
+  [EVAL krok 3000] val_corpus BPC 1,182 (loss 3,192) │ val_velryba BPC 1,503 (loss 3,873)  * nejlepší, uloženo
+     Kapitán Achab: "Zabíjení lidí je v současné době jedním z nejdiskutovanějších témat."
+     Masám, které se chtějí zabít, se říká „počítače". Zabijí i sebe. To by nás mohlo vést k tomu, že bychom měli být schopni lépe ovládat své emoce a naše emoce se tak mnohem rychleji vyvinou v naše srdce, než bychom si dokázali představit. Na druhou stranu, pokud to neuděláme, máme za sebou dlouhou cestu.
+     K čemu to bude dobré?
+     Osvojit si určité schopnosti. Začít bojovat proti strachu ze ztráty kontroly nad vlastní hlavou. Zastavit vlastní strach, pokud už jsme ve fázi, kdy nás někdo pronásleduje, což může být třeba strach z nemoci nebo z války. Můžeme se naučit žít s vědomím vlastní síly a schopnosti rozhodovat se, co budeme dělat a co budeme dělat dál. Umět se zastavit v boji s virem, který nám škodí. V tom se cítíme lépe a lépe, a to je to, proč si máme vybrat pro sebe ty nejcennější věci: jít na smrt. Nebát se o sobě, že bychom se cítili špatně. Uvědomit si, že když někomu něco ubližuje, tak se k tomu můžeme postavit jako k něčemu, co můžeme udělat.
+     Osvojit si určité dovednosti. Začít bojovat s virem, který nás ohrožuje, ale zároveň nás nenechává v nejistotě a nejistotě, které by nás mohly připravit o kontrolu nad vlastní hlavou a hlavou nepřítele. U
+
+  krok  3050/10850 │ loss 3,247 │ lr 8.34e-05 │ 48.2k tok/s │ čas 1:20:19 │ zbývá ~3:25:24
+  krok  3100/10850 │ loss 3,257 │ lr 8.29e-05 │ 48.0k tok/s │ čas 1:21:36 │ zbývá ~3:24:00
+  krok  3150/10850 │ loss 3,240 │ lr 8.24e-05 │ 48.0k tok/s │ čas 1:22:53 │ zbývá ~3:22:35
+  krok  3200/10850 │ loss 3,256 │ lr 8.18e-05 │ 48.0k tok/s │ čas 1:24:10 │ zbývá ~3:21:12
+  krok  3250/10850 │ loss 3,257 │ lr 8.13e-05 │ 48.0k tok/s │ čas 1:25:26 │ zbývá ~3:19:48
+  krok  3300/10850 │ loss 3,246 │ lr 8.07e-05 │ 48.0k tok/s │ čas 1:26:43 │ zbývá ~3:18:24
+  krok  3350/10850 │ loss 3,255 │ lr 8.01e-05 │ 48.0k tok/s │ čas 1:28:00 │ zbývá ~3:17:01
+  krok  3400/10850 │ loss 3,266 │ lr 7.96e-05 │ 48.0k tok/s │ čas 1:29:17 │ zbývá ~3:15:38
+  krok  3450/10850 │ loss 3,237 │ lr 7.90e-05 │ 48.0k tok/s │ čas 1:30:34 │ zbývá ~3:14:15
+  krok  3500/10850 │ loss 3,245 │ lr 7.84e-05 │ 48.0k tok/s │ čas 1:31:51 │ zbývá ~3:12:52
+
+  [EVAL krok 3500] val_corpus BPC 1,178 (loss 3,183) │ val_velryba BPC 1,500 (loss 3,865)  * nejlepší, uloženo
+     Kapitán Achab: Atalanta (3–6,5), Albertus-Artemisiades (1–4,5)
+     
+     Germanicus
+     Magnus Artes (8–10,5), Artemis (6–7,5)
+     
+     Sandra (1–5,5), Julia (4–5,5), Sophie (2–4,5), Luisa (5–6,5,5), Claudia (4–5,5,5), Evženie (6–7,5)
+     
+     Richard (2–7,5,5), Willem (4–3,5,5), Maxmilián (4–2,5,5,5)
+     
+     Otakar (6–9,5,5), Jan (11–16,5,5,5), Josef (15–17,5,5,5), Adolf (8–12,5,5,5), Rudolf (13–19,5,5,5,5)
+     
+     Sandra (1–7,5,5,5), Erik (14–13,5,5,5,5), Anna (14–18,5,5,5,5), Ludmila (13–20,5,5,5,5), Eliška (10–31,5,5,5,
+
+  krok  3550/10850 │ loss 3,245 │ lr 7.78e-05 │ 48.2k tok/s │ čas 1:33:21 │ zbývá ~3:11:57
+  krok  3600/10850 │ loss 3,259 │ lr 7.73e-05 │ 48.0k tok/s │ čas 1:34:37 │ zbývá ~3:10:33
+  krok  3650/10850 │ loss 3,246 │ lr 7.67e-05 │ 48.0k tok/s │ čas 1:35:54 │ zbývá ~3:09:11
+  krok  3700/10850 │ loss 3,250 │ lr 7.61e-05 │ 48.0k tok/s │ čas 1:37:11 │ zbývá ~3:07:48
+  krok  3750/10850 │ loss 3,236 │ lr 7.55e-05 │ 48.0k tok/s │ čas 1:38:28 │ zbývá ~3:06:25
+  krok  3800/10850 │ loss 3,235 │ lr 7.48e-05 │ 48.0k tok/s │ čas 1:39:45 │ zbývá ~3:05:03
+  krok  3850/10850 │ loss 3,240 │ lr 7.42e-05 │ 48.0k tok/s │ čas 1:41:01 │ zbývá ~3:03:41
+  krok  3900/10850 │ loss 3,253 │ lr 7.36e-05 │ 48.0k tok/s │ čas 1:42:18 │ zbývá ~3:02:19
+  krok  3950/10850 │ loss 3,241 │ lr 7.30e-05 │ 48.0k tok/s │ čas 1:43:35 │ zbývá ~3:00:57
+  krok  4000/10850 │ loss 3,238 │ lr 7.24e-05 │ 48.0k tok/s │ čas 1:44:52 │ zbývá ~2:59:35
+
+  [EVAL krok 4000] val_corpus BPC 1,175 (loss 3,173) │ val_velryba BPC 1,494 (loss 3,851)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Chci, aby se tě na něco zeptali!“
+     „Slíbili jsme, že se budeme moci vrátit.“
+     „To je tvůj názor?“
+     „Ne. Myslíš si, že to byla chyba, že jsem se s nimi setkal? Tak je to! Nepřišel jsi k nám proto, abys se za mě styděl?“
+     „Ano, to chápu, proč ne.“
+     „Dobře. Ale proč by se tě někdo měl stydět za to, žes mě poznal?“
+     „Nevím, jestli bych si dokázal představit, co tím myslíš.“
+     „A co bys tedy měl chtít?“
+     „Neměl bys mi to říkat, protože jsem se tě nikdy nezeptal a nevěděl jsem, jak se máš zachovat.“
+     „Už jsi o tom někdy slyšel?“
+     „Ne, ale slyšel, že bych na to měl myslet.“
+     „Proč jsi to neřekl? Co jsi chtěl vědět?“
+     „Udělali jsme si průzkum, jestli jsou lidé v různých částech světa různí.“
+     „To je pravda, ale já bych to nebyl řekl!“
+     „Ano. Tak proč jsi mi to řekl?“
+     „Protože by mi bylo trapné být na stejné lodi jako ty, protože by mi bylo trapné mluvit s jiným člověkem než s tebou.“
+     „To je pravda,“ odpověděl Achab. „Ale co když ti lidé chtějí něco říct? Chceš se nechat zapudit a zůstat sám?“
+     „Ne, jenom
+
+  krok  4050/10850 │ loss 3,225 │ lr 7.17e-05 │ 48.2k tok/s │ čas 1:46:22 │ zbývá ~2:58:36
+  krok  4100/10850 │ loss 3,227 │ lr 7.11e-05 │ 48.0k tok/s │ čas 1:47:39 │ zbývá ~2:57:14
+  krok  4150/10850 │ loss 3,257 │ lr 7.04e-05 │ 48.0k tok/s │ čas 1:48:56 │ zbývá ~2:55:52
+  krok  4200/10850 │ loss 3,236 │ lr 6.98e-05 │ 48.0k tok/s │ čas 1:50:13 │ zbývá ~2:54:30
+  krok  4250/10850 │ loss 3,218 │ lr 6.92e-05 │ 48.0k tok/s │ čas 1:51:30 │ zbývá ~2:53:09
+  krok  4300/10850 │ loss 3,231 │ lr 6.85e-05 │ 48.0k tok/s │ čas 1:52:46 │ zbývá ~2:51:47
+  krok  4350/10850 │ loss 3,230 │ lr 6.78e-05 │ 48.0k tok/s │ čas 1:54:03 │ zbývá ~2:50:25
+  krok  4400/10850 │ loss 3,225 │ lr 6.72e-05 │ 48.0k tok/s │ čas 1:55:20 │ zbývá ~2:49:04
+  krok  4450/10850 │ loss 3,227 │ lr 6.65e-05 │ 48.0k tok/s │ čas 1:56:37 │ zbývá ~2:47:43
+  krok  4500/10850 │ loss 3,239 │ lr 6.59e-05 │ 48.0k tok/s │ čas 1:57:54 │ zbývá ~2:46:22
+
+  [EVAL krok 4500] val_corpus BPC 1,172 (loss 3,164) │ val_velryba BPC 1,491 (loss 3,842)  * nejlepší, uloženo
+     Kapitán Achab: Aha!
+     A Chadžimba je mrtvý.
+     A Chadžimba není mrtvý?
+     No, není to tak úplně.
+     Vy jste Chadžimba?
+     Ano, jsem.
+     Je to tak?
+     Ne.
+     Tak to je, ne?
+     Ale, Chadžimba se vrátil!
+     Tak to je!
+     Co to bylo za nápad, kapitáne?
+     Napadlo vás, že jste to vy a já?
+     To jste mě opravdu nasrali.
+     Zabil jste nás.
+     Ztratili jsme se.
+     A co vy?
+     Cože?
+     Kapitán Achab...
+     Proč?
+     Kdo jsi?
+     A kdo jsi?
+     A co vy?
+     Já?
+     Jste na mé straně.
+     Tak je to správné.
+     Kde je ta dáma?
+     Ta dáma!
+     Je to tak?
+     Pal!
+     Pojďte dál, pane Chadžimbe.
+     Ale my jsme se tu ocitli na místě činu.
+     Slečna Chadžimba je mrtvá, ale já jsem ji našel.
+     Takže jste tam byla?
+     Ano, ano.
+     Ale já jsem tady nebyl.
+     Ne.
+     Vy to chcete vědět?
+     No, proč ne?
+     V tom případě jste tam nebyla.
+     Víte, jak se jmenuji.
+     A to je Chadžimba, pane Chadžimbe.
+     Jste v pořádku
+
+  krok  4550/10850 │ loss 3,228 │ lr 6.52e-05 │ 48.2k tok/s │ čas 1:59:24 │ zbývá ~2:45:20
+  krok  4600/10850 │ loss 3,209 │ lr 6.45e-05 │ 48.0k tok/s │ čas 2:00:41 │ zbývá ~2:43:58
+  krok  4650/10850 │ loss 3,230 │ lr 6.39e-05 │ 48.0k tok/s │ čas 2:01:58 │ zbývá ~2:42:37
+  krok  4700/10850 │ loss 3,208 │ lr 6.32e-05 │ 48.0k tok/s │ čas 2:03:15 │ zbývá ~2:41:16
+  krok  4750/10850 │ loss 3,212 │ lr 6.25e-05 │ 48.0k tok/s │ čas 2:04:31 │ zbývá ~2:39:55
+  krok  4800/10850 │ loss 3,227 │ lr 6.18e-05 │ 48.0k tok/s │ čas 2:05:48 │ zbývá ~2:38:34
+  krok  4850/10850 │ loss 3,209 │ lr 6.11e-05 │ 48.0k tok/s │ čas 2:07:05 │ zbývá ~2:37:13
+  krok  4900/10850 │ loss 3,219 │ lr 6.05e-05 │ 48.0k tok/s │ čas 2:08:22 │ zbývá ~2:35:52
+  krok  4950/10850 │ loss 3,213 │ lr 5.98e-05 │ 48.0k tok/s │ čas 2:09:39 │ zbývá ~2:34:32
+  krok  5000/10850 │ loss 3,216 │ lr 5.91e-05 │ 48.0k tok/s │ čas 2:10:55 │ zbývá ~2:33:11
+
+  [EVAL krok 5000] val_corpus BPC 1,168 (loss 3,154) │ val_velryba BPC 1,488 (loss 3,835)  * nejlepší, uloženo
+     Kapitán Achab: Ahoj,
+     pozdrav tě Bůh.
+     (Pozn. překl.)
+     
+     12
+     Na moři se objevila postava z filmu
+     Upíří deníky
+     Motto: „Když jsem byl malý, byl jsem přece taky chlap.“
+     (Pozn. překl.)
+     
+     13
+     Postava se zvedla od okna a zahlédla postavu z filmové pohádky. Na její tváři bylo vidět, že ji zná celý svět a je zcela fascinována tím, co viděla. Byla však natolik zaujata svou postavou, že jí bylo zřejmé, že si toho není vědoma.
+     „Je mi líto, paní,“ odpověděl Achab. „V té knize je všechno, co jsem viděl nebo slyšel, ale nic jsem neviděl nebo neslyšel. Jsem jen člověk, který cítí, že něco je, že něco je, a tím, že se na tom všem podílím, tak to vidím, jak se to dá poznat.“
+     Achab se zastavil a chvíli přemýšlel. Pak si uvědomil, že by mohl být hrdinou této knihy, a pokusil se jej přesvědčit, aby byl lepší, a řekl:
+     „Ano, je to v podstatě dobrá kniha, Achabe!“
+     Na okamžik přestal být Achabem ohrožen, protože nevěděl, že to, co mu Achab vyprávěl, bylo jeho vlastní, a Achab měl dojem, že mu Achab rozumí, a proto ho přerušil:
+     „Co je?“
+     „Nic, jen jsem vám říkal, že
+
+  krok  5050/10850 │ loss 3,209 │ lr 5.84e-05 │ 48.2k tok/s │ čas 2:12:26 │ zbývá ~2:32:06
+  krok  5100/10850 │ loss 3,211 │ lr 5.77e-05 │ 48.0k tok/s │ čas 2:13:43 │ zbývá ~2:30:46
+  krok  5150/10850 │ loss 3,219 │ lr 5.70e-05 │ 48.0k tok/s │ čas 2:15:00 │ zbývá ~2:29:25
+  krok  5200/10850 │ loss 3,214 │ lr 5.63e-05 │ 47.9k tok/s │ čas 2:16:17 │ zbývá ~2:28:04
+  krok  5250/10850 │ loss 3,219 │ lr 5.56e-05 │ 48.0k tok/s │ čas 2:17:34 │ zbývá ~2:26:44
+  krok  5300/10850 │ loss 3,214 │ lr 5.49e-05 │ 48.0k tok/s │ čas 2:18:50 │ zbývá ~2:25:23
+  krok  5350/10850 │ loss 3,205 │ lr 5.42e-05 │ 48.0k tok/s │ čas 2:20:07 │ zbývá ~2:24:03
+  krok  5400/10850 │ loss 3,198 │ lr 5.36e-05 │ 48.0k tok/s │ čas 2:21:24 │ zbývá ~2:22:43
+  krok  5450/10850 │ loss 3,205 │ lr 5.29e-05 │ 48.0k tok/s │ čas 2:22:41 │ zbývá ~2:21:22
+  krok  5500/10850 │ loss 3,211 │ lr 5.22e-05 │ 48.0k tok/s │ čas 2:23:58 │ zbývá ~2:20:02
+
+  [EVAL krok 5500] val_corpus BPC 1,165 (loss 3,147) │ val_velryba BPC 1,486 (loss 3,830)  * nejlepší, uloženo
+     Kapitán Achab: "Evelyn má v sobě všechno.
+     Doktor se vrací z nemocnice.
+     Doktor se probere a povídá: "To je on."
+     "Kdo je to?"
+     "Evelyn.
+     Je to jeho vlastní sestra.
+     Jmenuje se Evelyn.
+     Tohle jméno znám už dlouho.
+     Taková pěkná holka.
+     Ok, tak o co jde?
+     Zavolej jí.
+     Ne.
+     Přijdu si pro tebe.
+     Řekni, žes tu nebyl.
+     To je můj kámoš.
+     Jak to víš?
+     Byl jsi u tý sestry.
+     Cože?
+     A co ty?
+     Jsem tvůj kámoš.
+     Je to v pořádku.
+     Já jsem tvůj kámoš.
+     Já tě miluji, kámo.
+     Já tě mám rád.
+     Tobě to není fuk.
+     Pěknej pocit.
+     
+     
+     Miluju tě.
+     Ty a já jsme tady!
+     Díky za svezení.
+     Dobře.
+     Jdeme na večeři.
+     Co se děje?
+     Nemůžu!
+     S kým?
+     Se mnou?
+     Do prdele s tebou.
+     S tím hajzlem.
+     Už to víckrát neudělám.
+     Poslouchej mě.
+     Tohle je tvůj kámoš.
+     Ok, dobře.
+     Je to tu?
+     A kdo jste vy?
+     Jsem Evelyn Evelyn
+
+  krok  5550/10850 │ loss 3,215 │ lr 5.15e-05 │ 48.2k tok/s │ čas 2:25:28 │ zbývá ~2:18:55
+  krok  5600/10850 │ loss 3,215 │ lr 5.08e-05 │ 48.0k tok/s │ čas 2:26:45 │ zbývá ~2:17:35
+  krok  5650/10850 │ loss 3,206 │ lr 5.01e-05 │ 48.0k tok/s │ čas 2:28:02 │ zbývá ~2:16:14
+  krok  5700/10850 │ loss 3,214 │ lr 4.94e-05 │ 48.0k tok/s │ čas 2:29:18 │ zbývá ~2:14:54
+  krok  5750/10850 │ loss 3,202 │ lr 4.87e-05 │ 48.0k tok/s │ čas 2:30:35 │ zbývá ~2:13:34
+  krok  5800/10850 │ loss 3,198 │ lr 4.80e-05 │ 48.0k tok/s │ čas 2:31:52 │ zbývá ~2:12:14
+  krok  5850/10850 │ loss 3,208 │ lr 4.73e-05 │ 48.0k tok/s │ čas 2:33:09 │ zbývá ~2:10:54
+  krok  5900/10850 │ loss 3,201 │ lr 4.66e-05 │ 48.0k tok/s │ čas 2:34:26 │ zbývá ~2:09:34
+  krok  5950/10850 │ loss 3,204 │ lr 4.59e-05 │ 48.0k tok/s │ čas 2:35:42 │ zbývá ~2:08:14
+  krok  6000/10850 │ loss 3,193 │ lr 4.53e-05 │ 48.0k tok/s │ čas 2:36:59 │ zbývá ~2:06:54
+
+  [EVAL krok 6000] val_corpus BPC 1,163 (loss 3,140) │ val_velryba BPC 1,482 (loss 3,821)  * nejlepší, uloženo
+     Kapitán Achab: A.D. (3–6,5), W.A. Moor: The Raven, a.s., W.C.B.C.: Runcliff's Suitcare & Suite, W.C.B.C.: Press and Conservation of the New York Times, C.A.F., W.A.B.C., C.A.P., & D.K.P.
+     
+     „Originální název: W.A. Moor's Adventures of Earth“
+     
+     Autor: Mgr. Hana Mrázková, Ph.D.
+     NÁZEV: Základy společenských věd
+     
+     Jazyk: Čeština
+     ZŠ: 1. stupeň ZŠ
+     
+     Výchovné a vzdělávací strategie, které využívají komunikativní dovednosti, jako klíčové kompetence:
+     
+     Kompetence k učení
+     
+     - žák se orientuje v textech a názorech významných osobností,
+     - dokáže prezentovat své názory,
+     - využívá různé formy práce (pracovní listy),
+     - dokáže obhájit své názory a postoje před spolužáky i před učitelem,
+     - dokáže obhájit svou práci před spolužákem i spolužáky,
+     - učí se samostatně vyhledávat potřebné informace,
+     - učí se kriticky zhodnotit svoji práci i práci svých spolužáků i učitele,
+     - učí se hodnotit svoji práci i práci ostatních,
+     - získává sebedůvěru a umí hodnotit druhé,
+     - vede žáky
+
+  krok  6050/10850 │ loss 3,196 │ lr 4.46e-05 │ 48.2k tok/s │ čas 2:38:30 │ zbývá ~2:05:45
+  krok  6100/10850 │ loss 3,198 │ lr 4.39e-05 │ 48.0k tok/s │ čas 2:39:46 │ zbývá ~2:04:25
+  krok  6150/10850 │ loss 3,198 │ lr 4.32e-05 │ 48.0k tok/s │ čas 2:41:03 │ zbývá ~2:03:05
+  krok  6200/10850 │ loss 3,197 │ lr 4.25e-05 │ 48.0k tok/s │ čas 2:42:20 │ zbývá ~2:01:45
+  krok  6250/10850 │ loss 3,201 │ lr 4.18e-05 │ 48.0k tok/s │ čas 2:43:37 │ zbývá ~2:00:25
+  krok  6300/10850 │ loss 3,180 │ lr 4.12e-05 │ 48.0k tok/s │ čas 2:44:53 │ zbývá ~1:59:05
+  krok  6350/10850 │ loss 3,201 │ lr 4.05e-05 │ 47.9k tok/s │ čas 2:46:10 │ zbývá ~1:57:46
+  krok  6400/10850 │ loss 3,178 │ lr 3.98e-05 │ 48.0k tok/s │ čas 2:47:27 │ zbývá ~1:56:26
+  krok  6450/10850 │ loss 3,185 │ lr 3.92e-05 │ 48.0k tok/s │ čas 2:48:44 │ zbývá ~1:55:06
+  krok  6500/10850 │ loss 3,183 │ lr 3.85e-05 │ 48.0k tok/s │ čas 2:50:01 │ zbývá ~1:53:47
+
+  [EVAL krok 6500] val_corpus BPC 1,160 (loss 3,133) │ val_velryba BPC 1,479 (loss 3,813)  * nejlepší, uloženo
+     Kapitán Achab.
+     Ty jsi ta nejchytřejší, kterou jsem kdy viděl.
+     Na mě to neplatí.
+     Cože?
+     !
+     Nemluvím o mě.
+     Můžu se na tebe spolehnout.
+     Jak ti mám věřit, že tě miluju?
+     !
+     Miluje tě!
+     Kdo jsi?
+     Jsi v pořádku?
+     Jsem v pořádku.
+     Jsem v pořádku, ty jsi v pohodě, zlato.
+     Nedělej to!
+     Chci tě.
+     Chci tě.
+     To je dobře.
+     Vypadáš skvěle, Johne.
+     Zasloužíš si odpočinek.
+     A ty, prosím...
+     Vstaň.
+     Tvůj přítel je v pořádku.
+     Ne, můj Bože.
+     Je to tvůj přítel.
+     Víš co tím myslím?
+     Že jsi ho našla.
+     Omlouvám se, ale...
+     Jak bych mohl zapomenout na svého přítele?
+     Myslím, že mi nerozumíš.
+     Řekni mu, že jsem tu ještě.
+     Já ti nevěřím, Johne.
+     Nikdy jsem o něm neslyšel.
+     Říkals, žes o něj měla strach.
+     Neměla jsem tě za blázna.
+     Tak se mě zeptej.
+     Proč mi nevěříš?
+     Protože mě to mrzí.
+     Nelíbí se mi to.
+     To je v pořádku.
+     Co se stalo?
+     Vypadáš jak nějaký šílenec.
+     Cože?
+     Ty jsi šílenec!
+     Styď
+
+  krok  6550/10850 │ loss 3,177 │ lr 3.78e-05 │ 48.2k tok/s │ čas 2:51:31 │ zbývá ~1:52:36
+  krok  6600/10850 │ loss 3,198 │ lr 3.72e-05 │ 48.0k tok/s │ čas 2:52:48 │ zbývá ~1:51:16
+  krok  6650/10850 │ loss 3,193 │ lr 3.65e-05 │ 48.0k tok/s │ čas 2:54:05 │ zbývá ~1:49:57
+  krok  6700/10850 │ loss 3,177 │ lr 3.59e-05 │ 48.0k tok/s │ čas 2:55:21 │ zbývá ~1:48:37
+  krok  6750/10850 │ loss 3,183 │ lr 3.52e-05 │ 48.0k tok/s │ čas 2:56:38 │ zbývá ~1:47:17
+  krok  6800/10850 │ loss 3,202 │ lr 3.46e-05 │ 48.0k tok/s │ čas 2:57:55 │ zbývá ~1:45:58
+  krok  6850/10850 │ loss 3,179 │ lr 3.39e-05 │ 48.0k tok/s │ čas 2:59:12 │ zbývá ~1:44:38
+  krok  6900/10850 │ loss 3,189 │ lr 3.33e-05 │ 48.0k tok/s │ čas 3:00:29 │ zbývá ~1:43:19
+  krok  6950/10850 │ loss 3,180 │ lr 3.27e-05 │ 48.0k tok/s │ čas 3:01:45 │ zbývá ~1:42:00
+  krok  7000/10850 │ loss 3,181 │ lr 3.20e-05 │ 47.9k tok/s │ čas 3:03:02 │ zbývá ~1:40:40
+
+  [EVAL krok 7000] val_corpus BPC 1,157 (loss 3,126) │ val_velryba BPC 1,477 (loss 3,807)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Na co čekáš?“
+     Podal mu ruku a jeho hlas zněl smutně.
+     Vytáhl z kapsy kapesník, do kterého si nalil vodu.
+     „Tak co chceš?“ zeptal se námořník.
+     „Já se tady učím, ale chci se jen podívat na to, jestli tě tu někde neviděli.“
+     „Jakou cestu máš na mysli?“
+     „Zjistil jsem to cestou a teď si přeju, abys mi pomohl.“
+     „Máš strach?“
+     „Jsem moc rád, že se tu s tebou mohu setkat. Já sám nemám takovou povahu, aby mi někdo pomohl.“
+     „To je dobře. Mám strach.“
+     „Dobře. Tady v té věži se bude krásně žít. Uslyší nás tam na chvíli, když jsme byli pryč.“
+     Kapitán na něj udiveně pohlédl. „Co to povídáš? Já ti chci pomoci!“
+     „Rád bych věděl, co chce ta loď. Jestli chceš, můžu se jen podívat, jestli je někde poblíž.“
+     „Dobrá, tak se na to podíváme.“
+     „Tak co chceš?“
+     „Jdu za kapitánem. Má být u mě a já mu řeknu, kde jsi. To ho ale určitě nezastavíš.“
+     „A já budu hlídat jeho,“ odpověděl námořník.
+     Kapitán se obrátil ke svému společníkovi a řekl: „Opatruj se a dávej pozor, ať se nedostane do
+
+  krok  7050/10850 │ loss 3,161 │ lr 3.14e-05 │ 48.2k tok/s │ čas 3:04:33 │ zbývá ~1:39:29
+  krok  7100/10850 │ loss 3,176 │ lr 3.08e-05 │ 48.0k tok/s │ čas 3:05:50 │ zbývá ~1:38:09
+  krok  7150/10850 │ loss 3,191 │ lr 3.02e-05 │ 48.0k tok/s │ čas 3:07:07 │ zbývá ~1:36:50
+  krok  7200/10850 │ loss 3,169 │ lr 2.96e-05 │ 48.0k tok/s │ čas 3:08:23 │ zbývá ~1:35:30
+  krok  7250/10850 │ loss 3,168 │ lr 2.90e-05 │ 48.0k tok/s │ čas 3:09:40 │ zbývá ~1:34:11
+  krok  7300/10850 │ loss 3,180 │ lr 2.84e-05 │ 48.0k tok/s │ čas 3:10:57 │ zbývá ~1:32:52
+  krok  7350/10850 │ loss 3,181 │ lr 2.78e-05 │ 48.0k tok/s │ čas 3:12:14 │ zbývá ~1:31:32
+  krok  7400/10850 │ loss 3,168 │ lr 2.72e-05 │ 48.0k tok/s │ čas 3:13:31 │ zbývá ~1:30:13
+  krok  7450/10850 │ loss 3,181 │ lr 2.66e-05 │ 48.0k tok/s │ čas 3:14:47 │ zbývá ~1:28:54
+  krok  7500/10850 │ loss 3,177 │ lr 2.60e-05 │ 48.0k tok/s │ čas 3:16:04 │ zbývá ~1:27:35
+
+  [EVAL krok 7500] val_corpus BPC 1,155 (loss 3,120) │ val_velryba BPC 1,475 (loss 3,801)  * nejlepší, uloženo
+     Kapitán Achab.
+     Ty jsi ta poslední věc, co na světě je?
+     Ten se může ztratit v oceánu.
+     Cože?
+     !
+     Nemůžu věřit svým očím.
+     Mrzí mě to.
+     To není moje vina!
+     Nepřibližuj se!
+     Jdeme dál!
+     K zemi!
+     Dostaň ho.
+     Pohni!
+     Zastřel ho!
+     Ok, jdeme!
+     Na kolena!
+     Na kolena!
+     Kryj mě!
+     Dělej, ať se mi krev nevlije do těla!
+     Do toho!
+     Vydrž!
+     Rychle!
+     Neboj se!
+     Mám dost!
+     Dělejte!
+     Tak pojď, kryjte se!
+     Vstávej!
+     Zkurvysyn!
+     Vstávejte!
+     No tak!
+     Pusť ji!
+     Zatraceně!
+     Tati!
+     Cos udělal?
+     A co jsi udělal ty?
+     Neprovokuj ji.
+     Ale je mrtvá!
+     Málem jsem to tu rozmetala.
+     Netušíš, kde je?
+     Táta je pryč.
+     Pojď sem!
+     Jdeme!
+     Najdi je.
+     Já jdu!
+     Už mě nikdy neopustím.
+     Tvůj bratr byl zabit.
+     To jsi teda našel!
+     Tohle je moje poslední šance.
+     Jsi můj otec.
+     Tvoje první naděje se naplnila.
+     Já tě mám rád.
+     Jsem tvůj syn!
+     
+
+  krok  7550/10850 │ loss 3,193 │ lr 2.54e-05 │ 48.2k tok/s │ čas 3:17:35 │ zbývá ~1:26:21
+  krok  7600/10850 │ loss 3,182 │ lr 2.49e-05 │ 48.1k tok/s │ čas 3:18:51 │ zbývá ~1:25:02
+  krok  7650/10850 │ loss 3,183 │ lr 2.43e-05 │ 48.0k tok/s │ čas 3:20:08 │ zbývá ~1:23:43
+  krok  7700/10850 │ loss 3,175 │ lr 2.38e-05 │ 48.0k tok/s │ čas 3:21:25 │ zbývá ~1:22:24
+  krok  7750/10850 │ loss 3,177 │ lr 2.32e-05 │ 48.0k tok/s │ čas 3:22:41 │ zbývá ~1:21:05
+  krok  7800/10850 │ loss 3,167 │ lr 2.27e-05 │ 48.0k tok/s │ čas 3:23:58 │ zbývá ~1:19:45
+  krok  7850/10850 │ loss 3,178 │ lr 2.21e-05 │ 48.0k tok/s │ čas 3:25:15 │ zbývá ~1:18:26
+  krok  7900/10850 │ loss 3,150 │ lr 2.16e-05 │ 48.0k tok/s │ čas 3:26:32 │ zbývá ~1:17:07
+  krok  7950/10850 │ loss 3,157 │ lr 2.11e-05 │ 48.0k tok/s │ čas 3:27:49 │ zbývá ~1:15:48
+  krok  8000/10850 │ loss 3,171 │ lr 2.06e-05 │ 48.0k tok/s │ čas 3:29:05 │ zbývá ~1:14:29
+
+  [EVAL krok 8000] val_corpus BPC 1,153 (loss 3,114) │ val_velryba BPC 1,472 (loss 3,793)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jak se jmenuje ten chlapík?“ zeptal se kapitán. „Samá voda, a kdo ví, třeba to byl jen žert. A jak se jmenuju, tak mi to jméno řekneš ty?“
+     „Já,“ řekl kapitán. „A to je dobře. To je dobré. Osmnáct let. Tak co máš za lubem, když jsi tady? Ty jsi ten chlap, co mě tu nechal, aby mě dostal domů? Já nevím.“
+     „Tak pojď.“
+     Vzal ho za ruku a vedl k východu.
+     Ztratil vědomí. Zahlédl dva muže, kteří vstali a začali se přehrabovat po celém domě. Neviděl jsem jejich tváře, ale viděl jsem je na všech místech, kam se podívali. Byli to dva muži, kteří na sebe významně a dlouze hleděli. Měl jsem dojem, že jsou oba velcí, jak na nich záleží.
+     „Já ti dám jenom tohle,“ řekl kapitán. „Ale co já? To by mě ani ve snu nenapadlo.“
+     Otočil se k nim. Napadlo mne, jestli jsou to lidé z jiné planety. Nebo že to není jenom tak, a proto se mě zeptají.
+     „Samá voda,“ řekl kapitán. „To bys musel být ty.“
+     „A já taky ne. Já vím, že se jmenuju Samir. To je jméno, které bych si přál. Co bych si přál?“
+     „Mýlíš se,“ řekl
+
+  krok  8050/10850 │ loss 3,185 │ lr 2.00e-05 │ 48.2k tok/s │ čas 3:30:36 │ zbývá ~1:13:15
+  krok  8100/10850 │ loss 3,166 │ lr 1.95e-05 │ 48.1k tok/s │ čas 3:31:53 │ zbývá ~1:11:56
+  krok  8150/10850 │ loss 3,161 │ lr 1.90e-05 │ 48.0k tok/s │ čas 3:33:10 │ zbývá ~1:10:37
+  krok  8200/10850 │ loss 3,172 │ lr 1.86e-05 │ 48.0k tok/s │ čas 3:34:26 │ zbývá ~1:09:18
+  krok  8250/10850 │ loss 3,161 │ lr 1.81e-05 │ 48.0k tok/s │ čas 3:35:43 │ zbývá ~1:07:59
+  krok  8300/10850 │ loss 3,161 │ lr 1.76e-05 │ 48.0k tok/s │ čas 3:37:00 │ zbývá ~1:06:40
+  krok  8350/10850 │ loss 3,157 │ lr 1.71e-05 │ 48.0k tok/s │ čas 3:38:17 │ zbývá ~1:05:21
+  krok  8400/10850 │ loss 3,172 │ lr 1.67e-05 │ 48.0k tok/s │ čas 3:39:33 │ zbývá ~1:04:02
+  krok  8450/10850 │ loss 3,172 │ lr 1.62e-05 │ 48.0k tok/s │ čas 3:40:50 │ zbývá ~1:02:43
+  krok  8500/10850 │ loss 3,163 │ lr 1.58e-05 │ 48.0k tok/s │ čas 3:42:07 │ zbývá ~1:01:25
+
+  [EVAL krok 8500] val_corpus BPC 1,151 (loss 3,110) │ val_velryba BPC 1,470 (loss 3,789)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Napij se vody, ať si odpočineš.“
+     „Jen do toho! Do všeho narazím! Vemte si to, pane,“ řekla Doriana. „Pojďte mi pomoct.“
+     Kapitán se usmál.
+     „Do prdele!“ zaúpěl kapitán. „Je to tady!“
+     Loď vyplula na širé moře a objevila se nad vodami.
+     Pár minut po startu se ozvalo křičení.
+     Za lodí stál pilot s kormidlem a kapitán se k němu otočil zády. Kapitán kývl a důstojník šel se svým kapitánem za nimi.
+     „Hej, hej!“ křikl kapitán.
+     „Neboj se, pane, jen mě pusť.“
+     „Já tě neslyším, pane kapitáne! Já tě neslyším!“
+     „K čertu s tím! Neslyšíš nás?“
+     „Neslyším! Neslyšíte nás!“
+     Kapitán se otočil a vystoupil z lodi.
+     „Sedněte si tamhle na palubu a pořádně se navečeřte.“
+     „S kým to mluvíš? S člověkem, který mě před chvílí napadl, a s kým?“
+     „Se mnou. To je on!“
+     „Se mnou?“
+     „To je on,“ opakoval kapitán. „Jsem mu za to vděčný, že jsem ho nechal klesnout. Co je ti? Jak to vypadá?“
+     „Nic moc.“
+
+  krok  8550/10850 │ loss 3,165 │ lr 1.53e-05 │ 48.2k tok/s │ čas 3:43:37 │ zbývá ~1:00:09
+  krok  8600/10850 │ loss 3,162 │ lr 1.49e-05 │ 47.9k tok/s │ čas 3:44:54 │ zbývá ~58:51
+  krok  8650/10850 │ loss 3,154 │ lr 1.45e-05 │ 48.0k tok/s │ čas 3:46:11 │ zbývá ~57:32
+  krok  8700/10850 │ loss 3,142 │ lr 1.41e-05 │ 48.0k tok/s │ čas 3:47:28 │ zbývá ~56:13
+  krok  8750/10850 │ loss 3,157 │ lr 1.37e-05 │ 48.0k tok/s │ čas 3:48:45 │ zbývá ~54:54
+  krok  8800/10850 │ loss 3,167 │ lr 1.33e-05 │ 48.0k tok/s │ čas 3:50:01 │ zbývá ~53:35
+  krok  8850/10850 │ loss 3,170 │ lr 1.29e-05 │ 48.0k tok/s │ čas 3:51:18 │ zbývá ~52:16
+  krok  8900/10850 │ loss 3,155 │ lr 1.25e-05 │ 48.0k tok/s │ čas 3:52:35 │ zbývá ~50:58
+  krok  8950/10850 │ loss 3,160 │ lr 1.21e-05 │ 48.0k tok/s │ čas 3:53:52 │ zbývá ~49:39
+  krok  9000/10850 │ loss 3,164 │ lr 1.18e-05 │ 48.0k tok/s │ čas 3:55:09 │ zbývá ~48:20
+
+  [EVAL krok 9000] val_corpus BPC 1,150 (loss 3,106) │ val_velryba BPC 1,470 (loss 3,788)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Napij se vody, ať si odpočineš.“
+     „Jsem unavený. Jsem celý z vody, na mé tělo i duši to jde jako po másle,“ odpověděl kapitán.
+     „Tak dobrá, a napijme se vody. Osm hodin spánku. Pojď za mnou.“
+     „Neboj se, pane, nic se ti nestane,“ řekl kapitán a vyslechl jeho vyprávění. V tu chvíli se loďky přiblížily k pobřeží a začaly se přibližovat k ostrovu.
+     „Povedeš mě?“ řekl kapitán.
+     Kapitán se otočil a spatřil na obzoru dva obrovské ostrovy. Byly to ostrovy Nil a Rohan, které byly pod vodou. Na jednom ze ostrovů byl malý dům, který měl dvě patra. Polední vítr a déšť mu donesl na střechu velkou hromadu odpadků. Kapitán s kapitánem se rozhodli, že ho nechají jít a že půjdou za sebou.
+     Za chvíli si byli jistí, že se do Rohanu dostane. Prohlédli si obydlí, ale nic nenašli. Kapitán řekl:
+     „Vypadá to, že tady máte nějaké poklady.“
+     „Ale ne, pane, já jsem přece tady!“ řekl kapitán. „Půjdeme za mnou?“
+     „No tak pojďme,“ řekl námořník. A když se vrátili na loďku, objevil se před nimi starý dům a velký stůl pokrytý bílým papírem.
+     Když tam dorazili, uviděli, že jsou
+
+  krok  9050/10850 │ loss 3,157 │ lr 1.14e-05 │ 48.2k tok/s │ čas 3:56:39 │ zbývá ~47:04
+  krok  9100/10850 │ loss 3,154 │ lr 1.11e-05 │ 48.0k tok/s │ čas 3:57:55 │ zbývá ~45:45
+  krok  9150/10850 │ loss 3,155 │ lr 1.07e-05 │ 48.0k tok/s │ čas 3:59:12 │ zbývá ~44:26
+  krok  9200/10850 │ loss 3,153 │ lr 1.04e-05 │ 48.0k tok/s │ čas 4:00:29 │ zbývá ~43:08
+  krok  9250/10850 │ loss 3,164 │ lr 1.01e-05 │ 48.0k tok/s │ čas 4:01:46 │ zbývá ~41:49
+  krok  9300/10850 │ loss 3,154 │ lr 9.80e-06 │ 48.0k tok/s │ čas 4:03:02 │ zbývá ~40:30
+  krok  9350/10850 │ loss 3,165 │ lr 9.50e-06 │ 48.0k tok/s │ čas 4:04:19 │ zbývá ~39:12
+  krok  9400/10850 │ loss 3,168 │ lr 9.21e-06 │ 48.0k tok/s │ čas 4:05:36 │ zbývá ~37:53
+  krok  9450/10850 │ loss 3,154 │ lr 8.93e-06 │ 48.0k tok/s │ čas 4:06:53 │ zbývá ~36:34
+  krok  9500/10850 │ loss 3,158 │ lr 8.65e-06 │ 48.0k tok/s │ čas 4:08:09 │ zbývá ~35:16
+
+  [EVAL krok 9500] val_corpus BPC 1,149 (loss 3,104) │ val_velryba BPC 1,469 (loss 3,787)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Napij se vody, ať si odpočineš.“
+     „Jsem unavený,“ odpověděl kapitán a s úlevou se podíval na vodu, která mu byla odňata.
+     „Tak je to správně,“ řekl námořník a přistrčil láhev k ústům.
+     Uběhlo několik měsíců, co posádka lodi plula po moři, aniž by byla nějak porušila své závazky vůči plavidlům. Bylo to poprvé, kdy si posádka stěžovala na svou slabost. Kapitán měl pocit, že by se všichni měli naučit snášet se sebou i s námořníky navzájem. Ale když loď nabrala směr, kapitán se smiřoval se vším, co se stalo s jeho lidmi a lodní posádkou, a snažil se s nimi komunikovat co nejlépe. Když loď plula pomalu a zřetelně, vynořilo se ze tmy na obzoru slunce. Kapitán s důstojníkem se už vrátili, ale ještě před chvílí bylo všechno jasné a čisté.
+     „Tady je!“ řekl kapitán, jako by mluvil do větru. „Pojďte sem!“
+     Vzal kormidlo a nabral vodu do dlaní, aby ji držel na místě, až bude kormidelník při práci. Kapitán se posadil ke své lodi. „Už to víckrát neudělám,“ řekl. „A přece jsem tu zůstal. Pro vás to bylo těžké.“
+     „Proč jsi mi neřekl, že tu zůstanu?“ zeptal se důstojník.
+     „To znamená, že tu zůstanete.“
+
+  krok  9550/10850 │ loss 3,156 │ lr 8.39e-06 │ 48.2k tok/s │ čas 4:09:39 │ zbývá ~33:59
+  krok  9600/10850 │ loss 3,158 │ lr 8.14e-06 │ 48.1k tok/s │ čas 4:10:56 │ zbývá ~32:40
+  krok  9650/10850 │ loss 3,138 │ lr 7.90e-06 │ 48.0k tok/s │ čas 4:12:13 │ zbývá ~31:22
+  krok  9700/10850 │ loss 3,162 │ lr 7.66e-06 │ 48.0k tok/s │ čas 4:13:30 │ zbývá ~30:03
+  krok  9750/10850 │ loss 3,169 │ lr 7.44e-06 │ 48.0k tok/s │ čas 4:14:46 │ zbývá ~28:45
+  krok  9800/10850 │ loss 3,158 │ lr 7.22e-06 │ 48.0k tok/s │ čas 4:16:03 │ zbývá ~27:26
+  krok  9850/10850 │ loss 3,161 │ lr 7.02e-06 │ 48.0k tok/s │ čas 4:17:20 │ zbývá ~26:07
+  krok  9900/10850 │ loss 3,154 │ lr 6.82e-06 │ 48.0k tok/s │ čas 4:18:37 │ zbývá ~24:49
+  krok  9950/10850 │ loss 3,149 │ lr 6.64e-06 │ 48.0k tok/s │ čas 4:19:53 │ zbývá ~23:30
+  krok 10000/10850 │ loss 3,150 │ lr 6.46e-06 │ 48.0k tok/s │ čas 4:21:10 │ zbývá ~22:12
+
+  [EVAL krok 10000] val_corpus BPC 1,148 (loss 3,102) │ val_velryba BPC 1,468 (loss 3,783)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Napij se vody, ať si odpočineš.“
+     „Jsem unavený,“ odpověděl kapitán a s úlevou se podíval na svého průvodce.
+     „Je mi líto,“ řekl kapitán. „Musím tě vidět, kapitáne.“
+     „Vypadáš opravdu dobře, kapitáne.“
+     „Jdu si zacvičit, kapitáne,“ odvětil kapitán.
+     „Chápeš to, že ne?“
+     „Ano, pane. Zazpívám vám pár písní. Poslouchej mě.“
+     „A co tvoje žena?“
+     „Ta je mrtvá.“
+     Kapitán se podíval na Achaba.
+     „A kdo?“
+     „Nikdo. Jsem sám,“ řekl kapitán. „Jsem bez sebe. Je mi tak smutno a nechci, aby se mi stýskalo. Jsem sám.“
+     „Co když jsi už mrtvý? Co uděláš, až budeš pryč?“
+     „Zase si zajdu pro vodu, abych ji mohl pít.“
+     „Dobře. Nebudu tady dlouho. Když už jsem naživu, musím domů.“
+     Kapitán pohlédl na svého společníka a řekl:
+     „To není možné! Ty jsi sám.“
+     „Tak si pojď zaplavat.“
+     „Ano.“
+     Vzal tedy Achaba z ruky a obrátil ho proti sobě. Pak vzal Achaba z ruky a obrátil ho k sobě.
+     Vtom se mu otevřely oči. „
+
+  krok 10050/10850 │ loss 3,158 │ lr 6.30e-06 │ 48.3k tok/s │ čas 4:22:41 │ zbývá ~20:55
+  krok 10100/10850 │ loss 3,160 │ lr 6.14e-06 │ 48.1k tok/s │ čas 4:23:57 │ zbývá ~19:36
+  krok 10150/10850 │ loss 3,154 │ lr 5.99e-06 │ 48.0k tok/s │ čas 4:25:14 │ zbývá ~18:18
+  krok 10200/10850 │ loss 3,150 │ lr 5.86e-06 │ 48.0k tok/s │ čas 4:26:31 │ zbývá ~16:59
+  krok 10250/10850 │ loss 3,151 │ lr 5.73e-06 │ 48.0k tok/s │ čas 4:27:48 │ zbývá ~15:41
+  krok 10300/10850 │ loss 3,161 │ lr 5.61e-06 │ 48.0k tok/s │ čas 4:29:04 │ zbývá ~14:22
+  krok 10350/10850 │ loss 3,151 │ lr 5.51e-06 │ 48.0k tok/s │ čas 4:30:21 │ zbývá ~13:04
+  krok 10400/10850 │ loss 3,150 │ lr 5.41e-06 │ 48.0k tok/s │ čas 4:31:38 │ zbývá ~11:45
+  krok 10450/10850 │ loss 3,146 │ lr 5.33e-06 │ 48.0k tok/s │ čas 4:32:54 │ zbývá ~10:27
+  krok 10500/10850 │ loss 3,147 │ lr 5.25e-06 │ 48.0k tok/s │ čas 4:34:11 │ zbývá ~9:08
+
+  [EVAL krok 10500] val_corpus BPC 1,148 (loss 3,100) │ val_velryba BPC 1,467 (loss 3,781)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Nač to je?“
+     Podal mu lahvičku s vodou a podal ji Ayrenovi.
+     „Je mi tak špatně, že mám horečku,“ řekl Ayren. „Musím na pohotovost.“
+     Kapitánův pohled padl na škuner.
+     „Jak daleko jsi byl?“ zeptal se Ayren.
+     „Asi sto mil,“ odpověděl kapitán. „Všude jsem tě hledal. Našel jsem jen tebe.“
+     „Jak dlouho ještě?“ zeptal se Ayren.
+     „Sedmnáct hodin. Potřeboval jsem jít za loď. Jsem v pořádku. Promiň, kapitáne. Mám bolesti v břiše a ruce mám úplně vyboulené. Je to moje chyba.“
+     „Neměl bys mi pomoct,“ řekl Ayren.
+     „Mám si to s tebou vyříkat?“
+     Ayren si vzal láhev vody a chvíli ji pro sebe pozoroval.
+     „Jedu do nemocnice,“ odpověděl námořník.
+     Kapitán chvíli přemýšlel a pak se mu zdálo, že na jeho otázku má odpověď velmi zvláštní význam.
+     „Ne,“ řekl a vrátil lahvičku k sobě. „Sejdeme se spolu u jednoho důstojníka. Budeš muset jít po svých. Já to všechno zvládnu. Promiň, kapitáne. Jak dlouho ještě bude trvat, než tě dostanu? Je to možné?“
+     „To je jedno,“ odpověděl kapitán. „
+
+  krok 10550/10850 │ loss 3,158 │ lr 5.18e-06 │ 48.3k tok/s │ čas 4:35:42 │ zbývá ~7:50
+  krok 10600/10850 │ loss 3,137 │ lr 5.13e-06 │ 48.1k tok/s │ čas 4:36:58 │ zbývá ~6:32
+  krok 10650/10850 │ loss 3,146 │ lr 5.08e-06 │ 48.1k tok/s │ čas 4:38:15 │ zbývá ~5:14
+  krok 10700/10850 │ loss 3,154 │ lr 5.05e-06 │ 48.1k tok/s │ čas 4:39:32 │ zbývá ~3:55
+  krok 10750/10850 │ loss 3,148 │ lr 5.02e-06 │ 48.1k tok/s │ čas 4:40:48 │ zbývá ~2:37
+  krok 10800/10850 │ loss 3,145 │ lr 5.01e-06 │ 48.0k tok/s │ čas 4:42:05 │ zbývá ~1:18
+  krok 10850/10850 │ loss 3,154 │ lr 5.00e-06 │ 48.1k tok/s │ čas 4:43:22 │ zbývá ~0:00
+
+  [EVAL krok 10850] val_corpus BPC 1,148 (loss 3,100) │ val_velryba BPC 1,467 (loss 3,780)  * nejlepší, uloženo
+     Kapitán Achab.
+     „Co chceš? Jsi v pořádku?“ zeptal se námořník. „Na co čekáš?“
+     Podal mu lahvičku s vodou a podal ji Ayrenovi.
+     „Neboj, už to budu mít,“ řekl Ayren. „To je mi líto.“
+     Pak mu dal poslední kapku vody.
+     Ayren ho vzal do náručí a řekl mu: „Takhle to bude lepší. To bude dobrá věc.“
+     Ayren si vzal vodu a šel k Ayerovi.
+     Vyprávěl mu, jak kdysi snil o tom, že se setká s kapitánem, který se mu svěřuje, co bylo předtím. Kapitán se mu zdál podivný, ale jeho láska byla upřímná.
+     Potom se Ayren vrátil ke své posádce a vyprávěl o svých cestách na lodi, když se mu vynořilo, že kapitán na něj zapomněl.
+     „Už jsi tady?“ zeptal se Ayrena.
+     Ayren odpověděl: „Ne, ještě jsem tu nebyl.“
+     „A teď se mi vrať! Nebudu ti nic vysvětlovat, až se vrátíš.“
+     „Neměj strach,“ řekl Ayren a vrátil se zpátky k lodi.
+     Kapitán si lehl do postele.
+     Ráno viděl, že loď je prázdná.
+     A tak šel do svého pokoje a spal. Když se probudil, uviděl před sebou jeho tvář a řekl:
+     „Cože? To jsem já?“
+     Ayren se zamyslel
+
+==================================================================================
+  Hotovo za 4:43:36 (10850 kroků, 799.9M tokenů).
+  Nejlepší krok 10850: val_corpus BPC 1,148, val_velryba BPC 1,467
+==================================================================================
+
+--- Ukázka: "Kapitán Achab" ---
+  Kapitán Achab Kane se vrátil do lodě, kde ho kapitán Roger R. McCoy doprovázel na palubě. Kapitán Roger Rogers byl za tento čin odměněn.
+  Když kapitán Roger McCoy dorazil k lodi, zjistil, že je rozbitá a celá posádka se musí vrátit do své domovské základny, protože zde byli zraněni dva námořníci. Zavolal Rogera a zeptal se ho, jestli by mohl něco probrat s kapitánem Rogerem McCoym, protože kapitán byl již zraněný a kapitánovi se dostalo zvláštní pomoci. Roger si poznamenal, že kdyby na něj bylo pamatováno, mohl by si odnést další zkušenosti, které by mohl využít při svých dalším pokusu o záchranu. McCoy poté s Rogerem McCoyem hovořili, ale Rogers odmítl.
+  
+  Po návratu do své domovské základny
+  Roger McCoy dostal od kapitána Rogera za úkol zjistit, co je to vlastně záchranná loď, a zjistil, že má osm členů posádky. Když byl kapitán Roger McCoy opět v lodi, zjistil, že je rozbitá a celá posádka se musí vrátit do své domovské základny. Roger McCoy po této události začal pracovat na záchraně Mc
+
+--- Ukázka: "Česká republika je" ---
+  Česká republika je rozdělena na 3 státy: Česká republika, Slovenská republika a Polsko.
+  První tři země jsou:
+  
+  Česká republika
+  
+  - Česká republika se skládá z 5 států:
+  
+  -
+  
+  a) Československo
+  
+  (1 státu – Slovensko)
+  
+  - Československo vzniklo roku 1918 sloučením dvou zemí:
+  
+  -
+  
+  České republiky (2 státu – Rakousko)
+  
+  - České země byly po druhé světové válce rozděleny mezi další země bývalého Československa:
+  
+  - Československo se stalo členem NATO:
+  
+  -
+  
+  Československo se od 1. ledna 1993 stalo samostatným státem, do té doby bylo samostatnou hlavou státu:
+  
+  -
+  
+  
+  PRACOVNÍ LISTY - 2. část
+  
+  DATUM: 12. 10. 2012
+  TÉMA: Jak správně nakládat s odpady
+  
+  ČAS: 5 minut
+  KLÍČOVÉ POJMY: třídění, třídění, třídění
+  
+  ANOTACE:
+  
+  Aktivity pomohou žákům uvědomit si důležitost třídění odpadu a tím i odpovědnosti za vlastní odpad. Žáci se seznámí se zásadami třídění odpadů a pochopí souvislosti mezi tříděním a jeho využitím v běžném životě.
+
+--- Ukázka: "Jednoho zimního večera" ---
+  Jednoho zimního večera v něm probouzela touha po odpočinku.
+  „Co to?“ otázal se, když jsme opustili dům a vyšli z domu.
+  „Vylez ven!“ řekl. „Neboj se!“
+  „Já ti pomohu,“ odpověděl jsem. „To je dobře.“
+  Ale on mne neposlouchal, ani se neozýval.
+  Ocitli jsme se sami, v tichu, v opuštěnosti, bez klidu.
+  Najednou za mnou někdo zaklepe.
+  „A co je tohle?“ ptá se.
+  „To jsou ty šaty,“ řekl jsem.
+  „Jsou krásné,“ řekne. „Tak proč mi je neukážeš? Pozoruj mě!“
+  Spustil na mne ruku.
+  „Pozoruju tě,“ řekl jsem.
+  „Jak to myslíš?“
+  „To je ono,“ řekl. „Je to jako ve snu.“
+  Pak vstal a šel ke dveřím.
+  
+  KAPITOLA XIII.
+  Vrátili jsme se domů. Za chvíli bude venku sníh.
+  Neodpočíváme dlouho.
+  Za několik dní bude tu zase zima a my se vrátíme domů.
+  A já budu mít po starosti s tím, co bude následovat.
+  * * *
+  „To
+
+Uloženo: vystup/2026-12-11_080015_gpu_173m_cz_v5_anneal/model.pt (403.8 MB)

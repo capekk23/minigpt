@@ -1,0 +1,3 @@
+﻿spusteno;pokus;base_model;priklady;epochy;nejlepsi_ep;val_loss;minut;slozka
+2026-12-08 10:51;sft_72m_cz_v1;2026-12-07_151502_gpu_72m_fineweb_v3;67682;3;3;2,682;35,4;2026-12-08_105113_sft_72m_cz_v1
+2026-12-11 12:45;sft_173m_hq_v3;2026-12-11_080015_gpu_173m_cz_v5_anneal;156523;2;2;2,068;98,7;2026-12-11_124515_sft_173m_hq_v3

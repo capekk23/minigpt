@@ -33,6 +33,11 @@ vanilla/vystup/*/model.pt
 !vanilla/vystup/2026-12-07_134104_zaklad/model.pt
 !vanilla/vystup/2026-12-07_140849_05_drop025_40ep/model.pt
 gpu/vystup/**/checkpoint_*.pt
+gpu/vystup/*/model.pt
+!gpu/vystup/2026-12-07_144012_gpu_38m_fineweb_v2/model.pt
 SFT/data/
 SFT/vystup/sft.log
 SFT/vystup/*/model.pt
+web/logs/
+web/web.log
+.handoff/

@@ -47,16 +47,33 @@ def encode_dataset(jsonl_path: Path, tok: FastBPETokenizer, max_len: int) -> lis
     with open(jsonl_path, 'r', encoding='utf-8') as f:
         for line in f:
             r = json.loads(line)
-            p_ids = tok.encode(format_prompt(r['prompt']))
-            r_ids = tok.encode(r['response'].strip()) + [eos]
-            full = (p_ids + r_ids)[:max_len]
-            if len(full) <= len(p_ids) + 2:
+            if 'messages' in r:
+                msgs = r['messages']
+            else:
+                msgs = [
+                    {'role': 'user', 'content': r['prompt']},
+                    {'role': 'assistant', 'content': r['response']},
+                ]
+            tokens: list[int] = []
+            mask: list[bool] = []  # True = compute loss (assistant tokens + EOS)
+            for idx_m, m in enumerate(msgs):
+                role = m['role']
+                content = m['content'].strip()
+                if role == 'user':
+                    prefix = '\n' if idx_m > 0 else ''
+                    u_ids = tok.encode(f'{prefix}Uživatel: {content}\nAsistent: ')
+                    tokens.extend(u_ids)
+                    mask.extend([False] * len(u_ids))
+                elif role == 'assistant':
+                    a_ids = tok.encode(content) + [eos]
+                    tokens.extend(a_ids)
+                    mask.extend([True] * len(a_ids))
+            tokens = tokens[:max_len]
+            mask = mask[:max_len]
+            if len(tokens) < 4 or not any(mask[1:]):
                 continue
-            x = full[:-1]
-            y = full[1:]
-            # Mask prompt tokens so loss is computed ONLY on assistant response + EOS
-            prompt_mask_len = max(0, len(p_ids) - 1)
-            y = [-100] * prompt_mask_len + y[prompt_mask_len:]
+            x = tokens[:-1]
+            y = [tok_id if m_flag else -100 for tok_id, m_flag in zip(tokens[1:], mask[1:])]
             samples.append((x, y))
     return samples
 

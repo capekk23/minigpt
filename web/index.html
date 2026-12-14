@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniGPT-CZ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Cpath d='M16 46V18h6.5L32 34.5 41.5 18H48v28h-6V29l-8.2 13.5h-3.6L22 29v17z' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='16' r='4.5' fill='%233b82f6'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --user-bg: #111827;
+      --user-text: #ffffff;
+      --asst-bg: #f6f7f9;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+    [data-theme="dark"] {
+      --bg: #0e1014;
+      --bg-subtle: #161922;
+      --surface: #161922;
+      --border: #252a36;
+      --border-strong: #353c4d;
+      --text: #eef0f4;
+      --muted: #9098a9;
+      --accent: #4f8cff;
+      --accent-hover: #3b7bff;
+      --user-bg: #2563eb;
+      --user-text: #ffffff;
+      --asst-bg: #161922;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    select.btn { padding-right: 22px; }
+    .temp-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .temp-wrap strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      min-width: 24px;
+      text-align: right;
+    }
+    .temp-wrap input[type="range"] {
+      width: 72px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px;
+      width: 100%;
+    }
+    .chat-col {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 100%;
+    }
+
+    .empty-state {
+      margin: auto 0;
+      padding: 20px 0 32px;
+      text-align: center;
+    }
+    .empty-state h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .empty-state p {
+      margin: 0 auto 20px;
+      max-width: 460px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      text-align: left;
+    }
+    .chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); }
+
+    .msg {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user {
+      background: var(--user-bg);
+      color: var(--user-text);
+      align-self: flex-end;
+      max-width: 82%;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.asst {
+      background: var(--asst-bg);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      max-width: 92%;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-meta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .fb-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .fb-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .fb-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .fb-btn.active-up { border-color: var(--ok); color: var(--ok); }
+    .fb-btn.active-down { border-color: var(--bad); color: var(--bad); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 12px 20px 10px;
+    }
+    form {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    textarea {
+      flex: 1;
+      resize: none;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 44px;
+      max-height: 150px;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); background: var(--bg); }
+    button.send {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      height: 44px;
+      padding: 0 18px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.send:hover { background: var(--accent-hover); }
+    button.send:disabled { opacity: 0.45; cursor: not-allowed; }
+    .notice {
+      max-width: 740px;
+      margin: 6px auto 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 50;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-width: 560px;
+      width: 100%;
+      padding: 22px 24px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 520px) {
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .spec-row strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .info-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-name">MiniGPT-CZ</span>
+      <span class="brand-tag" id="hw-tag">173M</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="new-chat" type="button">Nový chat</button>
+      <select class="btn" id="mode" title="Režim modelu">
+        <option value="sft">Chat (SFT)</option>
+        <option value="base">Base (doplňování)</option>
+      </select>
+      <label class="temp-wrap" title="Teplota vzorkování">
+        Teplota
+        <input id="temp" type="range" min="0.2" max="1.4" step="0.1" value="0.7" />
+        <strong id="temp-val">0.7</strong>
+      </label>
+      <button class="btn" id="theme-toggle" type="button">Tmavý</button>
+      <button class="btn" id="info-open" type="button">Info</button>
+    </div>
+  </header>
+
+  <main id="scroll-area">
+    <div class="chat-col" id="chat">
+      <div class="empty-state" id="empty-state">
+        <h1>MiniGPT-CZ</h1>
+        <p>173M český jazykový model trénovaný od nuly na jedné GPU (RX 9070 XT) bez cizích předtrénovaných vah.</p>
+        <div class="examples">
+          <button class="chip" type="button">Kdo byl Karel Čapek?</button>
+          <button class="chip" type="button">Vysvětli jednoduše, jak funguje internet.</button>
+          <button class="chip" type="button">Napiš krátký tip, jak se učit na maturitu.</button>
+          <button class="chip" type="button">Jaký je rozdíl mezi RAM a SSD?</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <form id="form">
+      <textarea id="input" rows="1" placeholder="Dotaz..."></textarea>
+      <button class="send" id="send" type="submit">Odeslat</button>
+    </form>
+    <div class="notice">Dotazy a hodnocení se anonymně ukládají pro další trénink modelu.</div>
+  </footer>
+
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Info</h2>
+        <button class="btn" id="info-close" type="button">Zavřít</button>
+      </div>
+
+      <div class="modal-grid">
+        <div class="kpi">
+          <div class="kpi-val">26 h 55 min</div>
+          <div class="kpi-lbl">1× RX 9070 XT</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">~80 Kč</div>
+          <div class="kpi-lbl">Elektřina (~12,1 kWh)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">4,30 mld.</div>
+          <div class="kpi-lbl">Českých tokenů</div>
+        </div>
+      </div>
+
+      <div class="spec-list">
+        <div class="spec-row">
+          <strong>Pretraining (20 h 33 min · 3,50 mld. tokenů)</strong>
+          FineWeb-2 (10 GB českého webu), 746 tis. českých novinových článků, česká Wikisource.
+        </div>
+        <div class="spec-row">
+          <strong>Annealing (4 h 44 min · 800 mil. tokenů)</strong>
+          2 826 e-knih Městské knihovny v Praze, česká Wikipedie, FinePDFs-edu (učebnice a odborné texty), Czech-PD, titulky.
+        </div>
+        <div class="spec-row">
+          <strong>SFT (1 h 39 min · 156 523 příkladů)</strong>
+          Vyčištěné české Q&amp;A a instrukce z 9 zdrojů (dfm12, Bactrian-X, ÚJČ AV ČR, Ptejte se knihovny, OASST-CZ aj.).
+        </div>
+        <div class="spec-row">
+          <strong>Architektura</strong>
+          172,5M parametrů, 16 vrstev, šířka 896, GQA (14H/7KV), RoPE, RMSNorm, SwiGLU, bf16, kontext 1 024, vlastní český BPE slovník (32 768 tokenů).
+        </div>
+      </div>
+
+      <div class="info-foot">
+        Model má 173M parametrů — generuje plynulou češtinu, ale faktické údaje a data nemusí být přesná.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scrollArea = document.getElementById('scroll-area');
+    const chat = document.getElementById('chat');
+    const emptyState = document.getElementById('empty-state');
+    const form = document.getElementById('form');
+    const input = document.getElementById('input');
+    const sendBtn = document.getElementById('send');
+    const modeEl = document.getElementById('mode');
+    const tempEl = document.getElementById('temp');
+    const tempVal = document.getElementById('temp-val');
+    const newChatBtn = document.getElementById('new-chat');
+    const themeBtn = document.getElementById('theme-toggle');
+    const infoOpen = document.getElementById('info-open');
+    const infoClose = document.getElementById('info-close');
+    const infoModal = document.getElementById('info-modal');
+    let busy = false;
+    let chatHistory = [];
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? 'Světlý' : 'Tmavý';
+      localStorage.setItem('minigpt_theme', t);
+    }
+    applyTheme(localStorage.getItem('minigpt_theme') || 'light');
+    themeBtn.addEventListener('click', () => {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    const savedTemp = localStorage.getItem('minigpt_temp');
+    if (savedTemp) { tempEl.value = savedTemp; tempVal.textContent = savedTemp; }
+    tempEl.addEventListener('input', () => {
+      tempVal.textContent = tempEl.value;
+      localStorage.setItem('minigpt_temp', tempEl.value);
+    });
+
+    const savedMode = localStorage.getItem('minigpt_mode');
+    if (savedMode === 'sft' || savedMode === 'base') modeEl.value = savedMode;
+    modeEl.addEventListener('change', () => localStorage.setItem('minigpt_mode', modeEl.value));
+
+    newChatBtn.addEventListener('click', () => {
+      if (busy) return;
+      chatHistory = [];
+      chat.querySelectorAll('.msg').forEach(el => el.remove());
+      emptyState.style.display = '';
+      input.focus();
+    });
+
+    const closeInfo = () => infoModal.classList.remove('open');
+    infoOpen.addEventListener('click', () => infoModal.classList.add('open'));
+    infoClose.addEventListener('click', closeInfo);
+    infoModal.addEventListener('click', e => { if (e.target === infoModal) closeInfo(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
+
+    fetch('/api/info').then(r => r.json()).then(d => {
+      document.getElementById('hw-tag').textContent = `173M · ${d.device}`;
+    }).catch(() => {});
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        input.value = btn.textContent;
+        form.requestSubmit();
+      });
+    });
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    function addFeedbackControls(metaDiv, reqId) {
+      const grp = document.createElement('span');
+      grp.className = 'fb-group';
+      const up = document.createElement('button');
+      up.type = 'button';
+      up.className = 'fb-btn';
+      up.textContent = 'Dobrá';
+      const down = document.createElement('button');
+      down.type = 'button';
+      down.className = 'fb-btn';
+      down.textContent = 'Špatná';
+
+      async function sendRating(rating) {
+        up.classList.toggle('active-up', rating === 'up');
+        down.classList.toggle('active-down', rating === 'down');
+        try {
+          await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: reqId, rating }),
+          });
+        } catch (_) {}
+      }
+      up.addEventListener('click', () => sendRating('up'));
+      down.addEventListener('click', () => sendRating('down'));
+      grp.appendChild(up);
+      grp.appendChild(down);
+      metaDiv.appendChild(grp);
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const prompt = input.value.trim();
+      if (!prompt || busy) return;
+      busy = true;
+      sendBtn.disabled = true;
+      input.value = '';
+      emptyState.style.display = 'none';
+
+      const userDiv = document.createElement('div');
+      userDiv.className = 'msg user';
+      userDiv.textContent = prompt;
+      chat.appendChild(userDiv);
+
+      const asstDiv = document.createElement('div');
+      asstDiv.className = 'msg asst';
+      const bodySpan = document.createElement('span');
+      bodySpan.textContent = modeEl.value === 'base' ? prompt : '';
+      const metaDiv = document.createElement('div');
+      metaDiv.className = 'msg-meta';
+      const statsSpan = document.createElement('span');
+      statsSpan.textContent = 'Generování...';
+      metaDiv.appendChild(statsSpan);
+      asstDiv.appendChild(bodySpan);
+      asstDiv.appendChild(metaDiv);
+      chat.appendChild(asstDiv);
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            history: [],
+            mode: modeEl.value,
+            temperature: parseFloat(tempEl.value),
+          }),
+        });
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const parts = buf.split('\n\n');
+          buf = parts.pop();
+          for (const part of parts) {
+            if (!part.startsWith('data: ')) continue;
+            const msg = JSON.parse(part.slice(6));
+            if (msg.token) {
+              bodySpan.textContent += msg.token;
+              scrollArea.scrollTop = scrollArea.scrollHeight;
+            } else if (msg.done) {
+              statsSpan.textContent = `${msg.tokens} tokenů · ${msg.tok_s} tok/s`;
+              if (modeEl.value === 'sft' && bodySpan.textContent.trim()) {
+                chatHistory.push({ role: 'user', content: prompt });
+                chatHistory.push({ role: 'assistant', content: bodySpan.textContent.trim() });
+              }
+              if (msg.id) addFeedbackControls(metaDiv, msg.id);
+            } else if (msg.error) {
+              statsSpan.textContent = `Chyba: ${msg.error}`;
+            }
+          }
+        }
+      } catch (err) {
+        statsSpan.textContent = `Chyba připojení: ${err}`;
+      } finally {
+        busy = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>

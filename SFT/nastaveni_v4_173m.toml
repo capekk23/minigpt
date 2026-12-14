@@ -1,0 +1,30 @@
+# =====================================================================
+#  MiniGPT SFT v4 (multi-turn, bez Wiki-stub leaků) – 172.5M model
+# =====================================================================
+
+nazev_pokusu = "sft_173m_v4_mt"
+
+[model]
+base_model = "../gpu/vystup/2026-12-11_080015_gpu_173m_cz_v5_anneal/model.pt"
+
+[data]
+train_jsonl = "data/train_v4.jsonl"
+val_jsonl = "data/val_v4.jsonl"
+
+[trenink]
+epochy = 2
+davka = 4
+akumulace = 8          # efektivní batch = 32 příkladů (100% bezpečná VRAM i pro 1024-tok multi-turn)
+uceni = 0.00003
+min_uceni = 0.000003
+zahrati_podil = 0.04
+weight_decay = 0.01
+bf16 = true
+seed = 42
+
+[chat]
+delka = 260
+teplota = 0.7
+top_k = 40
+top_p = 0.9
+penale_opakovani = 1.15

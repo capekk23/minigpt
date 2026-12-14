@@ -41,3 +41,10 @@ SFT/vystup/*/model.pt
 web/logs/
 web/web.log
 .handoff/
+
+# Cloud pretraining data, checkpoints, and temporary staging dirs
+cloud/data/
+cloud/vystup/**/checkpoint_*.pt
+cloud/vystup/*/model.pt
+cloud/vystup/*.log
+cloud/vystup/*/.hf_stage/

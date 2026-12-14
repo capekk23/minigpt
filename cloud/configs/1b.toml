@@ -1,0 +1,53 @@
+# =====================================================================
+#  MiniGPT Pro Cloud (1.025B, context 2048, vocab 32768)
+#  Target: 25.0B Czech tokens (WSD schedule with 15% HQ annealing decay)
+# =====================================================================
+
+nazev_pokusu = "cloud_1b_cz"
+
+[data]
+adresar = "data/corpus_cz"
+velryba_soubor = "../vanilla/data/bila_velryba.txt"
+velryba_validace = 0.1
+
+[tokenizer]
+slovnik = 32768
+
+[model]
+vrstvy = 22
+hlavy = 16
+kv_hlavy = 4
+sirka = 2048
+ffn_sirka = 5376
+kontext = 2048
+dropout = 0.0
+
+[trenink]
+kroky = 47700               # 47700 * 524,288 = 25.01B tokens
+max_minut = 0
+micro_batch = 4             # Fits 32 GB RTX 5090 with grad_checkpointing=true; use micro_batch=8, grad_checkpointing=false on 80 GB H100/B200
+global_batch_tokens = 524288
+uceni = 0.00025
+min_uceni = 0.00001
+zahrati = 800
+schedule = "wsd"
+decay_frac = 0.15
+hq_ratio = 0.90
+weight_decay = 0.1
+grad_clip = 1.0
+grad_checkpointing = true   # Fits 32 GB RTX 5090; set false and micro_batch=8 on 80 GB H100/B200
+eval_kazdych = 500
+eval_davek = 24
+backup_every_minutes = 60
+bf16 = true
+compile = true
+resume_from = ""
+seed = 42
+
+[ukazka]
+zacatek = "Kapitán Achab"
+delka = 250
+teplota = 0.8
+top_k = 50
+top_p = 0.9
+penale_opakovani = 1.12

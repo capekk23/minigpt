@@ -5,6 +5,7 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
 
 class RMSNorm(nn.Module):
@@ -114,6 +115,7 @@ class MiniGPTPro(nn.Module):
     ):
         super().__init__()
         self.kontext = kontext
+        self.grad_checkpointing = False
         self.tokeny = nn.Embedding(velikost_slovniku, sirka)
         self.drop = nn.Dropout(dropout)
         self.bloky = nn.ModuleList(
@@ -140,7 +142,10 @@ class MiniGPTPro(nn.Module):
     def forward(self, idx: torch.Tensor, cile: torch.Tensor | None = None):
         x = self.drop(self.tokeny(idx))
         for blok in self.bloky:
-            x = blok(x, self.rope_cos, self.rope_sin)
+            if self.grad_checkpointing and self.training:
+                x = checkpoint(blok, x, self.rope_cos, self.rope_sin, use_reentrant=False)
+            else:
+                x = blok(x, self.rope_cos, self.rope_sin)
         logity = self.hlava(self.norm(x))
         if cile is None:
             return logity, None

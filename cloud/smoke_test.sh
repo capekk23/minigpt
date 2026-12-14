@@ -71,13 +71,14 @@ if [[ "$WITH_DATA" -eq 1 ]]; then
 
   TMP_TOML="/tmp/minigpt_smoke_real_$$.toml"
   python3 - <<PY
+import re
 from pathlib import Path
 txt = Path("configs/500m.toml").read_text(encoding="utf-8")
-txt = txt.replace('adresar = "data/corpus_cz"', 'adresar = "data/corpus_smoke"')
-txt = txt.replace('nazev_pokusu = "cloud_500m_cz"', 'nazev_pokusu = "cloud_smoke_real"')
-txt = txt.replace('kroky = 28600', 'kroky = 20')
-txt = txt.replace('eval_kazdych = 500', 'eval_kazdych = 10')
-txt = txt.replace('eval_davek = 24', 'eval_davek = 4')
+txt = re.sub(r'(?m)^adresar\s*=\s*"[^"]*"', 'adresar = "data/corpus_smoke"', txt)
+txt = re.sub(r'(?m)^nazev_pokusu\s*=\s*"[^"]*"', 'nazev_pokusu = "cloud_smoke_real"', txt)
+txt = re.sub(r'(?m)^kroky\s*=\s*\d+', 'kroky = 20', txt)
+txt = re.sub(r'(?m)^eval_kazdych\s*=\s*\d+', 'eval_kazdych = 10', txt)
+txt = re.sub(r'(?m)^eval_davek\s*=\s*\d+', 'eval_davek = 4', txt)
 Path("$TMP_TOML").write_text(txt, encoding="utf-8")
 PY
 

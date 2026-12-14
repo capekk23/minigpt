@@ -1,6 +1,6 @@
 # =====================================================================
 #  MiniGPT Pro Cloud (490.3M, context 2048, vocab 32768)
-#  Target: 15.0B Czech tokens (WSD schedule with 15% HQ annealing decay)
+#  Target: 15.0B Czech tokens (WSD schedule with 18% HQ annealing decay)
 # =====================================================================
 
 nazev_pokusu = "cloud_500m_cz"
@@ -27,16 +27,18 @@ kroky = 28600               # 28600 * 524,288 = 14.99B tokens
 max_minut = 0
 micro_batch = 8             # grad_accum auto-scales with WORLD_SIZE to hit global_batch_tokens
 global_batch_tokens = 524288
-uceni = 0.0003
+uceni = 0.0004
 min_uceni = 0.00001
 zahrati = 600
 schedule = "wsd"
-decay_frac = 0.15
+wsd_decay_shape = "1-sqrt"
+decay_frac = 0.18
 hq_ratio = 0.90
+z_loss_weight = 0.0001
 weight_decay = 0.1
 grad_clip = 1.0
 grad_checkpointing = false
-eval_kazdych = 500
+eval_kazdych = 1000
 eval_davek = 24
 backup_every_minutes = 60
 bf16 = true

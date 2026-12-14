@@ -37,11 +37,13 @@ from config import (  # noqa: E402
 )
 from dataset import ShardedTokenDataset, SyntheticTokenDataset  # noqa: E402
 from hf_backup import HFBackupManager, restore_from_hf  # noqa: E402
-from model import MiniGPTPro, pocet_parametru  # noqa: E402
+from model import SDPA_GQA, MiniGPTPro, pocet_parametru  # noqa: E402
 from tokenizer import FastBPETokenizer  # noqa: E402
 
 LINE_WIDTH = 90
 CZK_PER_USD = 22.70
+MAX_CONSECUTIVE_NONFINITE = 5
+EXIT_NONFINITE = 3
 
 
 def fmt_time(seconds: float) -> str:
@@ -64,6 +66,14 @@ def atomic_torch_save(obj: dict, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f'.{path.name}.tmp.{os.getpid()}')
     torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
+def atomic_json_save(obj: dict, path: Path) -> None:
+    """Write strict JSON atomically (non-finite floats become null)."""
+    clean = {k: (None if isinstance(v, float) and not math.isfinite(v) else v) for k, v in obj.items()}
+    tmp = path.with_name(f'.{path.name}.tmp.{os.getpid()}')
+    tmp.write_text(json.dumps(clean, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     os.replace(tmp, path)
 
 
@@ -100,6 +110,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument('--micro-batch', type=int, default=None, help='Override micro_batch from config')
     ap.add_argument('--grad-checkpointing', dest='grad_checkpointing', action='store_true', default=None)
     ap.add_argument('--no-grad-checkpointing', dest='grad_checkpointing', action='store_false')
+    ap.add_argument('--no-compile', action='store_true', help='Disable torch.compile')
     ap.add_argument('--synthetic', action='store_true', help='Use synthetic in-memory batches (smoke/speed test)')
     ap.add_argument('--hourly-usd', type=float, default=None, help='Pod hourly USD price for full-run cost projection')
     ap.add_argument('--out-dir', type=str, default=None, help='Explicit output directory')
@@ -187,6 +198,8 @@ def run_training(
         tr['micro_batch'] = int(args.micro_batch)
     if args.grad_checkpointing is not None:
         tr['grad_checkpointing'] = bool(args.grad_checkpointing)
+    if args.no_compile:
+        tr['compile'] = False
 
     if slozka is None:
         if is_master:
@@ -302,6 +315,7 @@ def run_training(
     nejlepsi = {'val_bpc': float('inf'), 'velryba_bpc': float('inf'), 'krok': 0}
     start_krok = 1
     resumed_from_msg = None
+    skipped_steps = 0
 
     resume_ckpt_path = slozka / 'checkpoint_last.pt'
     if (resume_dir is not None or args.resume_hf) and resume_ckpt_path.exists():
@@ -311,7 +325,17 @@ def run_training(
             opt.load_state_dict(ck['opt'])
         start_krok = int(ck['krok']) + 1
         nejlepsi = ck.get('nejlepsi', nejlepsi)
+        skipped_steps = int(ck.get('skipped_steps', 0))
         resumed_from_msg = f'Resumed from {resume_ckpt_path.name} at step {ck["krok"]} (best val_bpc {nejlepsi["val_bpc"]:.3f})'
+        ds_states = ck.get('dataset_states') or {}
+        saved_world = ck.get('world_size')
+        if saved_world == world_size and rank in ds_states:
+            exact = dataset.load_state_dict(ds_states[rank])
+            resumed_from_msg += '; data RNG restored' if exact else '; data RNG reseeded'
+        else:
+            dataset.reseed(int(ck['krok']))
+            why = f'world_size {saved_world} -> {world_size}' if ds_states else 'no saved state'
+            resumed_from_msg += f'; data RNG reseeded ({why})'
     elif tr.get('resume_from', '').strip():
         rp = Path(tr['resume_from'].strip())
         if not rp.is_absolute():
@@ -346,6 +370,7 @@ def run_training(
     else:
         log(f'Hardware:  {world_size}x CPU ({torch.get_num_threads()} threads/rank)')
     log(f'Data:      {dataset.summary()}')
+    log(f'Attention: {"native GQA (SDPA enable_gqa)" if SDPA_GQA else "repeat_interleave fallback"}')
     log(
         f'Model:     {m["vrstvy"]}L x {m["sirka"]}d (FFN {m["ffn_sirka"]}), '
         f'{m["hlavy"]}H/{m["kv_hlavy"]}KV, ctx {K}, vocab {vocab_size} -> '
@@ -357,8 +382,8 @@ def run_training(
     )
     log(
         f'Schedule:  {tr["schedule"].upper()} kroky={tr["kroky"]:,}, lr={tr["uceni"]:g}->{tr["min_uceni"]:g}, '
-        f'warmup={tr["zahrati"]}, decay_frac={tr["decay_frac"]}, grad_ckpt={tr["grad_checkpointing"]}, '
-        f'compile={tr["compile"]}'
+        f'warmup={tr["zahrati"]}, decay_frac={tr["decay_frac"]}, decay_shape={tr["wsd_decay_shape"]}, '
+        f'z_loss={tr["z_loss_weight"]:g}, grad_ckpt={tr["grad_checkpointing"]}, compile={tr["compile"]}'
     )
     if hf_backup is not None:
         log(f'HF Backup: private repo "{hf_repo}" every {tr["backup_every_minutes"]} min and on eval/exit')
@@ -433,15 +458,68 @@ def run_training(
             slozka / 'model.pt',
         )
 
-    def save_resume_checkpoint(krok: int) -> None:
+    def gather_dataset_states() -> dict[int, dict]:
+        """Collect every rank's sampler state; collective, so all ranks must call it together."""
+        local = dataset.state_dict()
+        if not is_ddp:
+            return {0: local}
+        gathered: list = [None] * world_size
+        dist.all_gather_object(gathered, local)
+        return dict(enumerate(gathered))
+
+    def save_resume_checkpoint(krok: int, ds_states: dict[int, dict]) -> None:
+        if not all(bool(torch.isfinite(p).all()) for p in raw_model.parameters()):
+            log(f'[WARN] non-finite model weights at step {krok}, keeping previous checkpoint_last.pt')
+            return
         atomic_torch_save(
             {
                 'stav': {k: v.detach().cpu() for k, v in raw_model.state_dict().items()},
                 'opt': opt.state_dict(),
                 'krok': krok,
                 'nejlepsi': nejlepsi,
+                'dataset_states': ds_states,
+                'world_size': world_size,
+                'skipped_steps': skipped_steps,
             },
             slozka / 'checkpoint_last.pt',
+        )
+
+    def preserve_previous_checkpoint() -> None:
+        """Hardlink the current checkpoint_last.pt to checkpoint_prev.pt before an abort save."""
+        last = slozka / 'checkpoint_last.pt'
+        prev = slozka / 'checkpoint_prev.pt'
+        if not last.exists():
+            return
+        try:
+            prev.unlink(missing_ok=True)
+            os.link(last, prev)
+        except OSError as exc:
+            log(f'[WARN] could not preserve previous checkpoint: {exc}')
+
+    def mfu_percent(tok_s: float) -> float | None:
+        if not peak_per_gpu:
+            return None
+        return 100.0 * (6.0 * non_emb_params * tok_s / 1e12) / (peak_per_gpu * world_size)
+
+    def write_run_meta(step: int, tok_s: float) -> None:
+        if not is_master:
+            return
+        atomic_json_save(
+            {
+                'step': step,
+                'tokens_seen': step * tok_per_step,
+                'val_bpc': last_eval['val_bpc'],
+                'val_velryba_bpc': last_eval['val_velryba_bpc'],
+                'steady_tok_s': tok_s,
+                'mfu_pct': mfu_percent(tok_s),
+                'peak_vram_gb': (
+                    torch.cuda.max_memory_allocated(device) / 1e9 if device.type == 'cuda' else 0.0
+                ),
+                'skipped_steps': skipped_steps,
+                'hf_uploads': hf_backup.completed_uploads if hf_backup is not None else 0,
+                'hf_last_error': hf_backup.last_error if hf_backup is not None else None,
+            },
+            slozka / 'meta_run.json',
         )
 
     def trigger_hf_backup(krok: int, reason: str) -> None:
@@ -456,6 +534,8 @@ def run_training(
             files['tokenizer.json'] = slozka / 'tokenizer.json'
         if (slozka / 'model.pt').exists():
             files['model.pt'] = slozka / 'model.pt'
+        if (slozka / 'meta_run.json').exists():
+            files['meta_run.json'] = slozka / 'meta_run.json'
         hf_backup.upload_async(files, commit_message=f'{cfg["nazev_pokusu"]} step {krok} ({reason})')
 
     def generate_sample(prompt_text: str, length: int, seed_val: int = 0) -> str:
@@ -491,6 +571,19 @@ def run_training(
     loss_cnt = 0
     krok = start_krok - 1
     interrupted = False
+    aborted = False
+    consecutive_nonfinite = 0
+    window_steps = 0
+    last_finite_loss = float('nan')
+    last_eval: dict[str, float | None] = {'val_bpc': None, 'val_velryba_bpc': None}
+    z_loss_weight = float(tr['z_loss_weight'])
+    grad_norm_warn = float(tr['max_grad_norm_skip'])
+
+    def steady_rate() -> float:
+        if steady_start_t is not None and steady_tokens > 0:
+            return steady_tokens / max(time.time() - steady_start_t, 1e-6)
+        done = max(1, krok - start_krok + 1) * tok_per_step
+        return done / max(time.time() - start_time, 1e-6)
 
     if device.type == 'cuda':
         torch.cuda.reset_peak_memory_stats(device)
@@ -519,21 +612,62 @@ def run_training(
             sync_ctx = train_model.no_sync() if (is_ddp and micro < grad_accum - 1) else nullcontext()
             with sync_ctx:
                 with amp_ctx:
-                    _, loss = train_model(xt, yt)
-                    loss = loss / grad_accum
-                loss.backward()
-            step_loss += float(loss.item())
+                    logity, ce_loss = train_model(xt, yt)
+                total_loss = ce_loss
+                if z_loss_weight > 0.0:
+                    z_loss = torch.logsumexp(logity.float(), dim=-1).pow(2).mean()
+                    total_loss = ce_loss + z_loss_weight * z_loss
+                (total_loss / grad_accum).backward()
+            # Log pure cross-entropy so train and val BPC stay comparable.
+            step_loss += float(ce_loss.item()) / grad_accum
+            del logity, total_loss
 
         grad_norm = float(torch.nn.utils.clip_grad_norm_(raw_model.parameters(), float(tr['grad_clip'])))
-        opt.step()
+
+        finite_flag = torch.tensor(
+            [1 if (math.isfinite(step_loss) and math.isfinite(grad_norm)) else 0],
+            device=device,
+            dtype=torch.int32,
+        )
+        if is_ddp:
+            dist.all_reduce(finite_flag, op=dist.ReduceOp.MIN)
+        all_finite = bool(finite_flag.item())
+
+        if all_finite:
+            consecutive_nonfinite = 0
+            if grad_norm_warn > 0.0 and grad_norm > grad_norm_warn:
+                log(f'  [WARN] large grad norm {grad_norm:.1f} at step {krok} (clipped to {tr["grad_clip"]})')
+            opt.step()
+        else:
+            consecutive_nonfinite += 1
+            skipped_steps += 1
+            opt.zero_grad(set_to_none=True)
+            log(f'  [WARN] non-finite loss/grad at step {krok}, skipping step')
 
         if is_ddp:
             loss_t = torch.tensor(step_loss, device=device, dtype=torch.float64)
             dist.all_reduce(loss_t, op=dist.ReduceOp.SUM)
             step_loss = float(loss_t.item()) / world_size
 
-        loss_acc += step_loss
-        loss_cnt += 1
+        window_steps += 1
+        if all_finite:
+            loss_acc += step_loss
+            loss_cnt += 1
+            last_finite_loss = step_loss
+
+        if consecutive_nonfinite > MAX_CONSECUTIVE_NONFINITE:
+            aborted = True
+            krok -= consecutive_nonfinite  # last step that actually updated the weights
+            log(
+                f'\n[ERROR] {consecutive_nonfinite} consecutive non-finite steps. '
+                f'Aborting; last good step is {krok}.'
+            )
+            if not args.synthetic:
+                ds_states = gather_dataset_states()
+                if is_master:
+                    preserve_previous_checkpoint()
+                    save_resume_checkpoint(krok, ds_states)
+            break
 
         if krok > start_krok - 1 + steady_warmup:
             if steady_start_t is None:
@@ -559,7 +693,7 @@ def run_training(
         if should_log:
             now = time.time()
             dt = max(now - t_window, 1e-6)
-            tok_s = (loss_cnt * tok_per_step) / dt
+            tok_s = (window_steps * tok_per_step) / dt
             tflops = 6.0 * non_emb_params * tok_s / 1e12
             mfu_str = f' ({100.0 * tflops / (peak_per_gpu * world_size):.1f}% MFU)' if peak_per_gpu else ''
             vram_str = (
@@ -579,12 +713,14 @@ def run_training(
                 cost_str = f' | proj {proj_h:.1f}h (${proj_usd:.0f} / {proj_usd * CZK_PER_USD:.0f} Kč)'
 
             log(
-                f'  step {krok:5d}/{total_steps} [{phase:6s}] | loss {loss_acc / max(1, loss_cnt):.3f} | '
+                f'  step {krok:5d}/{total_steps} [{phase:6s}] | '
+                f'loss {loss_acc / loss_cnt if loss_cnt else float("nan"):.3f} | '
                 f'gn {grad_norm:.2f} | lr {lr:.2e} | {tok_s / 1e3:.1f}k tok/s | '
                 f'{tflops:.1f} TFLOP/s{mfu_str}{vram_str} | {fmt_time(elapsed)} | eta {fmt_time(eta_s)}{cost_str}'
             )
             loss_acc = 0.0
             loss_cnt = 0
+            window_steps = 0
             t_window = now
 
         eval_every = int(tr['eval_kazdych'])
@@ -603,12 +739,13 @@ def run_training(
         if is_eval or need_periodic_backup:
             if is_ddp:
                 dist.barrier()
+            ds_states = gather_dataset_states()
             if is_master:
                 if is_eval and not args.synthetic:
                     if val_data is not None:
                         v_loss, v_bpc = evaluate(val_data, corpus_tpc, max_batches=int(tr['eval_davek']))
                     else:
-                        v_loss, v_bpc = step_loss, step_loss / math.log(2.0) * corpus_tpc
+                        v_loss, v_bpc = last_finite_loss, last_finite_loss / math.log(2.0) * corpus_tpc
                     if velryba_data is not None:
                         w_loss, w_bpc = evaluate(velryba_data, velryba_tpc, max_batches=None)
                     else:
@@ -620,7 +757,10 @@ def run_training(
                         save_best_model(krok, v_bpc, w_bpc)
                         flag = ' *best'
 
-                    save_resume_checkpoint(krok)
+                    save_resume_checkpoint(krok, ds_states)
+                    last_eval['val_bpc'] = v_bpc
+                    last_eval['val_velryba_bpc'] = w_bpc
+                    write_run_meta(krok, steady_rate())
                     w_str = f' | val_velryba BPC {w_bpc:.3f} (loss {w_loss:.3f})' if not math.isnan(w_bpc) else ''
                     log(f'\n  [EVAL step {krok}] val_corpus BPC {v_bpc:.3f} (loss {v_loss:.3f}){w_str}{flag}')
                     sample_txt = generate_sample(uk['zacatek'], int(uk['delka']), seed_val=0)
@@ -630,7 +770,7 @@ def run_training(
                     last_backup_t = time.time()
                 else:
                     if not args.synthetic:
-                        save_resume_checkpoint(krok)
+                        save_resume_checkpoint(krok, ds_states)
                         reason = 'signal' if sig_stop else ('max_minutes' if time_stop else 'periodic')
                         trigger_hf_backup(krok, reason)
                         last_backup_t = time.time()
@@ -654,9 +794,22 @@ def run_training(
     avg_tflops = 6.0 * non_emb_params * avg_tok_s / 1e12
     peak_vram_gb = (torch.cuda.max_memory_allocated(device) / 1e9) if device.type == 'cuda' else 0.0
 
+    # Recover the last eval results when this session ran no eval of its own (e.g. early abort).
+    meta_file = slozka / 'meta_run.json'
+    if is_master and last_eval['val_bpc'] is None and resume_dir is not None and meta_file.exists():
+        try:
+            previous = json.loads(meta_file.read_text(encoding='utf-8'))
+            last_eval.update({k: previous.get(k) for k in last_eval})
+        except (OSError, ValueError):
+            pass
+    write_run_meta(krok, avg_tok_s)
+
     if is_master and hf_backup is not None:
+        reason = 'nonfinite_abort' if aborted else 'final'
+        trigger_hf_backup(krok, reason)
         log('Flushing pending HuggingFace backup...')
         hf_backup.flush(timeout=600.0)
+        write_run_meta(krok, avg_tok_s)  # refresh upload counters after the flush
 
     if is_master:
         log('=' * LINE_WIDTH)
@@ -686,6 +839,7 @@ def run_training(
         log('=' * LINE_WIDTH)
 
         if not args.synthetic:
+            VYSTUP.mkdir(parents=True, exist_ok=True)  # --out-dir may live elsewhere
             csv_path = VYSTUP / 'vysledky.csv'
             header = [
                 'started', 'experiment', 'layers', 'heads', 'kv_heads', 'dim', 'ffn_dim', 'context',
@@ -694,7 +848,7 @@ def run_training(
             ]
             row = [
                 datetime.fromtimestamp(start_time).strftime('%Y-%m-%d %H:%M'),
-                cfg['nazev_pokusu'] + (' (stopped)' if interrupted else ''),
+                cfg['nazev_pokusu'] + (' (aborted)' if aborted else ' (stopped)' if interrupted else ''),
                 m['vrstvy'], m['hlavy'], m['kv_hlavy'], m['sirka'], m['ffn_sirka'], K,
                 vocab_size, total_params, krok, f'{krok * tok_per_step / 1e9:.3f}',
                 f'{total_elapsed / 60.0:.1f}', nejlepsi['krok'],
@@ -709,6 +863,8 @@ def run_training(
 
     if is_ddp:
         dist.barrier()
+    if aborted:
+        sys.exit(EXIT_NONFINITE)
 
 
 if __name__ == '__main__':

@@ -1,11 +1,32 @@
 """Modern LLaMA-style Transformer (RMSNorm, RoPE, GQA, SwiGLU, Flash/SDPA)."""
 
+import inspect
 import math
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
+
+
+def _sdpa_supports_gqa() -> bool:
+    """True if scaled_dot_product_attention accepts enable_gqa (native grouped-query attention)."""
+    try:
+        if 'enable_gqa' in inspect.signature(F.scaled_dot_product_attention).parameters:
+            return True
+    except (TypeError, ValueError):
+        pass
+    # SDPA is a C builtin and may expose no usable signature, so probe it with tiny tensors.
+    try:
+        q = torch.zeros(1, 2, 2, 4)
+        kv = torch.zeros(1, 1, 2, 4)
+        F.scaled_dot_product_attention(q, kv, kv, is_causal=True, enable_gqa=True)
+    except Exception:  # noqa: BLE001
+        return False
+    return True
+
+
+SDPA_GQA = _sdpa_supports_gqa()
 
 
 class RMSNorm(nn.Module):
@@ -62,15 +83,17 @@ class Attention(nn.Module):
         q = apply_rope(q, cos, sin)
         k = apply_rope(k, cos, sin)
 
-        if self.rep > 1:
-            k = k.repeat_interleave(self.rep, dim=1)
-            v = v.repeat_interleave(self.rep, dim=1)
-
-        y = F.scaled_dot_product_attention(
-            q, k, v,
-            is_causal=True,
-            dropout_p=self.dropout if self.training else 0.0,
-        )
+        dropout_p = self.dropout if self.training else 0.0
+        if self.rep > 1 and SDPA_GQA:
+            # Native GQA: no materialized copies of K/V per query head.
+            y = F.scaled_dot_product_attention(
+                q, k, v, is_causal=True, dropout_p=dropout_p, enable_gqa=True
+            )
+        else:
+            if self.rep > 1:
+                k = k.repeat_interleave(self.rep, dim=1)
+                v = v.repeat_interleave(self.rep, dim=1)
+            y = F.scaled_dot_product_attention(q, k, v, is_causal=True, dropout_p=dropout_p)
         y = y.transpose(1, 2).contiguous().view(B, T, C)
         return self.drop(self.wo(y))
 

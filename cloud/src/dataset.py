@@ -94,7 +94,9 @@ class ShardedTokenDataset:
         self.rank = int(rank)
         self.world_size = int(world_size)
         self.hq_ratio = float(hq_ratio)
-        self.rng = np.random.default_rng(int(seed) + 1009 * self.rank)
+        self.seed = int(seed)
+        self.resume_count = 0
+        self.rng = np.random.default_rng(self.seed + 1009 * self.rank)
 
         main_dir = self.data_dir / 'main_shards'
         main_paths = sorted(main_dir.glob('*.bin')) if main_dir.is_dir() else []
@@ -114,6 +116,41 @@ class ShardedTokenDataset:
         hq_dir = self.data_dir / 'hq_shards'
         hq_paths = sorted(hq_dir.glob('*.bin')) if hq_dir.is_dir() else []
         self.hq_pool = _open_pool(hq_paths, self.kontext) if hq_paths else None
+
+    def state_dict(self) -> dict:
+        """Return the sampler RNG state plus the metadata needed to validate a resume."""
+        return {
+            'bit_generator_state': self.rng.bit_generator.state,
+            'seed': self.seed,
+            'rank': self.rank,
+            'world_size': self.world_size,
+            'resume_count': self.resume_count,
+        }
+
+    def reseed(self, salt: int) -> None:
+        """Start a fresh deterministic stream when no matching saved RNG state exists.
+
+        ``salt`` is normally the resume step, so the new stream does not replay the initial one.
+        """
+        entropy = [self.seed, self.rank, self.world_size, int(salt), 0x5E5D]
+        self.rng = np.random.default_rng(np.random.SeedSequence(entropy))
+
+    def load_state_dict(self, state: dict) -> bool:
+        """Restore the RNG stream; return True on exact restore, False if it had to reseed.
+
+        A state saved for another rank or world size cannot be continued, so the stream is
+        reseeded deterministically instead.
+        """
+        self.resume_count = int(state.get('resume_count', 0)) + 1
+        if (
+            'bit_generator_state' not in state
+            or int(state.get('rank', -1)) != self.rank
+            or int(state.get('world_size', -1)) != self.world_size
+        ):
+            self.reseed(self.resume_count)
+            return False
+        self.rng.bit_generator.state = state['bit_generator_state']
+        return True
 
     @property
     def main_tokens(self) -> int:
@@ -174,6 +211,16 @@ class SyntheticTokenDataset:
 
     def summary(self) -> str:
         return f'synthetic (vocab={self.vocab_size}, kontext={self.kontext})'
+
+    def state_dict(self) -> dict:
+        return {}
+
+    def reseed(self, salt: int) -> None:
+        del salt
+
+    def load_state_dict(self, state: dict) -> bool:
+        del state
+        return True
 
     def sample_batch(self, batch_size: int, use_hq_phase: bool = False) -> tuple[np.ndarray, np.ndarray]:
         del use_hq_phase

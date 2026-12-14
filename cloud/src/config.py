@@ -23,6 +23,8 @@ GPU_PEAK_BF16_TFLOPS: tuple[tuple[str, float], ...] = (
     ('9070', 115.0),
 )
 
+WSD_DECAY_SHAPES = ('1-sqrt', 'linear', 'cosine')
+
 DEFAULTS: dict = {
     'nazev_pokusu': 'cloud_500m_cz',
     'data': {
@@ -51,8 +53,11 @@ DEFAULTS: dict = {
         'min_uceni': 0.00001,
         'zahrati': 600,
         'schedule': 'wsd',
+        'wsd_decay_shape': '1-sqrt',
         'decay_frac': 0.15,
         'hq_ratio': 0.90,
+        'z_loss_weight': 0.0001,
+        'max_grad_norm_skip': 25.0,  # warn above this pre-clip grad norm (0 disables)
         'weight_decay': 0.1,
         'grad_clip': 1.0,
         'grad_checkpointing': False,
@@ -105,6 +110,17 @@ def load_config(path: Path | str) -> dict:
     if schedule not in ('wsd', 'cosine'):
         raise ValueError(f'[trenink] schedule={schedule!r} must be "wsd" or "cosine".')
     tr['schedule'] = schedule
+
+    shape = str(tr['wsd_decay_shape']).strip().lower()
+    if shape not in WSD_DECAY_SHAPES:
+        raise ValueError(f'[trenink] wsd_decay_shape={shape!r} must be one of {WSD_DECAY_SHAPES}.')
+    tr['wsd_decay_shape'] = shape
+
+    for key in ('z_loss_weight', 'max_grad_norm_skip'):
+        value = float(tr[key])
+        if not (math.isfinite(value) and value >= 0.0):
+            raise ValueError(f'[trenink] {key}={value} must be a finite number >= 0.0.')
+        tr[key] = value
 
     hq_ratio = float(tr['hq_ratio'])
     if not (0.0 <= hq_ratio <= 1.0):
@@ -168,8 +184,16 @@ def lr_at_step(step: int, tr_cfg: dict) -> tuple[float, str]:
             return uceni, 'stable'
         span = max(1, kroky - decay_start)
         progress = min(1.0, max(0.0, (step - decay_start + 1) / span))
-        lr = uceni - (uceni - min_uceni) * progress
-        return lr, 'decay'
+        shape = str(tr_cfg.get('wsd_decay_shape', '1-sqrt')).strip().lower()
+        if shape == '1-sqrt':
+            factor = 1.0 - math.sqrt(progress)
+        elif shape == 'linear':
+            factor = 1.0 - progress
+        elif shape == 'cosine':
+            factor = 0.5 * (1.0 + math.cos(math.pi * progress))
+        else:
+            raise ValueError(f'Unknown wsd_decay_shape {shape!r}; expected one of {WSD_DECAY_SHAPES}.')
+        return min_uceni + (uceni - min_uceni) * factor, 'decay'
 
     span = max(1, kroky - zahrati)
     progress = min(1.0, max(0.0, (step - zahrati + 1) / span))

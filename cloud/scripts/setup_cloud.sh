@@ -34,6 +34,24 @@ if missing:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "--upgrade-strategy", "only-if-needed", *missing])
 else:
     print("All required Python packages already installed.", flush=True)
+
+try:
+    import numpy  # noqa: F401
+    import pyarrow.parquet  # noqa: F401
+    import tokenizers  # noqa: F401
+    import huggingface_hub  # noqa: F401
+    import fsspec  # noqa: F401
+except Exception as exc:
+    import numpy
+    major = int(str(numpy.__version__).split(".", 1)[0])
+    print(f"[warn] Data stack import failed with numpy {numpy.__version__}: {exc}", flush=True)
+    if major < 2:
+        print("Pinning pyarrow<20 for numpy 1.x compatibility (preserving container PyTorch)...", flush=True)
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "--upgrade-strategy", "only-if-needed", "pyarrow<20"])
+        importlib.invalidate_caches()
+        import pyarrow.parquet  # noqa: F401
+    else:
+        raise
 PY
 
 echo ""

@@ -1,0 +1,18 @@
+# Na cachyPC: ~/.config/systemd/user/minigpt-web.service (nezapínat přes enable, spouští ho brána)
+[Unit]
+Description=MiniGPT model server (ovládá brána na think-serveru)
+
+[Service]
+WorkingDirectory=%h/minigpt/web
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Pevně daný model, jinak by server vzal nejnovější složku, třeba i nevyzkoušený pokus
+Environment=MINIGPT_SFT_MODEL=%h/minigpt/SFT/vystup/2026-12-11_124515_sft_173m_hq_v3/model.pt
+Environment=MINIGPT_SYNT_MODEL=%h/minigpt/SFT/vystup/2026-12-15_113636_sft_173m_synt_v1/model.pt
+Environment=MINIGPT_BASE_500M_MODEL=%h/minigpt/cloud/vystup/final_500m/model.pt
+Environment=MINIGPT_SFT_500M_MODEL=%h/minigpt/SFT/vystup/2026-12-16_174401_sft_500m_mix_v1/model.pt
+Environment=MINIGPT_SYNT_500M_MODEL=%h/minigpt/SFT/vystup/2026-12-16_172237_sft_500m_synt_v1/model.pt
+# Jen Tailscale, ne domácí síť ani internet
+ExecStart=%h/minigpt/gpu/.venv/bin/python -m uvicorn server:APP --host 100.111.86.83 --port 8088
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10

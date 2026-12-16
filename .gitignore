@@ -48,3 +48,7 @@ cloud/vystup/**/checkpoint_*.pt
 cloud/vystup/*/model.pt
 cloud/vystup/*.log
 cloud/vystup/*/.hf_stage/
+
+# Stav brány
+web/brana/stav.json
+web/brana/pauza

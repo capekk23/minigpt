@@ -38,6 +38,21 @@ BASE_MODEL_PATH = Path(
     )
 )
 
+# Druhý chat model (nepovinný): SFT jen na syntetických datech
+SYNT_MODEL_PATH = os.environ.get('MINIGPT_SYNT_MODEL')
+BASE_500M_MODEL_PATH = os.environ.get(
+    'MINIGPT_BASE_500M_MODEL',
+    str(REPO_ROOT / 'cloud/vystup/final_500m/model.pt'),
+)
+SFT_500M_MODEL_PATH = os.environ.get(
+    'MINIGPT_SFT_500M_MODEL',
+    str(REPO_ROOT / 'SFT/vystup/2026-12-16_174401_sft_500m_mix_v1/model.pt'),
+)
+SYNT_500M_MODEL_PATH = os.environ.get(
+    'MINIGPT_SYNT_500M_MODEL',
+    str(REPO_ROOT / 'SFT/vystup/2026-12-16_172237_sft_500m_synt_v1/model.pt'),
+)
+
 DEVICE_OPT = os.environ.get('MINIGPT_DEVICE', 'auto').strip().lower()
 DEVICE = torch.device('cpu' if DEVICE_OPT == 'cpu' else ('cuda' if torch.cuda.is_available() else 'cpu'))
 
@@ -79,14 +94,30 @@ def append_jsonl(filename: str, record: dict):
 
 @APP.on_event('startup')
 def startup():
+    sft500m = load_bundle(Path(SFT_500M_MODEL_PATH)) if SFT_500M_MODEL_PATH else None
+    if sft500m:
+        MODELS['sft500m'] = sft500m
+        print(f'Loaded SFT 500M model: {sft500m["name"]} on {DEVICE}', flush=True)
+    synt500m = load_bundle(Path(SYNT_500M_MODEL_PATH)) if SYNT_500M_MODEL_PATH else None
+    if synt500m:
+        MODELS['synt500m'] = synt500m
+        print(f'Loaded synthetic SFT 500M model: {synt500m["name"]} on {DEVICE}', flush=True)
     sft = load_bundle(SFT_MODEL_PATH)
     if sft:
         MODELS['sft'] = sft
         print(f'Loaded SFT model: {sft["name"]} on {DEVICE}', flush=True)
+    synt = load_bundle(Path(SYNT_MODEL_PATH)) if SYNT_MODEL_PATH else None
+    if synt:
+        MODELS['synt'] = synt
+        print(f'Loaded synthetic SFT model: {synt["name"]} on {DEVICE}', flush=True)
     base = load_bundle(BASE_MODEL_PATH)
     if base:
         MODELS['base'] = base
         print(f'Loaded Base model: {base["name"]} on {DEVICE}', flush=True)
+    base500m = load_bundle(Path(BASE_500M_MODEL_PATH)) if BASE_500M_MODEL_PATH else None
+    if base500m:
+        MODELS['base500m'] = base500m
+        print(f'Loaded Base 500M model: {base500m["name"]} on {DEVICE}', flush=True)
     if not MODELS:
         raise RuntimeError(f'No models found at {SFT_MODEL_PATH} or {BASE_MODEL_PATH}')
 
@@ -99,7 +130,7 @@ class ChatMsg(BaseModel):
 class GenRequest(BaseModel):
     prompt: str = Field(..., min_length=1, max_length=1200)
     history: list[ChatMsg] = Field(default_factory=list, max_length=12)
-    mode: str = Field('sft', pattern='^(sft|base)$')
+    mode: str = Field('sft500m', pattern='^(sft500m|synt500m|base500m|sft|synt|base)$')
     temperature: float = Field(0.7, ge=0.1, le=2.0)
     top_p: float = Field(0.9, ge=0.1, le=1.0)
     top_k: int = Field(40, ge=0, le=200)
@@ -120,7 +151,8 @@ def stream_tokens(req: GenRequest):
     eos_id: int = bundle['eos_id']
     req_id = uuid.uuid4().hex[:12]
 
-    if req.mode == 'sft':
+    is_base = req.mode in ('base', 'base500m')
+    if not is_base:
         parts = []
         for h in req.history[-6:]:
             label = 'Uživatel' if h.role == 'user' else 'Asistent'
@@ -179,7 +211,7 @@ def stream_tokens(req: GenRequest):
             generated.append(tok_id)
 
             decoded = tok.decode(generated)
-            if req.mode == 'sft' and 'Uživatel:' in decoded:
+            if not is_base and 'Uživatel:' in decoded:
                 decoded = decoded.split('Uživatel:')[0]
                 delta = decoded[emitted_len:]
                 if delta:
@@ -214,6 +246,11 @@ def stream_tokens(req: GenRequest):
 @APP.get('/')
 def index():
     return FileResponse(WEB_ROOT / 'index.html')
+
+
+@APP.get('/info')
+def info_page():
+    return FileResponse(WEB_ROOT / 'info.html')
 
 
 @APP.get('/api/info')

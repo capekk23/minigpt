@@ -96,6 +96,7 @@
       transition: border-color 0.15s;
     }
     .btn:hover { border-color: var(--border-strong); }
+    a.btn { text-decoration: none; display: inline-flex; align-items: center; }
     select.btn { padding-right: 22px; }
     .temp-wrap {
       display: inline-flex;
@@ -141,7 +142,7 @@
       text-align: center;
     }
     .empty-state h1 {
-      margin: 0 0 6px;
+      margin: 0 0 20px;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -260,6 +261,17 @@
     }
     button.send:hover { background: var(--accent-hover); }
     button.send:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pc {
+      max-width: 740px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 34px;
+      font-size: 14px;
+    }
+    .pc[hidden], .pc button[hidden] { display: none; }
     .notice {
       max-width: 740px;
       margin: 6px auto 0;
@@ -268,85 +280,9 @@
       text-align: center;
     }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(3px);
-      z-index: 50;
-      padding: 20px;
-      overflow-y: auto;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      max-width: 560px;
-      width: 100%;
-      padding: 22px 24px;
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .modal-head h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 520px) {
-      .modal-grid { grid-template-columns: 1fr; }
-    }
-    .kpi {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-    }
-    .kpi-val {
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .kpi-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .spec-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-    .spec-row strong {
-      display: block;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .info-foot {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
+    /* iOS při psaní přiblíží stránku, když má pole písmo menší než 16px */
+    @media (pointer: coarse) {
+      textarea, select.btn { font-size: 16px; }
     }
   </style>
 </head>
@@ -354,21 +290,25 @@
   <header>
     <div class="brand">
       <span class="brand-name">MiniGPT-CZ</span>
-      <span class="brand-tag" id="hw-tag">173M</span>
+      <span class="brand-tag" id="hw-tag">500M</span>
     </div>
     <div class="toolbar">
       <button class="btn" id="new-chat" type="button">Nový chat</button>
-      <select class="btn" id="mode" title="Režim modelu">
-        <option value="sft">Chat (SFT)</option>
-        <option value="base">Base (doplňování)</option>
+      <select class="btn" id="mode" aria-label="Režim modelu">
+        <option value="sft500m">Chat 500M (mix)</option>
+        <option value="synt500m">Chat 500M (syntetický)</option>
+        <option value="base500m">Base 500M (doplňování)</option>
+        <option value="sft">Chat 173M (SFT)</option>
+        <option value="synt">Chat 173M (syntetický)</option>
+        <option value="base">Base 173M (doplňování)</option>
       </select>
-      <label class="temp-wrap" title="Teplota vzorkování">
+      <label class="temp-wrap">
         Teplota
         <input id="temp" type="range" min="0.2" max="1.4" step="0.1" value="0.7" />
         <strong id="temp-val">0.7</strong>
       </label>
       <button class="btn" id="theme-toggle" type="button">Tmavý</button>
-      <button class="btn" id="info-open" type="button">Info</button>
+      <a class="btn" href="/info">Info</a>
     </div>
   </header>
 
@@ -376,7 +316,6 @@
     <div class="chat-col" id="chat">
       <div class="empty-state" id="empty-state">
         <h1>MiniGPT-CZ</h1>
-        <p>173M český jazykový model trénovaný od nuly na jedné GPU (RX 9070 XT) bez cizích předtrénovaných vah.</p>
         <div class="examples">
           <button class="chip" type="button">Kdo byl Karel Čapek?</button>
           <button class="chip" type="button">Vysvětli jednoduše, jak funguje internet.</button>
@@ -388,59 +327,16 @@
   </main>
 
   <footer>
+    <div class="pc" id="pc" hidden>
+      <span id="pc-text" role="status"></span>
+      <button class="btn" id="pc-wake" type="button" hidden>Probudit</button>
+    </div>
     <form id="form">
       <textarea id="input" rows="1" placeholder="Dotaz..."></textarea>
       <button class="send" id="send" type="submit">Odeslat</button>
     </form>
     <div class="notice">Dotazy a hodnocení se anonymně ukládají pro další trénink modelu.</div>
   </footer>
-
-  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>Info</h2>
-        <button class="btn" id="info-close" type="button">Zavřít</button>
-      </div>
-
-      <div class="modal-grid">
-        <div class="kpi">
-          <div class="kpi-val">26 h 55 min</div>
-          <div class="kpi-lbl">1× RX 9070 XT</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-val">~80 Kč</div>
-          <div class="kpi-lbl">Elektřina (~12,1 kWh)</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-val">4,30 mld.</div>
-          <div class="kpi-lbl">Českých tokenů</div>
-        </div>
-      </div>
-
-      <div class="spec-list">
-        <div class="spec-row">
-          <strong>Pretraining (20 h 33 min · 3,50 mld. tokenů)</strong>
-          FineWeb-2 (10 GB českého webu), 746 tis. českých novinových článků, česká Wikisource.
-        </div>
-        <div class="spec-row">
-          <strong>Annealing (4 h 44 min · 800 mil. tokenů)</strong>
-          2 826 e-knih Městské knihovny v Praze, česká Wikipedie, FinePDFs-edu (učebnice a odborné texty), Czech-PD, titulky.
-        </div>
-        <div class="spec-row">
-          <strong>SFT (1 h 39 min · 156 523 příkladů)</strong>
-          Vyčištěné české Q&amp;A a instrukce z 9 zdrojů (dfm12, Bactrian-X, ÚJČ AV ČR, Ptejte se knihovny, OASST-CZ aj.).
-        </div>
-        <div class="spec-row">
-          <strong>Architektura</strong>
-          172,5M parametrů, 16 vrstev, šířka 896, GQA (14H/7KV), RoPE, RMSNorm, SwiGLU, bf16, kontext 1 024, vlastní český BPE slovník (32 768 tokenů).
-        </div>
-      </div>
-
-      <div class="info-foot">
-        Model má 173M parametrů — generuje plynulou češtinu, ale faktické údaje a data nemusí být přesná.
-      </div>
-    </div>
-  </div>
 
   <script>
     const scrollArea = document.getElementById('scroll-area');
@@ -454,9 +350,6 @@
     const tempVal = document.getElementById('temp-val');
     const newChatBtn = document.getElementById('new-chat');
     const themeBtn = document.getElementById('theme-toggle');
-    const infoOpen = document.getElementById('info-open');
-    const infoClose = document.getElementById('info-close');
-    const infoModal = document.getElementById('info-modal');
     let busy = false;
     let chatHistory = [];
 
@@ -477,9 +370,24 @@
       localStorage.setItem('minigpt_temp', tempEl.value);
     });
 
+    const isBaseMode = m => m === 'base' || m === 'base500m';
+    const is500m = m => m === 'sft500m' || m === 'synt500m' || m === 'base500m';
+    let ready = false;
+    let device = '';
+
+    function updateModeUi() {
+      const size = is500m(modeEl.value) ? '500M' : '173M';
+      document.getElementById('hw-tag').textContent = ready && device ? `${size} · ${device} · běží` : size;
+      input.placeholder = isBaseMode(modeEl.value) ? 'Začátek textu k doplnění…' : 'Dotaz...';
+    }
+
     const savedMode = localStorage.getItem('minigpt_mode');
-    if (savedMode === 'sft' || savedMode === 'base') modeEl.value = savedMode;
-    modeEl.addEventListener('change', () => localStorage.setItem('minigpt_mode', modeEl.value));
+    if (['sft500m', 'synt500m', 'base500m', 'sft', 'synt', 'base'].includes(savedMode)) modeEl.value = savedMode;
+    updateModeUi();
+    modeEl.addEventListener('change', () => {
+      localStorage.setItem('minigpt_mode', modeEl.value);
+      updateModeUi();
+    });
 
     newChatBtn.addEventListener('click', () => {
       if (busy) return;
@@ -489,15 +397,57 @@
       input.focus();
     });
 
-    const closeInfo = () => infoModal.classList.remove('open');
-    infoOpen.addEventListener('click', () => infoModal.classList.add('open'));
-    infoClose.addEventListener('click', closeInfo);
-    infoModal.addEventListener('click', e => { if (e.target === infoModal) closeInfo(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
+    const pcEl = document.getElementById('pc');
+    const pcText = document.getElementById('pc-text');
+    const pcWake = document.getElementById('pc-wake');
+    const STAVY = {
+      zjistuju: 'Zjišťuju stav počítače…',
+      vypnuto: 'Počítač s modelem je vypnutý.',
+      startuje: 'Počítač startuje…',
+      nacita: 'Model se načítá…',
+      zaneprazdnen: 'Počítač má teď jinou práci.',
+      vypina: 'Počítač se vypíná.',
+      nedostupne: 'Server neodpovídá.',
+    };
+    function showState(d) {
+      const wasReady = ready;
+      ready = d.stav === 'pripraveno';
+      pcEl.hidden = ready;
+      pcText.textContent = [STAVY[d.stav] || '', d.error || d.duvod || ''].join(' ').trim();
+      pcWake.hidden = !d.lze_probudit;
+      sendBtn.disabled = busy || !ready;
+      updateModeUi();
+      if (ready && !wasReady) {
+        fetch('/api/info').then(r => r.json()).then(i => {
+          device = i.device || '';
+          updateModeUi();
+        }).catch(() => {});
+      }
+    }
 
-    fetch('/api/info').then(r => r.json()).then(d => {
-      document.getElementById('hw-tag').textContent = `173M · ${d.device}`;
-    }).catch(() => {});
+    let pollTimer;
+    async function poll() {
+      clearTimeout(pollTimer);
+      let d = { stav: 'nedostupne' };
+      try {
+        const r = await fetch('/api/stav');
+        if (r.ok) d = await r.json();
+      } catch (_) {}
+      showState(d);
+      if (!document.hidden) pollTimer = setTimeout(poll, ready ? 20000 : 5000);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    poll();
+
+    pcWake.addEventListener('click', async () => {
+      pcWake.hidden = true;
+      try {
+        const r = await fetch('/api/probudit', { method: 'POST' });
+        showState(await r.json());
+      } catch (_) {
+        poll();
+      }
+    });
 
     document.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -546,7 +496,7 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const prompt = input.value.trim();
-      if (!prompt || busy) return;
+      if (!prompt || busy || !ready) return;
       busy = true;
       sendBtn.disabled = true;
       input.value = '';
@@ -560,7 +510,7 @@
       const asstDiv = document.createElement('div');
       asstDiv.className = 'msg asst';
       const bodySpan = document.createElement('span');
-      bodySpan.textContent = modeEl.value === 'base' ? prompt : '';
+      bodySpan.textContent = isBaseMode(modeEl.value) ? prompt : '';
       const metaDiv = document.createElement('div');
       metaDiv.className = 'msg-meta';
       const statsSpan = document.createElement('span');
@@ -582,9 +532,16 @@
             temperature: parseFloat(tempEl.value),
           }),
         });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          statsSpan.textContent = err.error || 'Model neodpovídá.';
+          poll();
+          return;
+        }
         const reader = res.body.getReader();
         const dec = new TextDecoder();
         let buf = '';
+        let gotToken = false;
         while (true) {
           const { value, done } = await reader.read();
           if (done) break;
@@ -594,26 +551,29 @@
           for (const part of parts) {
             if (!part.startsWith('data: ')) continue;
             const msg = JSON.parse(part.slice(6));
-            if (msg.token) {
+            if (msg.fronta) {
+              statsSpan.textContent = `Před tebou ve frontě: ${msg.fronta}`;
+            } else if (msg.token) {
+              if (!gotToken) { gotToken = true; statsSpan.textContent = 'Generování...'; }
               bodySpan.textContent += msg.token;
               scrollArea.scrollTop = scrollArea.scrollHeight;
             } else if (msg.done) {
               statsSpan.textContent = `${msg.tokens} tokenů · ${msg.tok_s} tok/s`;
-              if (modeEl.value === 'sft' && bodySpan.textContent.trim()) {
+              if (!isBaseMode(modeEl.value) && bodySpan.textContent.trim()) {
                 chatHistory.push({ role: 'user', content: prompt });
                 chatHistory.push({ role: 'assistant', content: bodySpan.textContent.trim() });
               }
               if (msg.id) addFeedbackControls(metaDiv, msg.id);
             } else if (msg.error) {
-              statsSpan.textContent = `Chyba: ${msg.error}`;
+              statsSpan.textContent = msg.error;
             }
           }
         }
       } catch (err) {
-        statsSpan.textContent = `Chyba připojení: ${err}`;
+        statsSpan.textContent = 'Spojení spadlo, zkus to znovu.';
       } finally {
         busy = false;
-        sendBtn.disabled = false;
+        sendBtn.disabled = !ready;
         input.focus();
       }
     });
